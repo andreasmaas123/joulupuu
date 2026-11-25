@@ -110,6 +110,22 @@ flows) ei riku lehte, vastav osa jääb tühjaks.
   lähedal** (`pointermove` app.js-is), muidu liikus kujuke klõpsu ajal ära. Pöörlemine peatub
   päriselt, kui kasutaja gloobust haarab. NB: vasakul üleval olev tutvustuskaart (`#info-card`)
   katab Põhja-Ameerika kujukesed, kuni selle sulged.
+- [x] **Canva näidiste ilme** (kasutaja Canva lehed 1, 2, 3, 5; leht 4 puudus): valge ümar menüü
+  üleval keskel (Avaleht, Tehispuu tarneahel, **Pärispuu tarneahel**, Meist; Sniglet-font,
+  roheline #5f9e4b), valged ümarad kaardid, cartoon-gloobus (heleda ookeani sinine, kollakasrohelised
+  riigid, Antarktika/Gröönimaa valge jää), suuremad ümarad lumehelbed (`snow.js`).
+  - **Filter all vasakul**: lehtrinupp avab paneeli kahe rohelise pilliga: aasta (prognoosiaasta
+    "2026 · prognoos") ja puutüüp (Kõik puud / Päris kuused / Kunstkuused). Aastaliugurit enam pole.
+    `mode` = vaade (menüü), `tint` = filtri puutüüp (riikide värv, legend, pop-upi lõigud);
+    vaade seab `tint`-i algväärtuse.
+  - **"+" all paremal** avab infopaneeli ("Vali riik" + "…"), paneeli "–" nupp sulgeb; `+` on
+    peidus, kui mõni paneel on lahti (MutationObserver `syncPlus`).
+  - **Riigipaneel**: suur roheline riigi nimi; avalehel "Puid kokku / Päris puud / Kunstkuused",
+    tarneahela vaates "Tehispuude/Päris puude eksport ja import" (`flowSum()`, ainult `tk` read);
+    pilt + faktid kõrvuti; "Rohkem infot" lahtivõetav (kasvatus, trend, tootmine, jalajälg jne).
+  - **Kuusekujuline pin** (`#ico-pin`) valitud riigi keskpunktis (`kind: 'pin'` markerina).
+  - Fondid: Sniglet (pealkirjad, menüü), Lexend (tekst), Fraunces (ainult avalehe hero).
+  - Üleval vasakul olnud väike "Jõulupuu" pealkiri on eemaldatud (näidises seda pole).
 - [ ] GitHub Pages avaldamine (joulupuud.ee), pildid, esitluse läbiproov
 
 ## Failid

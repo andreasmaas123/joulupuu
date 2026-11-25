@@ -15,14 +15,21 @@
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(Math.min(90, (w * h) / 16000));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.8 + Math.random() * 2.2,
-      v: 0.25 + Math.random() * 0.7,   // kukkumiskiirus
-      d: Math.random() * Math.PI * 2,  // kõikumise faas
-    }));
+    const count = Math.round(Math.min(70, (w * h) / 20000));
+    // Pehmed ümarad lumehelbed (Canva näidise stiilis, mõni suurem)
+    flakes = Array.from({ length: count }, () => {
+      const big = Math.random() < 0.28;
+      const r = big ? 4 + Math.random() * 5 : 1 + Math.random() * 2.4;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r,
+        squash: 0.7 + Math.random() * 0.3, // veidi ovaalne
+        a: big ? 0.55 + Math.random() * 0.25 : 0.4 + Math.random() * 0.35,
+        v: 0.2 + (big ? 0.35 : 0.6) * Math.random(),   // kukkumiskiirus
+        d: Math.random() * Math.PI * 2,  // kõikumise faas
+      };
+    });
   }
 
   function tick() {
@@ -33,8 +40,8 @@
       f.x += Math.sin(f.d) * 0.3;
       if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + f.r * 0.15})`;
+      ctx.ellipse(f.x, f.y, f.r, f.r * f.squash, f.d, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(238, 243, 248, ${f.a})`;
       ctx.fill();
     }
     requestAnimationFrame(tick);
