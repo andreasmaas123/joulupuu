@@ -233,12 +233,38 @@ body.nav-in #nav a:nth-child(4) { transition-delay: 0.45s; }
 }
 .popup-year { margin: 4px 0 12px; color: var(--muted); font-size: 0.85rem; }
 .popup-year.forecast { color: #b8861a; font-weight: 500; }
+.x-btn {
+  position: absolute;
+  top: 14px; right: 16px;
+  width: 38px; height: 38px;
+  padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 0; /* tekstimärki asemel joonistame ristikese ise */
+  cursor: pointer;
+}
+.x-btn::before, .x-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 16px; height: 3.500px;
+  margin: -1.750px 0 0 -8px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.x-btn::after { transform: rotate(-45deg); }
+.x-btn:hover { background: var(--green); color: #fff; }
+.x-btn:focus-visible { outline: 3px solid var(--green-soft); outline-offset: 2px; }
+#popup h2, #flow-popup h2, #place-popup h2 { padding-right: 44px; }
 .min-btn {
   position: absolute;
   right: 22px; bottom: 16px;
   width: 44px; height: 30px;
   padding: 0;
   border: 0; background: transparent;
+  font-size: 0; /* joon joonistatakse ::before'ga */
   cursor: pointer;
 }
 .min-btn::before {

@@ -628,6 +628,10 @@ async function init() {
   $('popup-close').addEventListener('click', closeCountry);
   $('flow-close').addEventListener('click', closeFlow);
   $('place-close').addEventListener('click', closePlace);
+  // Ristike paneeli nurgas sulgeb paneeli samamoodi nagu "–" nupp all
+  $('popup-x').addEventListener('click', closeCountry);
+  $('flow-x').addEventListener('click', closeFlow);
+  $('place-x').addEventListener('click', closePlace);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeCountry(); closeFlow(); closePlace(); }
   });
