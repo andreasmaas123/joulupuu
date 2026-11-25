@@ -106,33 +106,12 @@ body.nav-in #nav a:nth-child(3) { transition-delay: 0.35s; }
 body.nav-in #nav a:nth-child(4) { transition-delay: 0.45s; }
 
 /* ---------- Valged kaardid (infopaneel, tutvustus, filter, legend) ---------- */
-.card, #legend, #info-card, #filter-panel, #popup, #flow-popup, #place-popup {
+.card, #legend, #filter-panel, #popup, #flow-popup, #place-popup {
   background: var(--white);
   border-radius: 28px;
   box-shadow: var(--shadow);
   color: var(--ink);
 }
-
-/* Tutvustuskaart (sisu/*.html) */
-#info-card {
-  position: fixed;
-  top: 104px;
-  left: 24px;
-  width: 300px;
-  padding: 18px 22px;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-#info-card h2 { margin: 0 24px 6px 0; font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--green); }
-#info-card p { margin: 0; }
-#info-close {
-  position: absolute; top: 10px; right: 12px;
-  width: 26px; height: 26px;
-  border: 0; border-radius: 50%;
-  background: transparent; color: var(--muted);
-  font-size: 1.25rem; line-height: 1; cursor: pointer;
-}
-#info-close:hover { color: var(--ink); }
 
 /* ---------- Legend all keskel ---------- */
 #legend {
@@ -332,8 +311,8 @@ dd { margin: 0; text-align: right; font-weight: 600; }
 /* ---------- Avaleht: hero + scrollides ilmuv gloobus ---------- */
 body.home { --ui: 0; }
 body.home #globe { opacity: 0; }
-#legend, #info-card, #filter-btn, #filter-panel, #plus-btn { opacity: var(--ui, 1); }
-body.intro #legend, body.intro #info-card, body.intro #filter-btn, body.intro #filter-panel,
+#legend, #filter-btn, #filter-panel, #plus-btn { opacity: var(--ui, 1); }
+body.intro #legend, body.intro #filter-btn, body.intro #filter-panel,
 body.intro #plus-btn { pointer-events: none; }
 
 #hero {
@@ -442,7 +421,7 @@ body.intro #plus-btn { pointer-events: none; }
 .page-card a { color: var(--green-dark); }
 
 /* Meist-lehel peidame gloobuse juhtelemendid */
-body.on-meist #legend, body.on-meist #info-card, body.on-meist #filter-btn, body.on-meist #filter-panel,
+body.on-meist #legend, body.on-meist #filter-btn, body.on-meist #filter-panel,
 body.on-meist #plus-btn, body.on-meist #popup, body.on-meist #flow-popup, body.on-meist #place-popup { display: none !important; }
 
 /* ---------- Kitsam ekraan ---------- */
@@ -452,7 +431,6 @@ body.on-meist #plus-btn, body.on-meist #popup, body.on-meist #flow-popup, body.o
 @media (max-width: 760px) {
   #nav { top: 10px; width: calc(100vw - 20px); padding: 6px 8px; }
   #nav a { padding: 4px 10px; font-size: 0.9rem; }
-  #info-card { display: none; }
   #legend { width: 170px; left: 50%; bottom: 14px; padding: 8px 12px; }
   #filter-btn { left: 12px; bottom: 12px; width: 64px; height: 54px; }
   #filter-btn svg { width: 36px; height: 36px; }

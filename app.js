@@ -702,7 +702,6 @@ async function init() {
   // --- Menüü ja lehtede vahetus (aadressi #-osa: #/, #/tehispuu, #/loodus, #/meist) ---
   const ROUTES = { avaleht: 'both', tehispuu: 'artificial', loodus: 'live', meist: null };
   const contentCache = {};
-  const dismissedCards = new Set();
   let routeToken = 0;
 
   // Loeb sisu/<nimi>.html. Tagastab DocumentFragmendi või null, kui fail puudub või on tühi.
@@ -798,7 +797,7 @@ async function init() {
       if (a.dataset.route === name) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const frag = await loadContent(name);
+    const frag = name === 'meist' ? await loadContent(name) : null; // sisu/ fail on ainult Meist-lehel
     if (token !== routeToken) return; // vahepeal vajutati mujale
 
     const isMeist = name === 'meist';
@@ -811,23 +810,12 @@ async function init() {
       $('meist-content').replaceChildren(...(frag ? [frag.cloneNode(true)] : []));
       $('page-meist').hidden = false;
       $('page-meist').scrollTop = 0;
-      $('info-card').hidden = true;
       return;
     }
     $('page-meist').hidden = true;
     globe.resumeAnimation();
     setMode(ROUTES[name]);
-    if (frag && !dismissedCards.has(name)) {
-      $('info-content').replaceChildren(frag.cloneNode(true));
-      $('info-card').hidden = false;
-    } else {
-      $('info-card').hidden = true;
-    }
   }
-  $('info-close').addEventListener('click', () => {
-    dismissedCards.add(routeName());
-    $('info-card').hidden = true;
-  });
   window.addEventListener('hashchange', route);
 
   // --- Filtripaneel all vasakul: aasta ja puutüüp ---

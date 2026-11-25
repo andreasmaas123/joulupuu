@@ -80,10 +80,11 @@ flows) ei riku lehte, vastav osa jääb tühjaks.
   - **Loodusliku jõulupuu tarneahel** = mode `live`: elusate kaared + puufarmid
   - **Meist** = tekstileht (gloobus peatatud)
   Režiim muudab ka riikide värvi, legendi ja pop-up'i lõike. Eraldi lüliti-nuppe enam pole.
-- [x] Sisu hiljem ise kirjutada: **`sisu/avaleht.html`, `tehispuu.html`, `loodus.html`, `meist.html`**
-  (HTML-lõigud; esimesed kolm on väike kaart gloobuse peal, tühi fail = kaarti pole;
-  `meist.html` on terve leht). Failides on eestikeelne juhend kommentaaris. Uue lehe lisamiseks:
-  nav `index.html`-is + `ROUTES` app.js-is + uus fail `sisu/`.
+- [x] Sisu hiljem ise kirjutada: **`sisu/meist.html`** (HTML-lõigud, terve Meist-leht; failis on
+  eestikeelne juhend kommentaaris). Avalehe/tarneahelate tutvustuskaardid (`sisu/avaleht.html` jt) on
+  **eemaldatud**: kasutaja tahtis, et gloobuse peal ei oleks kogu aeg valget paneeli, vaid see
+  tuleks ainult riigile klõpsates. Uue lehe lisamiseks: nav `index.html`-is + `ROUTES` app.js-is +
+  uus fail `sisu/`.
 - [x] Jõulukujundus: tume öine taust + õrn lumesadu (`snow.js`, väljas kui "vähenda liikumist"),
   pergamentmenüü, kuldsed toonid, kuusk pealkirja kõrval. Fondid Google Fontsist (vajab internetti):
   **Fraunces** (pealkirjad) ja **Inter** (tekst); `--serif`/`--sans` style.css-is.
