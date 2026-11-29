@@ -3,40 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jõulupuu – maailma jõulupuude gloobus</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpolygon points='16,2 24,19 21.5,19 27,27 5,27 10.5,19 8,19' fill='%232f8f4e'/%3E%3Crect x='14' y='27' width='4' height='6' fill='%237a4b21'/%3E%3C/svg%3E">
-  <!-- Fondid Google Fontsist (vajab internetti; ilma selleta kasutatakse süsteemifonte) -->
+  <title>Jõulupuu – maailma jõulupuude teekond</title>
+  <meta name="description" content="TalTechi logistikatudengid kaardistavad elusate ja kunstjõulupuude globaalset tarneahelat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpolygon points='16,2 24,19 21.5,19 27,27 5,27 10.5,19 8,19' fill='%233f8f4a'/%3E%3Crect x='14' y='27' width='4' height='6' fill='%237a4b21'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Lexend:wght@300;400;500;600&family=Sniglet:wght@400;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lexend:wght@300;400;500;600&family=Sniglet:wght@400;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="home intro">
-  <!-- Ühised kujukesed: kuusk, metsatukk (farm), jõulumaja (tehas), kuusekujuline pin ja filtri lehter -->
+<body class="intro">
+
+  <!-- Kujukesed, mida leht mitmes kohas kasutab (pin, farm, tehas, ikoonid) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="g-funnel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#a9dcf7"/><stop offset="1" stop-color="#4a8fd0"/>
-      </linearGradient>
       <linearGradient id="g-pin" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#74c883"/><stop offset="0.55" stop-color="#4aa457"/><stop offset="1" stop-color="#37853f"/>
+        <stop offset="0" stop-color="#7fd08c"/><stop offset=".55" stop-color="#4caa59"/><stop offset="1" stop-color="#357f3d"/>
       </linearGradient>
     </defs>
+    <!-- Kuusekujuline pin: koonus, lumeservad, punane kuul tipus -->
+    <symbol id="ico-pin" viewBox="0 0 40 54">
+      <ellipse cx="20" cy="50" rx="10" ry="2.6" fill="rgba(0,0,0,.25)"/>
+      <path d="M20 7C24 17 30 31 35 45Q20 51 5 45C10 31 16 17 20 7Z" fill="url(#g-pin)"/>
+      <path d="M12.5 27q3.5 4 7.5 0q3.5 4 7.5 0L25.5 32q-5.5 4-11 0Z" fill="#fff"/>
+      <path d="M7 40q3.2 4.5 6.5 0q3.2 4.5 6.5 0q3.2 4.5 6.5 0q3.2 4.5 6.5 0L35 45Q20 51 5 45Z" fill="#fff"/>
+      <circle cx="20" cy="6.5" r="3.4" fill="#e0483f"/><circle cx="19" cy="5.5" r="1" fill="#ffa29a"/>
+    </symbol>
+    <!-- Üks kuusk -->
     <symbol id="ico-tree" viewBox="0 0 32 40">
       <polygon points="16,3 19,8 17.5,8 21,13 19,13 24,20 21.5,20 27,28 5,28 10.5,20 8,20 13,13 11,13 14.5,8 13,8" fill="#2f8f4e"/>
-      <polygon points="16,3 19,8 17.5,8 21,13 19,13 24,20 21.5,20 27,28 16,28" fill="#37a35a"/>
+      <polygon points="16,3 19,8 17.5,8 21,13 19,13 24,20 21.5,20 27,28 16,28" fill="#3aa65d"/>
       <rect x="14" y="28" width="4" height="7" fill="#7a4b21"/>
-      <polygon points="16,0 17.2,2.6 20,2.8 17.9,4.6 18.6,7.4 16,5.9 13.4,7.4 14.1,4.6 12,2.8 14.8,2.6" fill="#f2cf6b"/>
-      <circle cx="12.5" cy="23" r="1.6" fill="#f2cf6b"/><circle cx="20" cy="18" r="1.6" fill="#ff6b6b"/>
-      <circle cx="15.5" cy="13.5" r="1.4" fill="#ff6b6b"/><circle cx="19.5" cy="25" r="1.4" fill="#f2cf6b"/>
+      <circle cx="12.5" cy="23" r="1.6" fill="#f2c94c"/><circle cx="20" cy="18" r="1.6" fill="#e0483f"/>
+      <circle cx="15.5" cy="13.5" r="1.4" fill="#e0483f"/><circle cx="19.5" cy="25" r="1.4" fill="#f2c94c"/>
     </symbol>
-    <!-- Metsatukk: kolm kuuske (farmi märk) -->
-    <symbol id="ico-trees" viewBox="0 0 56 40">
+    <!-- Farm: metsatukk kolmest kuusest -->
+    <symbol id="ico-farm" viewBox="0 0 56 40">
       <use href="#ico-tree" x="1" y="11" width="19" height="24"/>
       <use href="#ico-tree" x="36" y="13" width="19" height="24"/>
       <use href="#ico-tree" x="14" y="2" width="28" height="35"/>
     </symbol>
-    <symbol id="ico-house" viewBox="0 0 40 36">
+    <!-- Tehas: väike jõulumaja -->
+    <symbol id="ico-factory" viewBox="0 0 40 36">
       <rect x="29" y="5" width="5" height="10" fill="#7a3b2e"/>
       <rect x="28" y="3.5" width="7" height="2.6" rx="1" fill="#fff"/>
       <rect x="6" y="16" width="28" height="18" rx="1.2" fill="#c98a4b"/>
@@ -45,152 +52,95 @@
       <rect x="10" y="21" width="8" height="8" fill="#ffd36b"/>
       <path d="M14 21v8M10 25h8" stroke="#8a5a1d" stroke-width="1"/>
       <rect x="23" y="22" width="7" height="12" rx="1" fill="#5a3a1c"/>
-      <circle cx="28" cy="28.5" r=".9" fill="#f2cf6b"/>
     </symbol>
-    <!-- Kuusekujuline pin (valitud riigi märk): roheline koonus, valge lumeservaga, punane kuul tipus -->
-    <symbol id="ico-pin" viewBox="0 0 40 54">
-      <ellipse cx="20" cy="50" rx="10" ry="2.6" fill="rgba(0,0,0,0.28)"/>
-      <path d="M20 7 C24 17 30 31 35 45 Q20 51 5 45 C10 31 16 17 20 7Z" fill="url(#g-pin)"/>
-      <path d="M12.5 27 q3.5 4 7.5 0 q3.5 4 7.5 0 L25.5 32 q-5.5 4 -11 0Z" fill="#fff"/>
-      <path d="M7 40 q3.2 4.5 6.5 0 q3.2 4.5 6.5 0 q3.2 4.5 6.5 0 q3.2 4.5 6.5 0 L35 45 Q20 51 5 45Z" fill="#fff"/>
-      <circle cx="20" cy="6.5" r="3.4" fill="#e24b4b"/><circle cx="19" cy="5.5" r="1" fill="#ff9a9a"/>
+    <symbol id="ico-filter" viewBox="0 0 24 24">
+      <path d="M3 5h18l-7 8.5V19l-4 2v-7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="ico-funnel" viewBox="0 0 64 64">
-      <ellipse cx="32" cy="12" rx="26" ry="6.5" fill="#cfeafb"/>
-      <path d="M7 14c4 3.4 14 5.5 25 5.5S53 17.400 57 14L39 36v19c0 2.400-3 4.500-7 4.500S25 57.400 25 55V36Z" fill="url(#g-funnel)"/>
+    <symbol id="ico-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
   </svg>
 
-  <div id="globe"></div>
+  <div id="globe" aria-label="Pööratav maakera" role="img"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
 
-  <!-- Avalehe esimene vaade: suur pealkiri, gloobus tuleb scrollides nähtavale -->
-  <section id="hero" aria-label="Jõulupuu">
-    <svg class="hero-tree" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>
-    <h1>Jõulupuu</h1>
-    <p class="hero-tag">Elusate ja kunstjõulupuude teekond üle maailma</p>
-    <div class="hero-scroll" aria-hidden="true">
-      <span>Scrolli alla</span>
-      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <!-- 1. Sissejuhatus: tume öö, lumi ja suur pealkiri -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <svg class="hero-tree" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>
+      <p class="hero-kicker">TalTech · Liikuvus ja logistika</p>
+      <h1 id="hero-title" class="hero-title" aria-label="Jõulupuu"></h1>
+      <p class="hero-tag">Kust tuleb sinu jõulupuu? Elusate ja kunstkuuskede teekond üle maailma.</p>
+      <button id="enter" class="btn-primary" type="button">Vaata lähemalt</button>
+    </div>
+    <div class="hero-hint" aria-hidden="true">
+      <span></span>
     </div>
   </section>
-  <div id="scroller"><div id="scroll-spacer"></div></div>
-  <button id="to-top" type="button" hidden>↑ Algusesse</button>
 
+  <!-- Menüü (valge ümar riba üleval keskel) -->
   <nav id="nav" aria-label="Peamenüü">
-    <a href="#/" data-route="avaleht">Avaleht</a>
-    <a href="#/tehispuu" data-route="tehispuu">Tehispuu tarneahel</a>
-    <a href="#/loodus" data-route="loodus">Pärispuu tarneahel</a>
-    <a href="#/meist" data-route="meist">Meist</a>
+    <span class="nav-blob" aria-hidden="true"></span>
+    <a href="#/" data-route="home">Avaleht</a>
+    <a href="#/tehispuu" data-route="artificial">Tehispuu tarneahel</a>
+    <a href="#/parispuu" data-route="live">Pärispuu tarneahel</a>
+    <a href="#/meist" data-route="about">Meist</a>
   </nav>
 
-  <main id="page-meist" hidden>
-    <article class="page-card" id="meist-content"></article>
-  </main>
+  <!-- Prognoosiaasta märk -->
+  <div id="forecast-badge" hidden><span class="dot"></span>2026 · PROGNOOS</div>
 
-  <div id="status">Laen andmeid…</div>
+  <!-- Vaate pealkiri tarneahela lehtedel -->
+  <header id="view-head" hidden>
+    <h2 id="view-title"></h2>
+    <p id="view-sub"></p>
+  </header>
 
-  <!-- Legend (all keskel) -->
-  <aside id="legend" hidden>
-    <div class="legend-title"><span id="legend-label">Jõulupuid kokku</span>, <span id="legend-year"></span></div>
-    <div class="legend-bar"></div>
-    <div class="legend-scale"><span id="legend-min">0</span><span id="legend-max"></span></div>
-    <div class="legend-nodata"><i></i> andmed puuduvad</div>
-    <div class="legend-arcs" hidden>
-      <div data-for="live"><i class="arc live"></i> elusad puud</div>
-      <div data-for="live"><svg class="legend-icon trees" viewBox="0 0 56 40"><use href="#ico-trees"/></svg> puufarm</div>
-      <div data-for="artificial"><i class="arc artificial"></i> kunstpuud</div>
-      <div data-for="artificial"><i class="arc material"></i> materjal</div>
-      <div data-for="artificial"><svg class="legend-icon house" viewBox="0 0 40 36"><use href="#ico-house"/></svg> kunstpuutehas</div>
-      <div class="legend-note">Punktiirjoon = prognoos. Joone paksus = maht.</div>
+  <!-- Filter all vasakul -->
+  <div id="filter">
+    <button id="filter-btn" class="fab" type="button" aria-expanded="false" aria-controls="filter-panel" aria-label="Filtrid">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#ico-filter"/></svg>
+    </button>
+    <div id="filter-panel" class="card pop" hidden>
+      <p class="label">Aasta</p>
+      <div id="year-pills" class="pills" role="radiogroup" aria-label="Aasta"></div>
+      <p class="label">Puutüüp</p>
+      <div id="type-pills" class="pills" role="radiogroup" aria-label="Puutüüp">
+        <button type="button" data-tint="both">Kõik puud</button>
+        <button type="button" data-tint="live">Päris kuused</button>
+        <button type="button" data-tint="artificial">Kunstkuused</button>
+      </div>
     </div>
-    <div id="testbadge" hidden>Testandmed – väljamõeldud numbrid</div>
-  </aside>
+  </div>
 
-  <!-- Filter all vasakul: lehtrinupp avab paneeli aasta ja puutüübi valikuga -->
-  <button id="filter-btn" type="button" aria-label="Filtreeri" aria-expanded="false" hidden>
-    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-funnel"/></svg>
-  </button>
-  <aside id="filter-panel" hidden aria-label="Filtreerimine">
-    <label class="pill-select"><span class="sr-only">Aasta</span><select id="sel-year"></select></label>
-    <label class="pill-select"><span class="sr-only">Puude tüüp</span>
-      <select id="sel-type">
-        <option value="both">Kõik puud</option>
-        <option value="live">Päris kuused</option>
-        <option value="artificial">Kunstkuused</option>
-      </select>
-    </label>
-    <button id="filter-close" type="button" aria-label="Sulge filter"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-funnel"/></svg></button>
-  </aside>
-
-  <!-- Plusnupp all paremal avab info-paneeli -->
-  <button id="plus-btn" type="button" aria-label="Ava infopaneel" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500v15M4.500 12h15" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" fill="none"/></svg>
-  </button>
-
-  <aside id="flow-popup" hidden role="dialog" aria-labelledby="flow-title">
-    <button class="x-btn" id="flow-x" type="button" aria-label="Sulge">×</button>
-    <h2 id="flow-title"></h2>
-    <p id="flow-year" class="popup-year"></p>
-    <dl>
-      <dt>Tüüp</dt><dd id="f-type"></dd>
-      <dt>Maht</dt><dd id="f-volume"></dd>
-      <dt>Märkus</dt><dd id="f-note"></dd>
-    </dl>
-    <p class="source">Allikas: <span id="f-source"></span></p>
-    <button class="min-btn" id="flow-close" type="button" aria-label="Sulge">–</button>
-  </aside>
-
-  <aside id="place-popup" hidden role="dialog" aria-labelledby="place-title">
-    <button class="x-btn" id="place-x" type="button" aria-label="Sulge">×</button>
-    <h2 id="place-title"></h2>
-    <p id="place-year" class="popup-year"></p>
-    <dl>
-      <dt>Tüüp</dt><dd id="pl-type"></dd>
-      <dt>Riik</dt><dd id="pl-country"></dd>
-      <dt>Sort / toode</dt><dd id="pl-product"></dd>
-      <dt>Maht</dt><dd id="pl-volume"></dd>
-      <dt>Märkus</dt><dd id="pl-note"></dd>
-    </dl>
-    <p class="source">Allikas: <span id="pl-source"></span></p>
-    <button class="min-btn" id="place-close" type="button" aria-label="Sulge">–</button>
-  </aside>
-
-  <!-- Riigi infopaneel -->
-  <aside id="popup" hidden role="dialog" aria-labelledby="popup-name">
-    <button class="x-btn" id="popup-x" type="button" aria-label="Sulge">×</button>
-    <h2 id="popup-name"></h2>
-    <p id="popup-year" class="popup-year"></p>
-    <div id="p-stats" class="stats"></div>
-    <div class="media">
-      <div id="popup-image"></div>
-      <ul id="p-facts" class="facts"></ul>
+  <!-- Legend (värviskaala ja tarneahela märgid) -->
+  <div id="legend" class="card">
+    <div id="legend-scale">
+      <p class="label" id="legend-title">Puid riigis</p>
+      <div class="scale-bar" aria-hidden="true"></div>
+      <div class="scale-ends"><span>vähem</span><span>rohkem</span></div>
     </div>
-    <details class="more">
-      <summary>Rohkem infot</summary>
-      <section id="sec-live">
-        <h3>Päris puud</h3>
-        <dl><dt>Peamine sort</dt><dd id="p-species"></dd></dl>
-        <p class="detail-label">Kasvatusprotsess</p>
-        <p id="p-growing" class="detail"></p>
-        <p class="detail-label">Trend</p>
-        <p id="p-trend" class="detail"></p>
-      </section>
-      <section id="sec-art">
-        <h3>Kunstkuused</h3>
-        <dl>
-          <dt>Toodetakse riigis</dt><dd id="p-production"></dd>
-          <dt>Materjal</dt><dd id="p-material"></dd>
-        </dl>
-        <p class="detail-label">Jalajälg</p>
-        <p id="p-footprint" class="detail"></p>
-        <p class="detail-label">Utiliseerimine</p>
-        <p id="p-disposal" class="detail"></p>
-      </section>
-    </details>
-    <p class="source">Allikas: <span id="p-source"></span></p>
-    <button class="min-btn" id="popup-close" type="button" aria-label="Sulge">–</button>
+    <ul id="legend-chain" hidden></ul>
+  </div>
+
+  <!-- "+" avab paneeli -->
+  <button id="plus" class="fab fab-plus" type="button" aria-label="Ava infopaneel">+</button>
+
+  <!-- Infopaneel paremal -->
+  <aside id="panel" class="card" aria-live="polite" hidden>
+    <button id="panel-close" class="icon-btn" type="button" aria-label="Sulge paneel">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#ico-close"/></svg>
+    </button>
+    <div id="panel-body"></div>
   </aside>
+
+  <!-- Meist -->
+  <section id="about" hidden>
+    <article id="about-card" class="card"></article>
+  </section>
+
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="loading"><span class="spinner"></span>Laen andmeid…</div>
 
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>

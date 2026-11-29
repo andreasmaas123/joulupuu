@@ -1,857 +1,963 @@
-// Jõulupuu gloobus: riigid, kaared (vood), ajaliugur ja pop-upid.
-// Kõik andmed loetakse data/ kaustast, midagi pole siia sisse kirjutatud.
+// Jõulupuu – interaktiivne 3D-gloobus
+// Kõik andmed loetakse kaustast data/ (CSV-d). Veerge loetakse NIME järgi, nii et uued veerud ei riku midagi.
+// Riigid seotakse GeoJSON-iga välja ADM0_A3 kaudu (mitte ISO_A3, mis on mõnel riigil "-99").
 
-const MISSING = 'andmed puuduvad'; // tekst puuduva väärtuse jaoks
-const ARC_DRAW_MS = 2200;        // kui kaua kestab kaarte "joonistamine"
-const NO_DATA_COLOR = '#d6d9b4'; // riik, mille kohta andmeid pole
-const ICE_COLOR = '#f4f8fb';     // Antarktika ja Gröönimaa (kui andmeid pole) on jää
-const HIGHLIGHT_COLOR = '#ffe27a';
+(function () {
+  'use strict';
 
-const ARC_COLORS = { live: '#4fd16f', artificial: '#ff5a5a', material: '#f0b93f' };
-const TYPE_NAMES = { live: 'Elusad puud', artificial: 'Kunstpuud', material: 'Materjal' };
+  // ---------- Seaded ----------
 
-// Lüliti: milliseid puid näidata. Materjalivood kuuluvad kunstpuude alla (nende tootmise sisend).
-const MODE_LABELS = { both: 'Jõulupuid kokku', live: 'Elusaid puid', artificial: 'Kunstpuid' };
-const MODE_UNITS = { both: 'puud kokku', live: 'elusat puud', artificial: 'kunstpuud' };
-const MODE_FLOW_TYPES = {
-  both: ['live', 'artificial', 'material'],
-  live: ['live'],
-  artificial: ['artificial', 'material'],
-};
+  const MISSING = 'andmed puuduvad';
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Farmid ja tehased (places.csv). `mode` = millise lüliti valikuga need nähtavad on.
-const PLACE_TYPES = {
-  farm: { name: 'Puufarm', icon: 'ico-trees', view: '0 0 56 40', mode: 'live' },
-  factory: { name: 'Kunstpuutehas', icon: 'ico-house', view: '0 0 40 36', mode: 'artificial' },
-};
-// Faktide kategooriad, mida igas režiimis näidatakse (üldised faktid alati)
-const MODE_FACT_CATS = {
-  both: ['live', 'artificial', 'general'],
-  live: ['live', 'general'],
-  artificial: ['artificial', 'general'],
-};
-
-const $ = (id) => document.getElementById(id);
-
-// --- Abifunktsioonid ---------------------------------------------------
-
-// Tühi lahter -> null, muidu arv
-function toNumber(v) {
-  if (v === undefined || v === null || String(v).trim() === '') return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-}
-
-function clean(v) {
-  const s = (v ?? '').toString().trim();
-  return s === '' ? null : s;
-}
-
-const fmt = (n) => n.toLocaleString('et-EE');
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-function readCsv(url) {
-  return new Promise((resolve, reject) => {
-    Papa.parse(url, {
-      download: true,
-      header: true,
-      skipEmptyLines: true,
-      complete: (res) => resolve(res.data),
-      error: (err) => reject(err),
-    });
-  });
-}
-
-// Värv: kollakasroheline (vähe puid) -> sügav roheline (palju puid). sqrt-skaala, et väiksemad riigid ei jääks nähtamatuks.
-const C_LOW = [196, 222, 110];
-const C_HIGH = [63, 143, 58];
-function colorFor(total, max) {
-  if (total === null) return NO_DATA_COLOR;
-  const t = Math.sqrt(Math.max(0, total) / max);
-  const c = C_LOW.map((lo, i) => Math.round(lo + (C_HIGH[i] - lo) * t));
-  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
-}
-
-// Riigi ligikaudne keskpunkt (suurima piirkonna välisringi piirkasti keskkoht)
-function centerOf(feature) {
-  const g = feature.geometry;
-  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-  let best = polys[0];
-  for (const p of polys) if (p[0].length > best[0].length) best = p;
-  const lons = best[0].map((c) => c[0]);
-  const lats = best[0].map((c) => c[1]);
-  return {
-    lng: (Math.min(...lons) + Math.max(...lons)) / 2,
-    lat: (Math.min(...lats) + Math.max(...lats)) / 2,
+  // Lehed (hash-marsruudid). Uue lehe lisamiseks: link index.html-i menüüsse + rida siia.
+  const ROUTES = {
+    '':         { key: 'home', mode: 'both' },
+    'tehispuu': { key: 'artificial', mode: 'artificial', title: 'Tehispuu tarneahel',
+                  sub: 'Kus kunstkuuski toodetakse, kust tuleb materjal ja kuhu valmis puud liiguvad.' },
+    'parispuu': { key: 'live', mode: 'live', title: 'Pärispuu tarneahel',
+                  sub: 'Kus kasvatatakse elusaid jõulupuid ja kuhu need maailmas liiguvad.' },
+    'meist':    { key: 'about' },
   };
-}
+  ROUTES.loodus = ROUTES.parispuu; // vana aadress töötab ka
 
-// --- Pop-upid ------------------------------------------------------------
+  const TINTS = {
+    both:       { name: 'Kõik puud',    legend: 'Puid kokku riigis' },
+    live:       { name: 'Päris kuused', legend: 'Päris kuuski riigis' },
+    artificial: { name: 'Kunstkuused',  legend: 'Kunstkuuski riigis' },
+  };
 
-function setValue(el, text) {
-  el.textContent = text ?? MISSING;
-  el.classList.toggle('missing', text === null || text === undefined);
-}
+  const ARCS = {
+    live:       { color: '#58d066', name: 'Päris kuuskede vood' },
+    artificial: { color: '#ff6a5c', name: 'Kunstkuuskede vood' },
+    material:   { color: '#f2c94c', name: 'Materjali vood' },
+  };
+  const FLOW_NAMES = { live: 'Päris kuused', artificial: 'Kunstkuused', material: 'Materjal' };
 
-function setYearLine(el, year, forecast) {
-  el.textContent = forecast ? `${year} · prognoos` : String(year);
-  el.classList.toggle('forecast', !!forecast);
-}
+  const PLACES = {
+    farm:    { icon: 'ico-farm',    view: '0 0 56 40', name: 'Puufarm', w: 46, h: 33 },
+    factory: { icon: 'ico-factory', view: '0 0 40 36', name: 'Tehas',   w: 38, h: 34 },
+  };
 
-function showImage(url, alt, credit) {
-  const box = $('popup-image');
-  box.textContent = '';
-  // Lubame ainult https-aadressid
-  if (url && /^https:\/\//i.test(url)) {
-    const img = document.createElement('img');
-    img.alt = alt;
-    img.onerror = () => { box.textContent = 'pilt puudub'; };
-    img.src = url;
-    box.appendChild(img);
-    if (credit) {
-      const c = document.createElement('span');
-      c.className = 'img-credit';
-      c.textContent = credit;
-      box.appendChild(c);
-    }
-  } else {
-    box.textContent = 'pilt puudub';
+  // Värviskaala: hele kollakasroheline (vähe) → tumeroheline (palju)
+  const SCALE = ['#eef2b6', '#b8d77a', '#6fb35a', '#2f7d3c'];
+  const NO_DATA = '#e4dfbd';
+  const ICE = '#f4f9fc';
+  const HOVER = '#ffe08a';
+  const SELECTED = '#f2c94c';
+
+  // ---------- Abifunktsioonid ----------
+
+  const $ = (id) => document.getElementById(id);
+  const numFmt = new Intl.NumberFormat('et-EE');
+  const fmt = (n) => numFmt.format(Math.round(n));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const str = (v) => (v === undefined || v === null ? '' : String(v).trim());
+  const num = (v) => {
+    const s = str(v).replace(/\s/g, '').replace(',', '.');
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+  const isTrue = (v) => /^(true|jah|yes|1)$/i.test(str(v));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function hexToRgb(h) {
+    const n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
-}
-
-// --- Käivitus ------------------------------------------------------------
-
-async function init() {
-  const status = $('status');
-  let geo, countryRows, flowRows;
-  try {
-    const [geoRes, csv] = await Promise.all([
-      fetch('data/world.geojson').then((r) => {
-        if (!r.ok) throw new Error('world.geojson');
-        return r.json();
-      }),
-      readCsv('data/countries.csv'),
-    ]);
-    geo = geoRes;
-    countryRows = csv;
-  } catch (e) {
-    status.textContent = 'Andmete laadimine ebaõnnestus. Kas leht avati kohaliku serveri kaudu (mitte faili otse)?';
-    status.classList.add('error');
-    console.error(e);
-    return;
+  const SCALE_RGB = SCALE.map(hexToRgb);
+  function colorFor(v, max) {
+    if (v === null || !max) return NO_DATA;
+    const t = Math.sqrt(Math.max(0, Math.min(1, v / max))) * (SCALE_RGB.length - 1);
+    const i = Math.min(Math.floor(t), SCALE_RGB.length - 2);
+    const f = t - i;
+    const a = SCALE_RGB[i], b = SCALE_RGB[i + 1];
+    return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',')})`;
   }
-  // Vood on lisa: kui faili pole, näitame gloobust ilma kaarteta
-  try {
-    flowRows = await readCsv('data/flows.csv');
-  } catch (e) {
-    console.warn('flows.csv laadimine ebaõnnestus, kaari ei näidata', e);
-    flowRows = [];
+  function alpha(hex, a) {
+    const [r, g, b] = hexToRgb(hex);
+    return `rgba(${r},${g},${b},${a})`;
   }
-  // Farmid ja faktid on samuti lisa: kui faili pole, jääb see osa lihtsalt tühjaks
-  let placeRows = [];
-  let factRows = [];
-  try { placeRows = await readCsv('data/places.csv'); } catch (e) { console.warn('places.csv puudub', e); }
-  try { factRows = await readCsv('data/facts.csv'); } catch (e) { console.warn('facts.csv puudub', e); }
-  status.remove();
 
-  let usesTestData = false;
+  function loadCsv(path, optional) {
+    return new Promise((resolve) => {
+      Papa.parse(path, {
+        download: true,
+        header: true,
+        skipEmptyLines: 'greedy',
+        transformHeader: (h) => h.trim(),
+        complete: (r) => resolve(r.data),
+        error: () => resolve(optional ? [] : null),
+      });
+    });
+  }
+
+  // ---------- Olek ----------
+
+  const state = {
+    route: ROUTES[''],
+    mode: 'both',     // vaade: both = avaleht, live / artificial = tarneahel
+    tint: 'both',     // filtri puutüüp: riikide värv, pinid, paneeli sisu
+    year: null,
+    selected: null,   // valitud riigi ADM0_A3
+    hover: null,
+    intro: true,
+  };
+
+  let features = [];
+  const centers = {};      // iso -> {lat, lng}
+  const featureName = {};  // iso -> eestikeelne nimi (Intl) või ingliskeelne
+  const byYear = {};       // year -> iso -> rida
+  const namesFromCsv = {}; // iso -> country_et
+  let years = [];
   const forecastYears = new Set();
-  const yearSet = new Set();
-
-  // Riigid: byYear[aasta][iso3]
-  const byYear = {};
-  const names = {};
-  for (const r of countryRows) {
-    const year = toNumber(r.year);
-    const iso = clean(r.iso3)?.toUpperCase();
-    if (year === null || !iso) continue;
-    yearSet.add(year);
-    if (String(r.is_forecast).trim().toLowerCase() === 'true') forecastYears.add(year);
-    if (clean(r.source) === 'TESTANDMED') usesTestData = true;
-    const live = toNumber(r.live_trees);
-    const art = toNumber(r.artificial_trees);
-    names[iso] = names[iso] || clean(r.country_et);
-    (byYear[year] ||= {})[iso] = {
-      country_et: clean(r.country_et),
-      live, art,
-      total: live === null && art === null ? null : (live ?? 0) + (art ?? 0),
-      species: clean(r.main_species),
-      growing: clean(r.live_growing_process),
-      trend: clean(r.live_trend),
-      production: toNumber(r.artificial_production),
-      material: clean(r.artificial_material),
-      footprint: clean(r.artificial_footprint),
-      disposal: clean(r.artificial_disposal),
-      fact: clean(r.top_fact),
-      image: clean(r.image_url),
-      source: clean(r.source),
-    };
-  }
-
-  // Faktid: factsByIso[iso3] = [{category, fact, image, credit, source}]
+  let flows = [];
+  let places = [];
   const factsByIso = {};
-  for (const r of factRows) {
-    const iso = clean(r.iso3)?.toUpperCase();
-    const fact = clean(r.fact);
-    if (!iso || !fact) continue;
-    if (clean(r.source) === 'TESTANDMED') usesTestData = true;
-    const cat = clean(r.category)?.toLowerCase();
-    (factsByIso[iso] ||= []).push({
-      category: ['live', 'artificial'].includes(cat) ? cat : 'general',
-      fact, image: clean(r.image_url), credit: clean(r.image_credit), source: clean(r.source),
-    });
+  const maxBy = { both: 0, live: 0, artificial: 0 };
+  const maxFlow = {};      // ühik -> suurim maht
+
+  const regionNames = (() => {
+    try { return new Intl.DisplayNames(['et'], { type: 'region' }); } catch (e) { return null; }
+  })();
+  const nameOf = (iso) => namesFromCsv[iso] || featureName[iso] || iso;
+  const rowOf = (iso, y = state.year) => (byYear[y] && byYear[y][iso]) || null;
+  const isForecast = (y = state.year) => forecastYears.has(y);
+
+  function valueFor(row, tint) {
+    if (!row) return null;
+    if (tint === 'live') return row.live;
+    if (tint === 'artificial') return row.art;
+    if (row.live === null && row.art === null) return null;
+    return (row.live || 0) + (row.art || 0);
   }
 
-  // Farmid ja tehased: placeRowsByKey[võti] = read eri aastate kohta.
-  // Igal aastal näitame kõige uuemat rida, mis ei ole sellest aastast uuem (või aastata rida).
-  const placeGroups = {};
-  for (const r of placeRows) {
-    const lat = toNumber(r.lat);
-    const lng = toNumber(r.lng);
-    const type = clean(r.place_type)?.toLowerCase();
-    const name = clean(r.name);
-    if (lat === null || lng === null || !PLACE_TYPES[type] || !name) {
-      console.warn('places.csv rida jäeti vahele (puudub nimi, tüüp või koordinaat):', r);
-      continue;
+  // ---------- Andmete laadimine ----------
+
+  async function loadData() {
+    const [geo, cRows, fRows, pRows, factRows] = await Promise.all([
+      fetch('data/world.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      loadCsv('data/countries.csv', false),
+      loadCsv('data/flows.csv', true),
+      loadCsv('data/places.csv', true),
+      loadCsv('data/facts.csv', true),
+    ]);
+    if (!geo || !cRows) throw new Error('andmed');
+
+    features = geo.features;
+    for (const f of features) {
+      const p = f.properties;
+      const iso = p.ADM0_A3;
+      let lat = p.LABEL_Y, lng = p.LABEL_X;
+      if (typeof lat !== 'number' || typeof lng !== 'number') {
+        const c = bboxCenter(f.geometry);
+        lat = c.lat; lng = c.lng;
+      }
+      centers[iso] = { lat, lng };
+      let nm = null;
+      const a2 = p.ISO_A2_EH && p.ISO_A2_EH !== '-99' ? p.ISO_A2_EH : null;
+      if (a2 && regionNames) { try { nm = regionNames.of(a2); } catch (e) { nm = null; } }
+      featureName[iso] = nm && nm !== a2 ? nm : p.NAME;
     }
-    if (clean(r.source) === 'TESTANDMED') usesTestData = true;
-    const iso = clean(r.iso3)?.toUpperCase() || null;
-    const key = [name, iso, lat, lng, type].join('|');
-    (placeGroups[key] ||= []).push({
-      name, type, iso, lat, lng,
-      product: clean(r.product), volume: toNumber(r.volume), unit: clean(r.unit),
-      year: toNumber(r.year), note: clean(r.note), source: clean(r.source),
-    });
-  }
-  const placeList = Object.values(placeGroups);
-  for (const g of placeList) g.forEach((p) => { if (p.year !== null) yearSet.add(p.year); });
-  function placesForYear(y) {
-    const out = [];
-    for (const g of placeList) {
-      const sorted = g.filter((p) => p.year === null || p.year <= y)
-        .sort((a, b) => (a.year ?? -Infinity) - (b.year ?? -Infinity));
-      if (sorted.length) out.push(sorted[sorted.length - 1]);
+
+    // countries.csv
+    const yearSet = new Set();
+    for (const r of cRows) {
+      const iso = str(r.iso3).toUpperCase();
+      const year = num(r.year);
+      if (!iso || year === null) continue;
+      yearSet.add(year);
+      if (isTrue(r.is_forecast)) forecastYears.add(year);
+      if (str(r.country_et)) namesFromCsv[iso] = str(r.country_et);
+      const row = {
+        iso, year,
+        live: num(r.live_trees),
+        art: num(r.artificial_trees),
+        species: str(r.main_species),
+        growing: str(r.live_growing_process),
+        trend: str(r.live_trend),
+        production: num(r.artificial_production),
+        material: str(r.artificial_material),
+        footprint: str(r.artificial_footprint),
+        disposal: str(r.artificial_disposal),
+        topFact: str(r.top_fact),
+        image: str(r.image_url),
+        source: str(r.source),
+        team: str(r.team),
+      };
+      (byYear[year] = byYear[year] || {})[iso] = row;
+      for (const t of ['both', 'live', 'artificial']) {
+        const v = valueFor(row, t);
+        if (v !== null && v > maxBy[t]) maxBy[t] = v;
+      }
     }
-    return out;
+
+    // flows.csv
+    for (const r of fRows) {
+      const from = str(r.from_iso3).toUpperCase();
+      const to = str(r.to_iso3).toUpperCase();
+      const year = num(r.year);
+      const type = str(r.tree_type).toLowerCase();
+      if (!from || !to || from === to || year === null || !ARCS[type]) continue;
+      if (!centers[from] || !centers[to]) continue;
+      yearSet.add(year);
+      const f = {
+        from, to, year, type,
+        material: str(r.material),
+        volume: num(r.volume),
+        unit: str(r.unit),
+        note: str(r.note),
+        source: str(r.source),
+        sLat: centers[from].lat, sLng: centers[from].lng,
+        eLat: centers[to].lat, eLng: centers[to].lng,
+      };
+      flows.push(f);
+      if (f.volume !== null) maxFlow[f.unit] = Math.max(maxFlow[f.unit] || 0, f.volume);
+    }
+
+    // places.csv
+    for (const r of pRows) {
+      const type = str(r.place_type).toLowerCase();
+      const lat = num(r.lat), lng = num(r.lng);
+      if (!str(r.name) || !PLACES[type] || lat === null || lng === null) continue;
+      const year = num(r.year);
+      if (year !== null) yearSet.add(year);
+      places.push({
+        name: str(r.name), type, iso: str(r.iso3).toUpperCase(), lat, lng,
+        product: str(r.product), volume: num(r.volume), unit: str(r.unit), year,
+        note: str(r.note), source: str(r.source), team: str(r.team),
+      });
+    }
+
+    // facts.csv
+    for (const r of factRows) {
+      const iso = str(r.iso3).toUpperCase();
+      const fact = str(r.fact);
+      if (!iso || !fact) continue;
+      (factsByIso[iso] = factsByIso[iso] || []).push({
+        category: str(r.category).toLowerCase() || 'general',
+        fact, image: str(r.image_url), credit: str(r.image_credit), source: str(r.source),
+      });
+    }
+
+    years = [...yearSet].sort((a, b) => a - b);
+    const actual = years.filter((y) => !forecastYears.has(y));
+    state.year = actual.length ? actual[actual.length - 1] : years[0];
   }
 
-  // Vood: flowsByYear[aasta] = [...]
-  const flowsByYear = {};
-  const maxVolume = {}; // suurim maht ühiku kohta (kõigi aastate peale, et paksused oleksid võrreldavad)
-  for (const r of flowRows) {
-    const year = toNumber(r.year);
-    const from = clean(r.from_iso3)?.toUpperCase();
-    const to = clean(r.to_iso3)?.toUpperCase();
-    const type = clean(r.tree_type)?.toLowerCase();
-    if (year === null || !from || !to || !TYPE_NAMES[type]) continue;
-    yearSet.add(year);
-    if (clean(r.source) === 'TESTANDMED') usesTestData = true;
-    const volume = toNumber(r.volume);
-    const unit = clean(r.unit);
-    if (volume !== null) maxVolume[unit] = Math.max(maxVolume[unit] || 0, volume);
-    (flowsByYear[year] ||= []).push({
-      from, to, year, type, volume, unit,
-      material: clean(r.material), note: clean(r.note), source: clean(r.source),
+  function bboxCenter(geom) {
+    let minX = 180, maxX = -180, minY = 90, maxY = -90;
+    const walk = (c) => {
+      if (typeof c[0] === 'number') {
+        minX = Math.min(minX, c[0]); maxX = Math.max(maxX, c[0]);
+        minY = Math.min(minY, c[1]); maxY = Math.max(maxY, c[1]);
+      } else c.forEach(walk);
+    };
+    walk(geom.coordinates);
+    return { lat: (minY + maxY) / 2, lng: (minX + maxX) / 2 };
+  }
+
+  // ---------- Gloobus ----------
+
+  let globe;
+  let rotateWanted = true;
+  let resumeTimer = null;
+  const pinEls = {}; // iso -> praegune pini element
+
+  function setupGlobe() {
+    globe = Globe({ animateIn: false })($('globe'))
+      .backgroundColor('rgba(0,0,0,0)')
+      .showAtmosphere(true)
+      .atmosphereColor('#bfe6ff')
+      .atmosphereAltitude(0.16)
+      .polygonsData(features)
+      .polygonCapColor(capColor)
+      .polygonSideColor(() => 'rgba(120, 160, 80, 0.55)')
+      .polygonStrokeColor(() => 'rgba(70, 110, 60, 0.45)')
+      .polygonAltitude((f) => {
+        const iso = f.properties.ADM0_A3;
+        if (iso === state.selected) return 0.05;
+        if (iso === state.hover) return 0.03;
+        return 0.012;
+      })
+      .polygonsTransitionDuration(350)
+      .polygonLabel((f) => {
+        const iso = f.properties.ADM0_A3;
+        const v = valueFor(rowOf(iso), state.tint);
+        return `<div class="gtip"><b>${esc(nameOf(iso))}</b><br>${v !== null ? fmt(v) + ' puud' : MISSING}</div>`;
+      })
+      .onPolygonHover((f) => {
+        state.hover = f ? f.properties.ADM0_A3 : null;
+        $('globe').style.cursor = f ? 'pointer' : '';
+        refreshPolygons();
+      })
+      .onPolygonClick((f) => selectCountry(f.properties.ADM0_A3))
+      // Kaared (tarneahelad)
+      .arcStartLat('sLat').arcStartLng('sLng').arcEndLat('eLat').arcEndLng('eLng')
+      .arcColor((d) => {
+        const c = ARCS[d.type].color;
+        return [alpha(c, 0.35), c];
+      })
+      .arcStroke((d) => {
+        const max = maxFlow[d.unit];
+        if (d.volume === null || !max) return 0.45;
+        return 0.45 + 1.5 * Math.sqrt(d.volume / max);
+      })
+      .arcDashLength(() => (isForecast() ? 0.06 : 0.4))
+      .arcDashGap(() => (isForecast() ? 0.05 : 0.15))
+      .arcDashInitialGap(() => Math.random())
+      .arcDashAnimateTime(() => (REDUCED ? 0 : isForecast() ? 5000 : 2600))
+      .arcAltitudeAutoScale(0.45)
+      .arcsTransitionDuration(REDUCED ? 0 : 1600)
+      .arcLabel((d) => {
+        const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
+        return `<div class="gtip"><b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b><br>`
+          + `${FLOW_NAMES[d.type]}${d.material ? ' · ' + esc(d.material) : ''}<br>${vol}</div>`;
+      })
+      .onArcHover((d) => { $('globe').style.cursor = d ? 'pointer' : ''; })
+      .onArcClick((d) => openFlow(d))
+      // Pulseerivad rõngad ekspordiriikides
+      .ringLat('lat').ringLng('lng')
+      .ringColor((d) => (t) => alpha(d.color, Math.max(0, 1 - t) * 0.8))
+      .ringMaxRadius(3.5)
+      .ringPropagationSpeed(1.6)
+      .ringRepeatPeriod(1500)
+      // Pinid, farmid ja tehased HTML-elementidena
+      .htmlLat('lat').htmlLng('lng')
+      .htmlAltitude((d) => (d.kind === 'pin' ? 0.02 : 0.012))
+      .htmlTransitionDuration(0)
+      .htmlElement(makeMarker)
+      .htmlElementVisibilityModifier((el, visible) => {
+        el.style.opacity = visible ? '1' : '0';
+        el.style.pointerEvents = visible ? 'auto' : 'none';
+      });
+
+    const mat = globe.globeMaterial();
+    mat.color.set('#7cc7ea');
+    mat.emissive.set('#123d5c');
+    mat.shininess = 10;
+
+    const controls = globe.controls();
+    controls.autoRotate = !REDUCED;
+    controls.autoRotateSpeed = 0.4;
+    controls.enableDamping = true;
+    controls.minDistance = 160;
+    controls.maxDistance = 900;
+    controls.addEventListener('start', () => {
+      rotateWanted = false;
+      controls.autoRotate = false;
+      clearTimeout(resumeTimer);
     });
-  }
-
-  const years = [...yearSet].sort((a, b) => a - b);
-  if (!years.length) {
-    status.textContent = 'Andmefailides pole ühtegi aastat.';
-    return;
-  }
-  // Riigi koguarvude suurim väärtus kõigi aastate peale, et värvid oleksid aastate vahel võrreldavad
-  const allRows = Object.values(byYear).flatMap((o) => Object.values(o));
-  const valueFor = (r, m) => (!r ? null : m === 'live' ? r.live : m === 'artificial' ? r.art : r.total);
-  const maxByMode = {};
-  for (const m of Object.keys(MODE_LABELS)) {
-    maxByMode[m] = Math.max(...allRows.map((r) => valueFor(r, m)).filter((t) => t !== null), 1);
-  }
-
-  const features = geo.features;
-  const featureByIso = Object.fromEntries(features.map((f) => [f.properties.ADM0_A3, f]));
-  const centers = {};
-  for (const f of features) centers[f.properties.ADM0_A3] = centerOf(f);
-
-  const nameOfIso = (iso) => names[iso] || featureByIso[iso]?.properties.NAME || iso;
-
-  // Olek
-  let year = years.find((y) => !forecastYears.has(y)) ?? years[0];
-  let mode = 'both';      // vaade (menüü): both = avaleht, artificial = tehispuu, live = pärispuu tarneahel
-  let tint = 'both';      // mida riikide värv ja pop-up näitavad (filtri puutüüp); vaade seab selle algul
-  let showChains = false; // põhivaade: ainult gloobus, tarneahelad (kaared ja punktid) peidus
-  let hovered = null;
-  let selected = null;
-  let selectedFlow = null;
-  let selectedPlace = null;
-  const rowOf = (f) => byYear[year]?.[f.properties.ADM0_A3] || null;
-
-  // --- Gloobus ---
-  const el = $('globe');
-  const globe = Globe()(el)
-    .backgroundColor('rgba(0,0,0,0)')
-    .showAtmosphere(true)
-    .atmosphereColor('#cfeaff')
-    .atmosphereAltitude(0.14)
-    .polygonsData(features)
-    .polygonCapColor((f) => {
-      if (f === hovered || f === selected) return HIGHLIGHT_COLOR;
-      const v = valueFor(rowOf(f), tint);
-      const iso = f.properties.ADM0_A3;
-      if (v === null && (iso === 'ATA' || iso === 'GRL')) return ICE_COLOR;
-      return colorFor(v, maxByMode[tint]);
-    })
-    .polygonSideColor(() => '#93b95e')
-    .polygonStrokeColor(() => 'rgba(90, 130, 70, 0.55)')
-    .polygonAltitude((f) => (f === hovered || f === selected ? 0.04 : 0.014))
-    .polygonsTransitionDuration(200)
-    .polygonLabel((f) => {
-      const r = rowOf(f);
-      const name = (r && r.country_et) || nameOfIso(f.properties.ADM0_A3);
-      const v = valueFor(r, tint);
-      const total = v !== null ? `${fmt(v)} ${MODE_UNITS[tint]}` : MISSING;
-      return `<div class="tip"><b>${esc(name)}</b><br>${total}</div>`;
-    })
-    .onPolygonHover((f) => {
-      hovered = f;
-      el.style.cursor = f ? 'pointer' : 'grab';
-      refresh();
-    })
-    // Klõps farmi/tehase kujukese peale (ka selle ümbrusele) on alati tähtsam kui riigi klõps
-    .onGlobeClick((coords, ev) => {
-      const place = ev && markerAt(ev.clientX, ev.clientY);
-      if (place) openPlace(place);
-    })
-    .onPolygonClick((f, ev) => {
-      const place = ev && markerAt(ev.clientX, ev.clientY);
-      if (place) { openPlace(place); return; }
-      selected = f;
-      closeFlow();
-      closePlace();
-      refresh();
-      renderPoints(); // kuusekujuline pin valitud riigile
-      renderCountryPopup();
-      globe.pointOfView({ ...centerOf(f), altitude: 1.8 }, 900);
-    })
-    // Kaared
-    .arcColor((d) => [ARC_COLORS[d.type], ARC_COLORS[d.type]])
-    .arcStroke((d) => {
-      const max = maxVolume[d.unit];
-      if (d.volume === null || !max) return 0.4;
-      // Alammäär on piisavalt paks, et kaarele oleks hiirega võimalik klikkida
-      return 0.5 + 1.3 * Math.sqrt(d.volume / max);
-    })
-    .arcDashLength((d) => (d.forecast ? 0.35 : 1))
-    .arcDashGap((d) => (d.forecast ? 0.2 : 0))
-    .arcDashAnimateTime((d) => (d.forecast ? 4000 : 0))
-    .arcAltitudeAutoScale(0.45)
-    .arcsTransitionDuration(ARC_DRAW_MS) // jooned kasvavad algusriigist sihtriiki
-    .arcLabel((d) => {
-      const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit || '')}` : MISSING;
-      return `<div class="tip"><b>${esc(nameOfIso(d.from))} → ${esc(nameOfIso(d.to))}</b><br>`
-        + `${TYPE_NAMES[d.type]}${d.material ? ' (' + esc(d.material) + ')' : ''}<br>${vol}</div>`;
-    })
-    .onArcHover((d) => { el.style.cursor = d ? 'pointer' : 'grab'; })
-    .onArcClick((d) => {
-      selected = null;
-      $('popup').hidden = true;
-      closePlace();
-      selectedFlow = d;
-      refresh();
-      renderPoints();
-      renderFlowPopup();
-    })
-    // Farmid (kuusekesed) ja tehased (jõulumajad) HTML-markeritena
-    .htmlLat('lat').htmlLng('lng')
-    .htmlAltitude(0.01)
-    .htmlTransitionDuration(0)
-    .htmlElement((d) => makeMarker(d))
-    // Gloobuse taha jäävad markerid peidame
-    .htmlElementVisibilityModifier((node, visible) => {
-      node.style.opacity = visible ? '1' : '0';
-      if (!node.classList.contains('pin')) node.style.pointerEvents = visible ? 'auto' : 'none';
+    controls.addEventListener('end', () => {
+      clearTimeout(resumeTimer);
+      // Pöörlemine jätkub, kui kasutaja on 12 s rahul ja ükski riik pole valitud
+      resumeTimer = setTimeout(() => {
+        if (!state.selected && !REDUCED) { rotateWanted = true; controls.autoRotate = true; }
+      }, 12000);
     });
+
+    globe.pointOfView({ lat: 28, lng: 12, altitude: 5.5 });
+    const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
+    window.addEventListener('resize', resize);
+    resize();
+  }
+
+  function capColor(f) {
+    const iso = f.properties.ADM0_A3;
+    if (iso === state.selected) return SELECTED;
+    if (iso === state.hover) return HOVER;
+    const v = valueFor(rowOf(iso), state.tint);
+    if (v === null && (iso === 'ATA' || iso === 'GRL')) return ICE;
+    return colorFor(v, maxBy[state.tint]);
+  }
+
+  function refreshPolygons() {
+    globe.polygonCapColor(capColor).polygonAltitude(globe.polygonAltitude());
+  }
+
+  function pauseRotation(on) {
+    globe.controls().autoRotate = !on && rotateWanted && !REDUCED;
+  }
 
   function makeMarker(d) {
-    // Valitud riigi kuusekujuline pin (ei ole klikitav)
+    const el = document.createElement('div');
+    el.className = `marker ${d.kind}`;
+    el.setAttribute('role', 'button');
+    el.tabIndex = -1;
+    const inner = document.createElement('span');
+    inner.className = 'inner';
+    inner.style.animationDelay = REDUCED ? '0s' : `${d.delay}s`;
+
     if (d.kind === 'pin') {
-      const pin = document.createElement('div');
-      pin.className = 'marker pin';
-      pin.innerHTML = '<svg viewBox="0 0 40 54" aria-hidden="true"><use href="#ico-pin"/></svg>';
-      return pin;
+      const w = d.size, h = Math.round(d.size * 54 / 40);
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      inner.style.width = w + 'px';
+      inner.style.height = h + 'px';
+      inner.innerHTML = '<span><svg viewBox="0 0 40 54" aria-hidden="true"><use href="#ico-pin"/></svg></span>';
+      // Igal pinil veidi erinev kõikumise rütm
+      inner.firstChild.style.animationDelay = `${-(Math.random() * 4).toFixed(2)}s`;
+      el.setAttribute('aria-label', nameOf(d.iso));
+      if (d.iso === state.selected) el.classList.add('active');
+      pinEls[d.iso] = el;
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); selectCountry(d.iso); });
+    } else {
+      const t = PLACES[d.place.type];
+      el.style.width = t.w + 'px';
+      el.style.height = t.h + 'px';
+      inner.style.width = t.w + 'px';
+      inner.style.height = t.h + 'px';
+      inner.innerHTML = `<svg viewBox="${t.view}" aria-hidden="true"><use href="#${t.icon}"/></svg>`;
+      el.setAttribute('aria-label', `${t.name}: ${d.place.name}`);
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); openPlace(d.place); });
     }
-    const t = PLACE_TYPES[d.type];
-    const node = document.createElement('div');
-    node.className = `marker ${d.type}`;
-    node.setAttribute('role', 'button');
-    node.setAttribute('aria-label', `${t.name}: ${d.name}`);
-    node.title = `${d.name} · ${t.name}${d.volume !== null ? ' · ' + fmt(d.volume) + ' ' + (d.unit || '') : ''}`;
-    node.innerHTML = `<svg viewBox="${t.view}" aria-hidden="true"><use href="#${t.icon}"/></svg>`;
-    node._place = d;
-    node.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      openPlace(d);
-    });
-    return node;
+    el.appendChild(inner);
+
+    // Hiire all: pöörlemine seisma (muidu liigub kujuke klõpsu ajal eest ära) + kohtspikker
+    el.addEventListener('mouseenter', () => { pauseRotation(true); showTip(d); });
+    el.addEventListener('mousemove', moveTip);
+    el.addEventListener('mouseleave', () => { if (!state.selected) pauseRotation(false); hideTip(); });
+    return el;
   }
 
-  function openPlace(d) {
-    selected = null;
-    $('popup').hidden = true;
-    closeFlow();
-    selectedPlace = d;
-    refresh();
-    renderPoints();
-    renderPlacePopup();
-  }
-
-  // Leiab nähtava kujukese, mille (ümbritsetud) kast sisaldab antud punkti. Nii on klikitav ala
-  // suurem kui ikoon ise ja klõps ei lähe kogemata riigile.
-  function markerAt(x, y, PAD = 16) {
-    let best = null;
-    let bestDist = Infinity;
-    for (const node of document.querySelectorAll('.marker:not(.pin)')) {
-      if (node.style.opacity === '0') continue; // gloobuse taga
-      const r = node.getBoundingClientRect();
-      if (x < r.left - PAD || x > r.right + PAD || y < r.top - PAD || y > r.bottom + PAD) continue;
-      const dist = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
-      if (dist < bestDist) { best = node; bestDist = dist; }
+  // Kohtspikker kujukeste jaoks
+  function showTip(d) {
+    const tip = $('tip');
+    if (d.kind === 'pin') {
+      const v = valueFor(rowOf(d.iso), state.tint);
+      tip.innerHTML = `<b>${esc(nameOf(d.iso))}</b><br>${v !== null ? fmt(v) + ' puud' : MISSING}`;
+    } else {
+      const p = d.place;
+      tip.innerHTML = `<b>${esc(p.name)}</b><br>${PLACES[p.type].name}`
+        + (p.volume !== null ? ` · ${fmt(p.volume)} ${esc(p.unit)}` : '');
     }
-    return best ? best._place : null;
+    tip.hidden = false;
+  }
+  function moveTip(ev) {
+    const tip = $('tip');
+    tip.style.left = ev.clientX + 'px';
+    tip.style.top = ev.clientY + 'px';
+  }
+  function hideTip() { $('tip').hidden = true; }
+
+  // Mis kaardil näha on: avalehel pinid, tarneahela vaates kaared, rõngad, farmid/tehased
+  function renderLayers() {
+    hideTip();
+    for (const k of Object.keys(pinEls)) delete pinEls[k];
+
+    if (state.mode === 'both') {
+      const max = maxBy[state.tint];
+      const pins = [];
+      for (const f of features) {
+        const iso = f.properties.ADM0_A3;
+        const v = valueFor(rowOf(iso), state.tint);
+        if (v === null) continue;
+        const c = centers[iso];
+        pins.push({
+          kind: 'pin', iso, lat: c.lat, lng: c.lng,
+          size: Math.round(24 + 18 * Math.sqrt(max ? v / max : 0)),
+          // laine üle maakera: pinid ilmuvad läänest itta
+          delay: +(((c.lng + 180) / 360) * 1.1).toFixed(2),
+        });
+      }
+      globe.htmlElementsData(pins).arcsData([]).ringsData([]);
+      return;
+    }
+
+    const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+    const yearFlows = flows.filter((f) => f.year === state.year && types.includes(f.type));
+    const placeType = state.mode === 'live' ? 'farm' : 'factory';
+    const shown = placesForYear().filter((p) => p.type === placeType);
+
+    const rings = [];
+    const seen = new Set();
+    for (const f of yearFlows) {
+      const key = f.from + f.type;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rings.push({ lat: f.sLat, lng: f.sLng, color: ARCS[f.type].color });
+    }
+
+    globe
+      .htmlElementsData(shown.map((p, i) => ({ kind: 'place', place: p, lat: p.lat, lng: p.lng, delay: 0.4 + i * 0.06 })))
+      .arcsData(yearFlows)
+      .ringsData(REDUCED ? [] : rings);
   }
 
-  // Gloobuse pind tumesinine
-  // Gloobuse pind: heleda ookeani sinine (cartoon-stiil)
-  const mat = globe.globeMaterial();
-  mat.color.set('#74c3e6');
-  mat.emissive.set('#0e3a57');
-  mat.shininess = 12;
+  // Iga koha kohta uusim rida, mis pole valitud aastast uuem (tühi aasta = alati)
+  function placesForYear() {
+    const best = {};
+    for (const p of places) {
+      if (p.year !== null && p.year > state.year) continue;
+      const key = p.type + '|' + p.name;
+      if (!best[key] || (p.year ?? -Infinity) > (best[key].year ?? -Infinity)) best[key] = p;
+    }
+    return Object.values(best);
+  }
 
-  let autoRotateWanted = true;
-  globe.controls().autoRotate = true;
-  globe.controls().autoRotateSpeed = 0.35;
-  // Pöörlemine peatub päriselt, kui kasutaja gloobust puudutab
-  globe.controls().addEventListener('start', () => {
-    autoRotateWanted = false;
-    globe.controls().autoRotate = false;
-  });
-  // Kui hiir on farmi/tehase kujukese lähedal, peatame pöörlemise ajutiselt. Muidu liigub kujuke
-  // klõpsu ajal ära ja seda peab taga ajama.
-  let moveTick = false;
-  window.addEventListener('pointermove', (ev) => {
-    if (moveTick || !autoRotateWanted) return;
-    moveTick = true;
-    requestAnimationFrame(() => {
-      moveTick = false;
-      globe.controls().autoRotate = !markerAt(ev.clientX, ev.clientY, 70);
+  function flyTo(lat, lng, altitude = 1.7) {
+    const mobile = window.innerWidth <= 760;
+    // Paneel katab paremat poolt (mobiilis alumist), nihutame vaate nii, et riik jääks nähtavale
+    globe.pointOfView({
+      lat: mobile ? lat - 14 : lat,
+      lng: mobile ? lng : lng + 16,
+      altitude,
+    }, REDUCED ? 0 : 1200);
+  }
+
+  // ---------- Paneel ----------
+
+  function openPanel(html) {
+    const panel = $('panel');
+    panel.classList.remove('closing');
+    $('panel-body').innerHTML = html;
+    panel.scrollTop = 0;
+    // Animatsioon algusest (kui paneel juba lahti oli)
+    if (!panel.hidden) {
+      for (const el of $('panel-body').children) {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      }
+    }
+    panel.hidden = false;
+    $('plus').hidden = true;
+    countUp(panel);
+  }
+
+  function closePanel() {
+    const panel = $('panel');
+    if (panel.hidden) return;
+    state.selected = null;
+    refreshPolygons();
+    setActivePin();
+    let finished = false;
+    const done = () => {
+      // vahepeal uuesti avatud paneeli ei peida
+      if (finished || (!REDUCED && !panel.classList.contains('closing'))) return;
+      finished = true;
+      panel.hidden = true;
+      panel.classList.remove('closing');
+      $('plus').hidden = state.route.key === 'about';
+    };
+    if (REDUCED) done();
+    else {
+      panel.classList.add('closing');
+      panel.addEventListener('animationend', (ev) => { if (ev.target === panel) done(); });
+      setTimeout(done, 450); // varuks, kui animatsioon ei käivitu
+    }
+    rotateWanted = !REDUCED;
+    pauseRotation(false);
+  }
+
+  // Numbrid "jooksevad" nullist õige väärtuseni
+  function countUp(root) {
+    root.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (REDUCED || !target) { el.textContent = fmt(target) + suffix; return; }
+      const t0 = performance.now();
+      const dur = 1000;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      // Varuks: kui brauser animatsiooni peatab (taustal olev vaheleht), näita õiget arvu ikkagi
+      setTimeout(() => { el.textContent = fmt(target) + suffix; }, dur + 150);
     });
-  });
-
-  function refresh() {
-    // globe.gl uuendab värve, kui accessor'id uuesti anda
-    globe.polygonCapColor(globe.polygonCapColor())
-         .polygonAltitude(globe.polygonAltitude());
   }
 
-  function resize() { globe.width(window.innerWidth).height(window.innerHeight); }
-  window.addEventListener('resize', resize);
-  resize();
+  const statHtml = (label, value, unit = ' tk') => {
+    if (value === null || value === undefined) {
+      return `<div class="stat"><span class="stat-k">${esc(label)}</span><span class="stat-v missing">${MISSING}</span></div>`;
+    }
+    return `<div class="stat"><span class="stat-k">${esc(label)}</span>`
+      + `<span class="stat-v" data-count="${value}" data-suffix="${esc(unit)}">0</span></div>`;
+  };
+  const textOr = (s) => (s ? esc(s) : `<span class="missing-txt">${MISSING}</span>`);
+  const yearLabel = () => `${state.year}${isForecast() ? ' · prognoos' : ''}`;
 
-  // --- Riigi infopaneel ---
+  // Algvaade ("+" nupp): juhend ja riikide edetabel
+  function overviewHtml() {
+    const list = [];
+    const rows = byYear[state.year] || {};
+    for (const iso of Object.keys(rows)) {
+      const v = valueFor(rows[iso], state.tint);
+      if (v !== null) list.push({ iso, v });
+    }
+    list.sort((a, b) => b.v - a.v);
+    const top = list.slice(0, 8);
+    const max = top.length ? top[0].v : 0;
+    const rank = top.length
+      ? `<ol class="rank">${top.map((r, i) => `
+          <li><button type="button" data-iso="${esc(r.iso)}">
+            <span class="n">${i + 1}</span><span>${esc(nameOf(r.iso))}</span><span class="v">${fmt(r.v)}</span>
+            <span class="bar"><i style="width:${(r.v / max) * 100}%;animation-delay:${0.25 + i * 0.06}s"></i></span>
+          </button></li>`).join('')}</ol>`
+      : `<p class="missing-txt">Selle aasta kohta andmeid veel pole.</p>`;
+    return `
+      <p class="p-kicker">${esc(yearLabel())}</p>
+      <h2 class="p-title">Vali riik</h2>
+      <p class="p-hint">Klõpsa gloobusel riigil või kuusel, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
+      <p class="label">Enim puid · ${esc(TINTS[state.tint].name.toLowerCase())}</p>
+      ${rank}`;
+  }
 
-  // Riigi eksport/import: voogude summa (ainult tükkides) valitud aasta ja tüübi kohta.
-  // Tagastab null, kui sellist vooandmete rida pole.
+  // Ekspordi ja impordi summa (ainult tükkides) valitud aastal
   function flowSum(iso, dir, type) {
     let sum = null;
-    for (const f of flowsByYear[year] || []) {
-      if (f.type !== type || f.volume === null || (f.unit && f.unit !== 'tk')) continue;
+    for (const f of flows) {
+      if (f.year !== state.year || f.type !== type || f.volume === null) continue;
+      if (f.unit && f.unit !== 'tk') continue;
       if ((dir === 'out' ? f.from : f.to) !== iso) continue;
-      sum = (sum ?? 0) + f.volume;
+      sum = (sum || 0) + f.volume;
     }
     return sum;
   }
 
-  // Paneeli ülemised read sõltuvad vaatest: avalehel puude arvud, tarneahelas eksport ja import
-  function statRows(iso, row) {
-    const tk = (n) => (n !== null && n !== undefined ? fmt(n) + ' tk' : null);
-    if (mode === 'artificial') {
-      return [['Tehispuude eksport', tk(flowSum(iso, 'out', 'artificial'))],
-              ['Tehispuude import', tk(flowSum(iso, 'in', 'artificial'))]];
+  function countryHtml(iso) {
+    const row = rowOf(iso);
+    const tint = state.tint;
+
+    let stats;
+    if (state.mode === 'artificial') {
+      stats = [
+        statHtml('Kunstkuuski riigis', row ? row.art : null),
+        statHtml('Tehispuude eksport', flowSum(iso, 'out', 'artificial')),
+        statHtml('Tehispuude import', flowSum(iso, 'in', 'artificial')),
+      ];
+    } else if (state.mode === 'live') {
+      stats = [
+        statHtml('Päris kuuski riigis', row ? row.live : null),
+        statHtml('Päris puude eksport', flowSum(iso, 'out', 'live')),
+        statHtml('Päris puude import', flowSum(iso, 'in', 'live')),
+      ];
+    } else {
+      stats = [
+        statHtml('Puid kokku', valueFor(row, 'both')),
+        statHtml('Päris puud', row ? row.live : null),
+        statHtml('Kunstkuused', row ? row.art : null),
+      ];
     }
-    if (mode === 'live') {
-      return [['Päris puude eksport', tk(flowSum(iso, 'out', 'live'))],
-              ['Päris puude import', tk(flowSum(iso, 'in', 'live'))]];
-    }
-    return [['Puid kokku', tk(row?.total)], ['Päris puud', tk(row?.live)], ['Kunstkuused', tk(row?.art)]];
+
+    // Faktid: üldised alati, ülejäänud puutüübi järgi
+    const facts = (factsByIso[iso] || []).filter((f) =>
+      tint === 'both' || f.category === 'general' || f.category === tint);
+    const factTexts = facts.map((f) => f.fact);
+    if (row && row.topFact && !factTexts.includes(row.topFact)) factTexts.unshift(row.topFact);
+    const withImg = facts.find((f) => f.image);
+    const img = (row && row.image) || (withImg && withImg.image);
+    const credit = !(row && row.image) && withImg ? withImg.credit : '';
+
+    const showLive = tint !== 'artificial';
+    const showArt = tint !== 'live';
+    const more = `
+      <details class="more">
+        <summary>Rohkem infot</summary>
+        <div class="more-body">
+          ${showLive ? `
+            <h4>Päris kuused</h4>
+            <dl><dt>Peamine sort</dt><dd>${textOr(row && row.species)}</dd></dl>
+            <p class="label">Kasvatusprotsess</p><p>${textOr(row && row.growing)}</p>
+            <p class="label">Trend</p><p>${textOr(row && row.trend)}</p>` : ''}
+          ${showArt ? `
+            <h4>Kunstkuused</h4>
+            <dl>
+              <dt>Toodetakse riigis</dt><dd>${row && row.production !== null ? fmt(row.production) + ' tk' : textOr('')}</dd>
+              <dt>Materjal</dt><dd>${textOr(row && row.material)}</dd>
+            </dl>
+            <p class="label">Jalajälg</p><p>${textOr(row && row.footprint)}</p>
+            <p class="label">Utiliseerimine</p><p>${textOr(row && row.disposal)}</p>` : ''}
+        </div>
+      </details>`;
+
+    const sourceBits = [row && row.source, row && row.team].filter(Boolean).map(esc);
+    return `
+      <p class="p-kicker">${esc(yearLabel())}</p>
+      <h2 class="p-title">${esc(nameOf(iso))}</h2>
+      <div class="stats">${stats.join('')}</div>
+      ${img ? `<figure class="p-photo"><img src="${esc(img)}" alt="${esc(nameOf(iso))}" loading="lazy" onerror="this.parentElement.remove()">${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>` : ''}
+      ${factTexts.length
+        ? `<ul class="facts">${factTexts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+        : `<p class="p-hint">Fakte selle riigi kohta veel pole.</p>`}
+      ${more}
+      <p class="p-source">Allikas: ${sourceBits.length ? sourceBits.join(' · ') : MISSING}</p>`;
   }
 
-  function renderStats(rows, placeholder = false) {
-    $('p-stats').replaceChildren(...rows.map(([label, value]) => {
-      const line = document.createElement('div');
-      line.className = 'stat';
-      line.append(`${label}: `);
-      let v;
-      if (placeholder) v = document.createTextNode('…');
-      else if (value === null) { v = document.createElement('em'); v.textContent = MISSING; }
-      else { v = document.createElement('strong'); v.textContent = value; }
-      line.append(v);
-      return line;
-    }));
+  function selectCountry(iso) {
+    if (state.route.key === 'about') return;
+    state.selected = iso;
+    refreshPolygons();
+    setActivePin();
+    rotateWanted = false;
+    pauseRotation(true);
+    openPanel(countryHtml(iso));
+    const c = centers[iso];
+    if (c) flyTo(c.lat, c.lng);
   }
 
-  // "+" nupp avab paneeli ka siis, kui riiki pole valitud: näitab "Vali riik" ja tühje ridu
-  function openPlaceholder() {
-    $('popup-name').textContent = 'Vali riik';
-    setYearLine($('popup-year'), year, forecastYears.has(year));
-    renderStats(statRows(null, null), true);
-    $('p-facts').replaceChildren(Object.assign(document.createElement('li'),
-      { className: 'missing', textContent: 'Vali gloobuselt riik, et näha selle andmeid.' }));
-    const box = $('popup-image');
-    box.textContent = 'Pilt';
-    $('popup').querySelector('.more').hidden = true;
-    $('popup').querySelector('.source').hidden = true;
-    $('popup').hidden = false;
+  function setActivePin() {
+    for (const [iso, el] of Object.entries(pinEls)) el.classList.toggle('active', iso === state.selected);
   }
 
-  function renderCountryPopup() {
-    if (!selected) return;
-    const row = rowOf(selected);
-    const iso = selected.properties.ADM0_A3;
-    const name = (row && row.country_et) || nameOfIso(iso);
-    $('popup-name').textContent = name;
-    setYearLine($('popup-year'), year, forecastYears.has(year));
-    const tk = (n) => (n !== null && n !== undefined ? fmt(n) + ' tk' : null);
-
-    renderStats(statRows(iso, row));
-    $('popup').querySelector('.more').hidden = false;
-    $('popup').querySelector('.source').hidden = false;
-
-    // Filtriga valitud tüübi lõigud
-    $('sec-live').hidden = tint === 'artificial';
-    $('sec-art').hidden = tint === 'live';
-    setValue($('p-species'), row?.species);
-    setValue($('p-growing'), row?.growing);
-    setValue($('p-trend'), row?.trend);
-    setValue($('p-production'), tk(row?.production));
-    setValue($('p-material'), row?.material);
-    setValue($('p-footprint'), row?.footprint);
-    setValue($('p-disposal'), row?.disposal);
-    setValue($('p-source'), row?.source);
-
-    // Faktid: riigi enda fakt (countries.csv) + facts.csv read valitud kategooriatest
-    const facts = [];
-    if (row?.fact) facts.push({ fact: row.fact });
-    const cats = MODE_FACT_CATS[tint];
-    for (const f of factsByIso[iso] || []) {
-      if (cats.includes(f.category) && !facts.some((x) => x.fact === f.fact)) facts.push(f);
-    }
-    const list = $('p-facts');
-    list.replaceChildren(...(facts.length ? facts : [{ fact: MISSING, missing: true }]).map((f) => {
-      const li = document.createElement('li');
-      li.textContent = f.fact;
-      if (f.missing) li.className = 'missing';
-      return li;
-    }));
-
-    // Pilt: riigi oma pilt, muidu esimene faktipilt
-    const withImage = (factsByIso[iso] || []).find((f) => f.image);
-    if (row?.image) showImage(row.image, name);
-    else if (withImage) showImage(withImage.image, name, withImage.credit);
-    else showImage(null, name);
-    $('popup').hidden = false;
+  function openFlow(d) {
+    state.selected = null;
+    refreshPolygons();
+    rotateWanted = false;
+    pauseRotation(true);
+    const c = ARCS[d.type].color;
+    openPanel(`
+      <p class="p-kicker">${esc(FLOW_NAMES[d.type])} · ${esc(yearLabel())}</p>
+      <div class="flow-route" style="color:${c === '#f2c94c' ? '#b8901c' : c}">
+        <span>${esc(nameOf(d.from))}</span><span class="arrow"></span><span>${esc(nameOf(d.to))}</span>
+      </div>
+      <div class="stats">
+        ${statHtml('Kogus', d.volume, d.unit ? ' ' + d.unit : '')}
+        ${d.material ? `<div class="stat"><span class="stat-k">Materjal</span><span class="stat-v">${esc(d.material)}</span></div>` : ''}
+      </div>
+      ${d.note ? `<ul class="facts"><li>${esc(d.note)}</li></ul>` : ''}
+      <p class="p-source">Allikas: ${d.source ? esc(d.source) : MISSING}</p>`);
   }
 
-  // --- Farmi / tehase pop-up ---
-  function renderPlacePopup() {
-    const d = selectedPlace;
-    if (!d) return;
-    $('place-title').textContent = d.name;
-    $('place-year').textContent = d.year !== null ? `Andmed: ${d.year}` : '';
-    $('place-year').classList.toggle('forecast', d.year !== null && forecastYears.has(d.year));
-    setValue($('pl-type'), PLACE_TYPES[d.type].name);
-    setValue($('pl-country'), d.iso ? nameOfIso(d.iso) : null);
-    setValue($('pl-product'), d.product);
-    setValue($('pl-volume'), d.volume !== null ? `${fmt(d.volume)} ${d.unit || ''}`.trim() : null);
-    setValue($('pl-note'), d.note);
-    setValue($('pl-source'), d.source);
-    $('place-popup').hidden = false;
+  function openPlace(p) {
+    state.selected = null;
+    refreshPolygons();
+    rotateWanted = false;
+    pauseRotation(true);
+    openPanel(`
+      <p class="p-kicker">${esc(PLACES[p.type].name)}${p.year !== null ? ' · ' + p.year : ''}</p>
+      <h2 class="p-title small">${esc(p.name)}</h2>
+      <div class="stats">
+        ${statHtml(p.type === 'farm' ? 'Kasvatatakse aastas' : 'Toodetakse aastas', p.volume, p.unit ? ' ' + p.unit : '')}
+        <div class="stat"><span class="stat-k">Riik</span><span class="stat-v">${esc(nameOf(p.iso))}</span></div>
+        <div class="stat"><span class="stat-k">${p.type === 'farm' ? 'Puuliik' : 'Toode'}</span><span class="stat-v">${p.product ? esc(p.product) : `<span class="missing-txt">${MISSING}</span>`}</span></div>
+      </div>
+      ${p.note ? `<ul class="facts"><li>${esc(p.note)}</li></ul>` : ''}
+      <p class="p-source">Allikas: ${[p.source, p.team].filter(Boolean).map(esc).join(' · ') || MISSING}</p>`);
+    flyTo(p.lat, p.lng, 1.5);
   }
 
-  function closePlace() {
-    $('place-popup').hidden = true;
-    selectedPlace = null;
+  // Kui filter muutub, uuendame avatud paneeli sisu
+  function rerenderPanel() {
+    if ($('panel').hidden) return;
+    if (state.selected) openPanel(countryHtml(state.selected));
+    else if ($('panel-body').querySelector('.rank, .p-hint')) openPanel(overviewHtml());
+    else closePanel();
   }
 
-  // Kujukesed valitud aasta ja vaate järgi, lisaks valitud riigi kuusekujuline pin
-  function renderPoints() {
-    const visible = (showChains ? placesForYear(year) : []).filter((p) => mode === 'both' || PLACE_TYPES[p.type].mode === mode);
-    const items = [...visible];
-    if (selected) {
-      const c = centers[selected.properties.ADM0_A3];
-      if (c) items.push({ kind: 'pin', lat: c.lat, lng: c.lng });
-    }
-    globe.htmlElementsData(items);
-    if (selectedPlace) {
-      const s = selectedPlace;
-      selectedPlace = visible.find((p) => p.name === s.name && p.lat === s.lat && p.lng === s.lng
-        && p.type === s.type) || null;
-      if (selectedPlace) renderPlacePopup(); else closePlace();
-    }
+  // ---------- Filter, legend, märgid ----------
+
+  function buildFilter() {
+    $('year-pills').innerHTML = years.map((y) =>
+      `<button type="button" role="radio" data-year="${y}">${y}${forecastYears.has(y) ? ' <small>· prognoos</small>' : ''}</button>`).join('');
+    syncFilter();
+
+    $('filter-btn').addEventListener('click', () => toggleFilter());
+    $('year-pills').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-year]');
+      if (!b) return;
+      state.year = Number(b.dataset.year);
+      applyFilters();
+    });
+    $('type-pills').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-tint]');
+      if (!b) return;
+      state.tint = b.dataset.tint;
+      applyFilters();
+    });
+    document.addEventListener('pointerdown', (ev) => {
+      if (!$('filter-panel').hidden && !$('filter').contains(ev.target)) toggleFilter(false);
+    });
   }
 
-  function closeCountry() {
-    $('popup').hidden = true;
-    const hadSelection = !!selected;
-    selected = null;
-    refresh();
-    if (hadSelection) renderPoints(); // pin ära
-  }
-
-  // --- Voo pop-up ---
-  function renderFlowPopup() {
-    const d = selectedFlow;
-    if (!d) return;
-    $('flow-title').textContent = `${nameOfIso(d.from)} → ${nameOfIso(d.to)}`;
-    setYearLine($('flow-year'), d.year, forecastYears.has(d.year));
-    setValue($('f-type'), TYPE_NAMES[d.type] + (d.material ? ' (' + d.material + ')' : ''));
-    setValue($('f-volume'), d.volume !== null ? `${fmt(d.volume)} ${d.unit || ''}`.trim() : null);
-    setValue($('f-note'), d.note);
-    setValue($('f-source'), d.source);
-    $('flow-popup').hidden = false;
-  }
-
-  function closeFlow() {
-    $('flow-popup').hidden = true;
-    selectedFlow = null;
-  }
-
-  $('popup-close').addEventListener('click', closeCountry);
-  $('flow-close').addEventListener('click', closeFlow);
-  $('place-close').addEventListener('click', closePlace);
-  // Ristike paneeli nurgas sulgeb paneeli samamoodi nagu "–" nupp all
-  $('popup-x').addEventListener('click', closeCountry);
-  $('flow-x').addEventListener('click', closeFlow);
-  $('place-x').addEventListener('click', closePlace);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeCountry(); closeFlow(); closePlace(); }
-  });
-
-  // --- Aasta valimine ---
-  function setYear(y) {
-    year = y;
-    const forecast = forecastYears.has(y);
-
-    $('sel-year').value = String(y);
-    $('legend-year').textContent = forecast ? `${y} (prognoos)` : y;
-
-    renderArcs();
-    renderPoints();
-    renderCountryPopup();
-    refresh();
-  }
-
-  // Kaared valitud aasta ja lüliti järgi; need, mille otspunkti asukohta ei leia, jätame välja
-  function renderArcs() {
-    const forecast = forecastYears.has(year);
-    const types = MODE_FLOW_TYPES[mode];
-    const arcs = (showChains ? flowsByYear[year] || [] : [])
-      .filter((f) => types.includes(f.type))
-      .filter((f) => {
-        const ok = centers[f.from] && centers[f.to];
-        if (!ok) console.warn('Voo riigikoodi ei leitud kaardilt:', f.from, f.to);
-        return ok;
-      })
-      .map((f) => ({
-        ...f,
-        forecast,
-        startLat: centers[f.from].lat, startLng: centers[f.from].lng,
-        endLat: centers[f.to].lat, endLng: centers[f.to].lng,
-      }));
-    globe.arcsData(arcs)
-         .arcStartLat('startLat').arcStartLng('startLng')
-         .arcEndLat('endLat').arcEndLng('endLng');
-
-    // Avatud voo pop-up: leia sama vool uuesti või sulge
-    if (selectedFlow) {
-      const s = selectedFlow;
-      selectedFlow = arcs.find((a) => a.from === s.from && a.to === s.to && a.type === s.type
-        && a.material === s.material) || null;
-      if (selectedFlow) renderFlowPopup(); else closeFlow();
-    }
-  }
-
-  // --- Vaade: avaleht ('both'), tehispuu tarneahel ('artificial'), loodusliku puu tarneahel ('live') ---
-  // Avalehel (mode = 'both') on puhas gloobus: ainult riikide värvid ja pop-up faktidega.
-  function setMode(m) {
-    mode = m;
-    showChains = m !== 'both';
-    // Legendis ainult valitud tarneahela read
-    document.querySelector('.legend-arcs').hidden = !showChains;
-    for (const d of document.querySelectorAll('.legend-arcs [data-for]')) d.hidden = d.dataset.for !== m;
-    renderArcs();
-    renderPoints();
-    setTint(m); // vaade seab filtri puutüübi algväärtuse (kasutaja saab seda filtrist muuta)
-  }
-
-  // --- Filter: puutüüp (riikide värv, legend ja pop-up) ---
-  function setTint(t) {
-    tint = t;
-    $('sel-type').value = t;
-    $('legend-label').textContent = MODE_LABELS[t];
-    $('legend-max').textContent = fmt(maxByMode[t]);
-    renderCountryPopup();
-    refresh();
-  }
-
-  // --- Menüü ja lehtede vahetus (aadressi #-osa: #/, #/tehispuu, #/loodus, #/meist) ---
-  const ROUTES = { avaleht: 'both', tehispuu: 'artificial', loodus: 'live', meist: null };
-  const contentCache = {};
-  let routeToken = 0;
-
-  // Loeb sisu/<nimi>.html. Tagastab DocumentFragmendi või null, kui fail puudub või on tühi.
-  async function loadContent(name) {
-    if (!(name in contentCache)) {
-      let html = '';
-      try {
-        const r = await fetch(`sisu/${name}.html`);
-        if (r.ok) html = await r.text();
-      } catch (e) { console.warn('Sisu laadimine ebaõnnestus:', name, e); }
-      const tpl = document.createElement('template');
-      tpl.innerHTML = html;
-      tpl.content.querySelectorAll('script').forEach((s) => s.remove());
-      const empty = !tpl.content.textContent.trim() && !tpl.content.querySelector('img');
-      contentCache[name] = empty ? null : tpl.content;
-    }
-    return contentCache[name];
-  }
-
-  const routeName = () => {
-    const n = location.hash.replace(/^#\/?/, '');
-    return n in ROUTES ? n : 'avaleht';
-  };
-
-  // --- Avalehe sissejuhatus: suur pealkiri, gloobus ilmub scrollides sujuvalt ---
-  const scroller = $('scroller');
-  const hero = $('hero');
-  let homeActive = false;
-  let ticking = false;
-  const clamp01 = (x) => Math.min(1, Math.max(0, x));
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  const FINAL_ALTITUDE = 2.5;
-
-  function applyProgress() {
-    if (!homeActive) return;
-    const max = scroller.scrollHeight - scroller.clientHeight;
-    const p = max > 0 ? clamp01(scroller.scrollTop / max) : 1;
-    const g = easeOut(clamp01((p - 0.25) / 0.65)); // gloobuse esiletulek
-
-    hero.style.opacity = String(1 - clamp01(p * 1.7));
-    hero.style.transform = `translateY(${-p * 90}px) scale(${1 + p * 0.12})`;
-
-    el.style.opacity = String(g);
-    el.style.transform = g >= 1 ? '' : `translateY(${(1 - g) * 10}vh) scale(${0.78 + 0.22 * g})`;
-    globe.pointOfView({ altitude: 4.4 - (4.4 - FINAL_ALTITUDE) * g }, 0);
-
-    document.body.style.setProperty('--ui', String(clamp01((p - 0.8) / 0.2)));
-    document.body.classList.toggle('intro', p < 0.98);
-    document.body.classList.toggle('nav-in', p > 0.12); // menüü ilmub, kui hakatakse alla scrollima
-    // Kui gloobus on täielikult nähtav, annab scroller hiirelt gloobusele kontrolli
-    scroller.style.pointerEvents = p >= 0.995 ? 'none' : 'auto';
-    $('to-top').hidden = p < 0.98;
-  }
-
-  function enterHome() {
-    if (homeActive) return;
-    homeActive = true;
-    document.body.classList.add('home', 'intro');
-    hero.hidden = false;
-    scroller.hidden = false;
-    scroller.scrollTop = 0;
-    applyProgress();
-  }
-
-  function leaveHome() {
-    homeActive = false;
-    document.body.classList.remove('home', 'intro', 'nav-in');
-    hero.hidden = true;
-    scroller.hidden = true;
-    for (const prop of ['opacity', 'transform']) { el.style[prop] = ''; hero.style[prop] = ''; }
-    document.body.style.removeProperty('--ui');
-    $('to-top').hidden = true;
-    globe.pointOfView({ altitude: FINAL_ALTITUDE }, 600);
-  }
-
-  scroller.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { ticking = false; applyProgress(); });
-  });
-  window.addEventListener('resize', applyProgress);
-  const toTop = () => scroller.scrollTo({ top: 0, behavior: 'smooth' });
-  $('to-top').addEventListener('click', toTop);
-  // "Avaleht" menüüs viib gloobuse juurest tagasi pealkirjani
-  document.querySelector('#nav a[data-route="avaleht"]').addEventListener('click', () => {
-    if (homeActive && routeName() === 'avaleht') toTop();
-  });
-
-  async function route() {
-    const name = routeName();
-    const token = ++routeToken;
-    for (const a of document.querySelectorAll('#nav a')) {
-      if (a.dataset.route === name) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    }
-    const frag = name === 'meist' ? await loadContent(name) : null; // sisu/ fail on ainult Meist-lehel
-    if (token !== routeToken) return; // vahepeal vajutati mujale
-
-    const isMeist = name === 'meist';
-    document.body.classList.toggle('on-meist', isMeist);
-    if (name === 'avaleht') enterHome(); else leaveHome();
-    if (isMeist) {
-      closeCountry(); closeFlow(); closePlace();
-      globe.pauseAnimation(); // säästab arvuti jõudu, kui gloobust pole näha
-      // Tühi sisu = tühi leht (kaart peidetakse CSS-iga)
-      $('meist-content').replaceChildren(...(frag ? [frag.cloneNode(true)] : []));
-      $('page-meist').hidden = false;
-      $('page-meist').scrollTop = 0;
-      return;
-    }
-    $('page-meist').hidden = true;
-    globe.resumeAnimation();
-    setMode(ROUTES[name]);
-  }
-  window.addEventListener('hashchange', route);
-
-  // --- Filtripaneel all vasakul: aasta ja puutüüp ---
-  $('sel-year').replaceChildren(...years.map((y) => new Option(forecastYears.has(y) ? `${y} · prognoos` : String(y), String(y))));
-  $('sel-year').addEventListener('change', () => setYear(Number($('sel-year').value)));
-  $('sel-type').addEventListener('change', () => setTint($('sel-type').value));
-  function toggleFilter(open) {
+  function toggleFilter(open = $('filter-panel').hidden) {
     $('filter-panel').hidden = !open;
-    $('filter-btn').hidden = open;
     $('filter-btn').setAttribute('aria-expanded', String(open));
   }
-  $('filter-btn').addEventListener('click', () => toggleFilter(true));
-  $('filter-close').addEventListener('click', () => toggleFilter(false));
 
-  // --- Plusnupp all paremal: avab infopaneeli; "–" paneelis sulgeb selle ---
-  $('plus-btn').addEventListener('click', () => {
-    if (selected) renderCountryPopup(); else openPlaceholder();
-  });
-  const syncPlus = () => {
-    $('plus-btn').hidden = ['popup', 'flow-popup', 'place-popup'].some((id) => !$(id).hidden);
-  };
-  const popupWatcher = new MutationObserver(syncPlus);
-  for (const id of ['popup', 'flow-popup', 'place-popup']) popupWatcher.observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+  function syncFilter() {
+    $('year-pills').querySelectorAll('button').forEach((b) =>
+      b.setAttribute('aria-checked', String(Number(b.dataset.year) === state.year)));
+    $('type-pills').querySelectorAll('button').forEach((b) =>
+      b.setAttribute('aria-checked', String(b.dataset.tint === state.tint)));
+  }
 
-  // --- Legend ja esimene joonistus ---
-  $('legend').hidden = false;
-  $('filter-btn').hidden = false;
-  $('testbadge').hidden = !usesTestData;
-  syncPlus();
-  setYear(year);
-  setMode(mode);
-  route();
-}
+  function applyFilters() {
+    syncFilter();
+    refreshPolygons();
+    renderLayers();
+    renderLegend();
+    renderBadge();
+    rerenderPanel();
+  }
 
-init();
+  function renderBadge() {
+    const b = $('forecast-badge');
+    const show = isForecast() && state.route.key !== 'about';
+    if (show) {
+      b.innerHTML = `<span class="dot"></span>${state.year} · PROGNOOS`;
+      b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+    }
+    b.hidden = !show;
+  }
+
+  function renderLegend() {
+    $('legend-title').textContent = TINTS[state.tint].legend + (isForecast() ? ' (prognoos)' : '');
+    const chain = $('legend-chain');
+    if (state.mode === 'both') { chain.hidden = true; return; }
+    const dashed = isForecast() ? ' dashed' : '';
+    const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+    const place = PLACES[state.mode === 'live' ? 'farm' : 'factory'];
+    chain.innerHTML = types.map((t) =>
+      `<li><span class="line${dashed}" style="color:${ARCS[t].color};background:${ARCS[t].color}"></span>${ARCS[t].name}</li>`).join('')
+      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`;
+    chain.hidden = false;
+    chain.style.marginTop = '12px';
+  }
+
+  // ---------- Menüü ja lehed ----------
+
+  function moveNavBlob() {
+    const active = document.querySelector('#nav a[aria-current="page"]');
+    const blob = document.querySelector('.nav-blob');
+    if (!active) { blob.style.width = '0'; return; }
+    blob.style.width = active.offsetWidth + 'px';
+    blob.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  let aboutLoaded = false;
+  async function loadAbout() {
+    if (aboutLoaded) return;
+    aboutLoaded = true;
+    let html = '';
+    try {
+      const r = await fetch('sisu/meist.html');
+      if (r.ok) html = (await r.text()).replace(/<!--[\s\S]*?-->/g, '').trim();
+    } catch (e) { html = ''; }
+    // Kuni tekst on kirjutamata, kaarti ei näidata (ainult menüü)
+    $('about-card').innerHTML = html;
+    $('about-card').hidden = !html;
+  }
+
+  function route() {
+    const key = location.hash.replace(/^#\/?/, '').split('/')[0];
+    const r = ROUTES[key] || ROUTES[''];
+    const prev = state.route;
+    state.route = r;
+
+    document.querySelectorAll('#nav a').forEach((a) => {
+      if (a.dataset.route === r.key) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    moveNavBlob();
+
+    // Otse alamlehele tulles jätame sissejuhatuse vahele
+    if (state.intro && r.key !== 'home') leaveIntro(true);
+
+    const about = r.key === 'about';
+    document.body.classList.toggle('about', about);
+    $('about').hidden = !about;
+    if (about) {
+      loadAbout();
+      closePanel();
+      toggleFilter(false);
+      $('plus').hidden = true;
+      $('view-head').hidden = true;
+      renderBadge();
+      return;
+    }
+    $('plus').hidden = !$('panel').hidden;
+
+    const modeChanged = !prev || prev.mode !== r.mode || prev.key === 'about';
+    if (modeChanged) {
+      state.mode = r.mode;
+      state.tint = r.mode; // vaade seab filtri puutüübi algväärtuse
+      if (!$('panel').hidden && !state.selected) closePanel();
+    }
+
+    const head = $('view-head');
+    if (r.title) {
+      $('view-title').textContent = r.title;
+      $('view-sub').textContent = r.sub;
+      head.hidden = false;
+      head.classList.remove('show'); void head.offsetWidth; head.classList.add('show');
+    } else head.hidden = true;
+
+    applyFilters();
+  }
+
+  // ---------- Sissejuhatus ----------
+
+  function buildHero() {
+    const title = $('hero-title');
+    title.innerHTML = [...'Jõulupuu'].map((ch, i) =>
+      `<span class="ch" aria-hidden="true" style="animation-delay:${(0.45 + i * 0.07).toFixed(2)}s">${ch}</span>`).join('');
+
+    $('enter').addEventListener('click', () => leaveIntro());
+    window.addEventListener('wheel', (ev) => { if (ev.deltaY > 10) leaveIntro(); }, { passive: true });
+    let y0 = null;
+    window.addEventListener('touchstart', (ev) => { y0 = ev.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', (ev) => {
+      if (y0 !== null && y0 - ev.touches[0].clientY > 40) { y0 = null; leaveIntro(); }
+    }, { passive: true });
+    window.addEventListener('keydown', (ev) => {
+      if (state.intro && ['ArrowDown', 'PageDown', ' '].includes(ev.key)) { ev.preventDefault(); leaveIntro(); }
+    });
+  }
+
+  async function leaveIntro(instant = false) {
+    if (!state.intro) return;
+    state.intro = false;
+    if (instant || REDUCED) {
+      document.body.classList.remove('intro');
+      globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }, 0);
+      return;
+    }
+    document.body.classList.add('leaving');
+    await sleep(450);
+    document.body.classList.remove('intro');
+    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }, 2400);
+    await sleep(900);
+    document.body.classList.remove('leaving');
+    moveNavBlob();
+  }
+
+  // ---------- Käivitus ----------
+
+  async function start() {
+    buildHero();
+    try {
+      await loadData();
+    } catch (e) {
+      const l = $('loading');
+      l.classList.add('error');
+      l.textContent = 'Andmeid ei õnnestunud laadida. Ava leht kohaliku serveri kaudu (npx serve).';
+      return;
+    }
+    setupGlobe();
+    buildFilter();
+
+    $('plus').addEventListener('click', () => openPanel(overviewHtml()));
+    $('panel-close').addEventListener('click', closePanel);
+    $('panel-body').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-iso]');
+      if (b) selectCountry(b.dataset.iso);
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape') return;
+      if (!$('filter-panel').hidden) toggleFilter(false);
+      else closePanel();
+    });
+    window.addEventListener('hashchange', route);
+    window.addEventListener('resize', moveNavBlob);
+    if (document.fonts) document.fonts.ready.then(moveNavBlob);
+
+    route();
+    $('loading').classList.add('done');
+  }
+
+  start();
+})();
