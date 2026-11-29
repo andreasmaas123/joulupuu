@@ -23,8 +23,12 @@ Veeru võid tühjaks jätta, aga veergu ei tohi ära kustutada.
   `Tiim USA`, `Tiim Kanada + Mehhiko`, `Tiim Lõuna-Ameerika + Kariibid`.
 - Iga tiim katab **mitu riiki**: lisa iga riigi kohta eraldi rida.
 
-Kokku on **4 faili**. Esimesed kaks (riigid ja vood) on kõige olulisemad, ülejäänud kaks lisavad
-kaardile kihte.
+Kokku on **6 faili**. Esimesed kaks (riigid ja vood) on kõige olulisemad, ülejäänud lisavad
+kaardile kihte (farmid/tehased, faktid, transpordietapid, allikate nimekiri).
+
+> **Tiimid täidavad Exceli põhja** (`Joulupuude_globaalne_andmepohi.xlsx`). Visualiseerijad
+> kannavad selle info käsitsi nendesse CSV-desse. Mis kuhu läheb, vaata faili lõpust
+> jaotist **„Excelist CSV-sse“**.
 
 ---
 
@@ -49,8 +53,12 @@ kaardile kihte.
 | `artificial_disposal` | Kuidas kunstpuud utiliseeritakse | `Enamasti prügila.` | ei |
 | `top_fact` | Üks huvitav fakt riigi kohta (1–2 lauset) | `Taani on suurim nulupuude eksportija.` | ei |
 | `image_url` | Pildi veebiaadress (algab `https://`), pilt peab olema vabalt kasutatav | `https://...jpg` | ei |
-| `source` | Allikas | `Eurostat 2024` | ei, aga väga soovitatav |
+| `source` | Allikas: tekst või `sources.csv` ID (mitu eralda `;`-ga) | `S-EST-01` | ei, aga väga soovitatav |
 | `team` | Sinu tiimi nimi | `Tiim Eesti` | ei |
+| `population` | Elanike arv | `1370000` | ei |
+| `celebrants` | Jõulude tähistajate arv | `1000000` | ei |
+
+Kui `population` on täidetud, näitab leht ka „puid 1000 elaniku kohta“ (nii saab väikest ja suurt riiki võrrelda).
 
 **Näide (kaks rida, lühendatud):**
 
@@ -78,7 +86,15 @@ sellest noole.
 | `volume` | Kui palju liigub (number) | `3500000` | ei |
 | `unit` | Ühik: `tk` (tükki) või `tonni` | `tk` | ei |
 | `note` | Vaba märkus | `Peamine eksporditee` | ei |
-| `source` | Allikas | `Eurostat Comext` | ei, aga soovitatav |
+| `source` | Allikas: tekst või `sources.csv` ID | `Eurostat Comext` | ei, aga soovitatav |
+| `chain_id` | Tarneahela ID (sama mis `routes.csv`-is), seob voo transpordietappidega | `R01-T01` | ei |
+| `product` | Tootekategooria: `Lõigatud looduslik`, `Potis eluspuu`, `Kunstjõulupuu`, `Piirkondlik alternatiiv`, `Muu` | `Potis eluspuu` | ei |
+| `status` | Kaubavoo olemasolu: `Dokumenteeritud`, `Hinnanguline`, `Teadmata` | `Dokumenteeritud` | ei |
+| `accuracy` | Koguse täpsus: `Mõõdetud / ametlik`, `Hinnang`, `Teadmata` | `Hinnang` | ei |
+| `logistics` | Logistiline selgitus (kuidas kaup liigub) | `Konteinerlaevaga Hamburgi` | ei |
+
+**Ühikud:** võib kasutada `tk`, `kg`, `t`/`tonni`, `EUR`, `USD`. Leht **ei liida eri ühikuid kokku**;
+riigi ekspordi/impordi summas on ainult `tk` read.
 
 **Näited:**
 
@@ -129,6 +145,94 @@ pereviktoriini tiim.
 | `image_credit` | Pildi autor ja litsents | `Foto: Nimi, CC BY` | ei |
 | `source` | Allikas | `Taani metsaliit` | ei, aga soovitatav |
 | `team` | Tiimi nimi | `Tiim Euroopa I` | ei |
+
+---
+
+## Fail 5: `routes.csv` – transpordietapid (tarneahela teekond)
+
+**Üks rida = üks etapp** ühest kohast teise (nt farm → jaotuskeskus → sadam → pood). Kaardil
+joonistatakse etapp madala joonena; värv näitab transpordiliiki. Kui etapi staatus pole
+`Dokumenteeritud`, on joon **katkendlik**: see näitab suunda, mitte tegelikku sõiduteed.
+
+| Veerg | Mis see on | Näide | Kohustuslik? |
+|---|---|---|---|
+| `chain_id` | Tarneahela ID, sama mis `flows.csv`-is | `R01-T01` | soovitatav |
+| `leg` | Etapi järjekorranumber | `1` | ei |
+| `from_name` | Lähtekoha nimi | `Fyni farm` | ei |
+| `from_iso3` | Lähteriigi kood | `DNK` | ei |
+| `from_lat`, `from_lng` | Lähtekoha koordinaadid (WGS84, punktiga) | `55.35`, `10.4` | **Jah** |
+| `from_precision` | `Täpne asukoht`, `Linn / piirkond`, `Riigi keskpunkt`, `Teadmata` | `Linn / piirkond` | ei |
+| `to_name`, `to_iso3`, `to_lat`, `to_lng`, `to_precision` | Sama sihtkoha kohta | | lat/lng **Jah** |
+| `transport` | `Maantee`, `Meri`, `Raudtee`, `Õhk`, `Multimodaalne`, `Teadmata` | `Meri` | ei |
+| `status` | `Dokumenteeritud`, `Hinnanguline`, `Teadmata` | `Hinnanguline` | ei |
+| `distance_km` | Vahemaa km (kui teada) | `850` | ei |
+| `source` | Allikas või `sources.csv` ID | `S-EST-02` | ei |
+| `note` | Marsruudi selgitus | `Suessi kanali kaudu` | ei |
+
+Etapid näidatakse selles tarneahela vaates, kuhu sama `chain_id`-ga voog kuulub (pärispuu või
+tehispuu), ja selle voo aastal. Klõps etapil avab kogu ahela etappide kaupa.
+
+---
+
+## Fail 6: `sources.csv` – allikate nimekiri
+
+**Üks rida = üks allikas.** Teistes failides võib veergu `source` kirjutada lihtsalt allika ID;
+leht näitab siis allika pealkirja ja (kui on) klikitava lingi.
+
+| Veerg | Mis see on | Näide |
+|---|---|---|
+| `source_id` | Kordumatu ID | `S-EST-01` |
+| `title` | Pealkiri / asutus | `Statistikaamet: metsandus 2025` |
+| `url` | Link (`https://…`) või tühi | `https://andmed.stat.ee/…` |
+| `year` | Avaldamisaasta | `2025` |
+| `accessed` | Vaatamise kuupäev | `2026-11-28` |
+| `claim` | Millist väidet toetab | `Eesti elusate puude arv` |
+| `type` | `Ametlik statistika`, `Teadusallikas`, `Ettevõte / erialaliit`, `Ajakirjandus`, `Muu` | `Ametlik statistika` |
+
+---
+
+## Excelist CSV-sse
+
+Tiimide Exceli põhja lehed ja veerud lähevad nii:
+
+**Leht „Riigid“ →**
+| Excel | CSV |
+|---|---|
+| Riik | `countries.csv` → `iso3` (kood `riigikoodid.csv`-ist) ja `country_et` |
+| Piirkond | `countries.csv` → `team` (nt `Tiim Aasia`) |
+| Elanike arv | `countries.csv` → `population` |
+| Jõulude tähistajate arv | `countries.csv` → `celebrants` |
+| Tuntumad jõulupuud riigis | `countries.csv` → `main_species` |
+| Huvitav fakt 1, 2, 3 | `facts.csv` → kolm rida (`iso3`, `fact`, `category` = `general`) |
+
+Puude arvu (`live_trees`, `artificial_trees`) ja prognoosi Exceli Riigid-lehel pole: need
+tulevad tiimide aruandest või esitlusest (2025 = tegelik, 2026 = prognoos eraldi reana).
+
+**Leht „Tarneahelad“ → `flows.csv`**
+| Excel | CSV |
+|---|---|
+| Tarneahela ID | `chain_id` |
+| Rühm / Loositud piirkond | (ei lähe kaardile) |
+| Tootekategooria | `product` ja `tree_type`: Lõigatud looduslik / Potis eluspuu / Piirkondlik alternatiiv → `live`, Kunstjõulupuu → `artificial`, materjal tehasele → `material` |
+| Puuliik / materjal | `material` (materjali puhul) või `note` |
+| Lähteriik, Sihtriik | `from_iso3`, `to_iso3` (koodid) |
+| Kaubavoo olemasolu | `status` |
+| Aasta | `year` |
+| Kogus, Koguse ühik | `volume`, `unit` |
+| Koguse täpsus | `accuracy` |
+| Logistiline selgitus | `logistics` |
+| Allika ID | `source` |
+| Märkused | `note` |
+
+**Leht „Transpordietapid“ → `routes.csv`** (veerud samas järjekorras: ID, etapi nr, lähtekoht,
+lähteriik, laius, pikkus, täpsus, sihtkoht, sihtriik, laius, pikkus, täpsus, transpordiliik,
+etapi staatus, vahemaa, allika ID, selgitus → `note`).
+
+**Leht „Allikad“ → `sources.csv`** (Allika ID, pealkiri, URL, avaldamisaasta, vaatamise kuupäev,
+millist väidet toetab, allika tüüp).
+
+Farmide ja tehaste täpsed asukohad (`places.csv`) võib võtta transpordietappide esimese
+lähtekoha järgi, kui see on farm või tehas.
 
 ---
 

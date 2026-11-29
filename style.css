@@ -295,6 +295,19 @@ body.intro #nav { opacity: 0; transform: translate(-50%, -90px); }
 }
 #view-head p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 #view-head.show { animation: rise .7s var(--ease-out) both; }
+#view-sum { margin: 2px 0 8px !important; font-size: 13px !important; color: var(--ink) !important; }
+#view-sum b { display: block; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--ink); }
+#view-sum span { color: var(--muted); }
+#test-note {
+  display: inline-block;
+  margin-top: 10px !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px !important;
+  font-weight: 500;
+  color: #7a5b00 !important;
+  background: #fff4cc;
+}
 #view-head.show h2 { animation: rise .7s var(--ease-out) both; }
 #view-head.show p { animation: rise .7s var(--ease-out) .12s both; }
 
@@ -383,7 +396,14 @@ body.intro #legend { opacity: 0; pointer-events: none; transform: translateY(30p
 }
 .scale-ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); }
 .scale-ends::after { content: none; }
-#legend-chain { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.nodata { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.nodata .sw { width: 14px; height: 10px; border-radius: 3px; background: #e4dfbd; }
+#legend-chain { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: auto auto; gap: 5px 14px; font-size: 13px; max-width: 330px; }
+#legend-chain li.sub, #legend-chain li.note { grid-column: 1 / -1; }
+#legend-chain .ring { width: 14px; height: 14px; margin: 0 7px; border: 2px solid; border-radius: 50%; }
+#legend-chain .line.thin { height: 3px; }
+#legend-chain li.sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+#legend-chain li.note { margin-top: 4px; font-size: 12px; color: var(--muted); }
 #legend-chain li { display: flex; align-items: center; gap: 10px; }
 #legend-chain .line { width: 28px; height: 4px; border-radius: 2px; }
 #legend-chain .line.dashed { background-image: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px) !important; background-color: transparent !important; height: 3px; }
@@ -510,6 +530,39 @@ details.more[open] .more-body { animation: rise .45s var(--ease-out) both; }
 .more-body p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; }
 
 .missing-txt { color: var(--muted); font-style: italic; }
+.stat-v.small { font-size: 16px; text-align: right; white-space: normal; }
+
+/* Tarneahela partnerid (kuhu saadab / kust saab) */
+.partners { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 2px; }
+.partners button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  text-align: left;
+  background: transparent;
+  transition: background .2s, transform .3s var(--ease-spring);
+}
+.partners button:hover { background: var(--green-soft); transform: translateX(4px); }
+.partners .dot { width: 10px; height: 10px; border-radius: 50%; }
+.partners small { color: var(--muted); }
+.partners .v { font-family: var(--display); font-size: 15px; }
+
+/* Tarneahela etapid */
+.steps { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 0; }
+.steps li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 0 0 12px; position: relative; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 16px; bottom: 0; width: 2px; background: var(--line); }
+.steps .mode { width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; position: relative; z-index: 1; }
+.steps b { display: block; font-weight: 500; font-size: 14px; }
+.steps small { color: var(--muted); font-size: 12px; }
+.steps li.active b { color: var(--green-dark); }
+.steps li.active .mode { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold); }
+.p-source a { color: var(--green-dark); }
+.gtip i { font-size: 11px; opacity: .7; }
 .p-source { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
 /* Paneeli algvaade: riikide edetabel */
@@ -654,7 +707,8 @@ body.about #view-head { display: none; }
   #forecast-badge { top: 74px; }
   #view-head { top: 112px; left: 16px; right: 16px; max-width: none; padding: 12px 16px; }
   #view-head h2 { font-size: 24px; }
-  #view-head p { display: none; }
+  #view-head #view-sub { display: none; }
+  #view-sum b { font-size: 20px; }
   #filter { left: 16px; bottom: 16px; }
   .fab-plus { right: 16px; bottom: 16px; }
   #legend { left: 86px; right: 86px; bottom: 16px; min-width: 0; }

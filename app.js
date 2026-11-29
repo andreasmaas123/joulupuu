@@ -11,12 +11,14 @@
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Lehed (hash-marsruudid). Uue lehe lisamiseks: link index.html-i menüüsse + rida siia.
+  // Iga vaate pealkiri ja lühike selgitus, et vaataja saaks aru, mida ta näeb
   const ROUTES = {
-    '':         { key: 'home', mode: 'both' },
+    '':         { key: 'home', mode: 'both', title: 'Jõulupuud maailmas',
+                  sub: 'Mida tumedam roheline, seda rohkem jõulupuid riigis. Klõpsa riigil või kuusel.' },
     'tehispuu': { key: 'artificial', mode: 'artificial', title: 'Tehispuu tarneahel',
-                  sub: 'Kus kunstkuuski toodetakse, kust tuleb materjal ja kuhu valmis puud liiguvad.' },
+                  sub: 'Materjal liigub tehastesse, tehastest valmis kunstkuused riikidesse. Paksem joon = suurem kogus.' },
     'parispuu': { key: 'live', mode: 'live', title: 'Pärispuu tarneahel',
-                  sub: 'Kus kasvatatakse elusaid jõulupuid ja kuhu need maailmas liiguvad.' },
+                  sub: 'Elusad jõulupuud liiguvad farmidest teistesse riikidesse. Paksem joon = suurem kogus.' },
     'meist':    { key: 'about' },
   };
   ROUTES.loodus = ROUTES.parispuu; // vana aadress töötab ka
@@ -33,6 +35,17 @@
     material:   { color: '#f2c94c', name: 'Materjali vood' },
   };
   const FLOW_NAMES = { live: 'Päris kuused', artificial: 'Kunstkuused', material: 'Materjal' };
+
+  // Transpordietappide liigid (Exceli valikud) ja nende värvid
+  const TRANSPORT = {
+    Maantee:       { color: '#e07b24' },
+    Meri:          { color: '#1f5fbf' },
+    Raudtee:       { color: '#7a4b2a' },
+    'Õhk':         { color: '#9b4fd1' },
+    Multimodaalne: { color: '#37474f' },
+    Teadmata:      { color: '#7d8b92' },
+  };
+  const isEstimate = (s) => !/^dokumenteeritud$/i.test(str(s));
 
   const PLACES = {
     farm:    { icon: 'ico-farm',    view: '0 0 56 40', name: 'Puufarm', w: 38, h: 27 },
@@ -51,6 +64,14 @@
   const $ = (id) => document.getElementById(id);
   const numFmt = new Intl.NumberFormat('et-EE');
   const fmt = (n) => numFmt.format(Math.round(n));
+  const dec1 = new Intl.NumberFormat('et-EE', { maximumFractionDigits: 1 });
+  // Lühike arv: 351 mln, 4,5 mln, 120 tuh
+  const fmtShort = (n) => {
+    if (n >= 1e9) return dec1.format(n / 1e9) + ' mld';
+    if (n >= 1e6) return dec1.format(n / 1e6) + ' mln';
+    if (n >= 1e4) return dec1.format(n / 1e3) + ' tuh';
+    return fmt(n);
+  };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const str = (v) => (v === undefined || v === null ? '' : String(v).trim());
   const num = (v) => {
@@ -117,6 +138,24 @@
   const factsByIso = {};
   const maxBy = { both: 0, live: 0, artificial: 0 };
   const maxFlow = {};      // ühik -> suurim maht
+  const legs = [];         // transpordietapid (routes.csv)
+  const sources = {};      // allika ID (väiketähtedega) -> {title, url}
+  let testData = false;    // kas lehel on veel näidisandmed
+
+  // Allika tekst: kui see on sources.csv-i ID (või mitu, eraldatud ; või ,), näidatakse pealkirja/linki
+  function sourceHtml(text) {
+    const s = str(text);
+    if (!s) return MISSING;
+    const parts = s.split(/[;,]/).map((x) => x.trim()).filter(Boolean);
+    if (!parts.some((x) => sources[x.toLowerCase()])) return esc(s);
+    return parts.map((x) => {
+      const src = sources[x.toLowerCase()];
+      if (!src) return esc(x);
+      const label = esc(src.title + (src.year ? ` (${src.year})` : ''));
+      return /^https?:\/\//i.test(src.url)
+        ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+    }).join('; ');
+  }
 
   const regionNames = (() => {
     try { return new Intl.DisplayNames(['et'], { type: 'region' }); } catch (e) { return null; }
@@ -136,12 +175,14 @@
   // ---------- Andmete laadimine ----------
 
   async function loadData() {
-    const [geo, cRows, fRows, pRows, factRows] = await Promise.all([
+    const [geo, cRows, fRows, pRows, factRows, rRows, sRows] = await Promise.all([
       fetch('data/world.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       loadCsv('data/countries.csv', false),
       loadCsv('data/flows.csv', true),
       loadCsv('data/places.csv', true),
       loadCsv('data/facts.csv', true),
+      loadCsv('data/routes.csv', true),
+      loadCsv('data/sources.csv', true),
     ]);
     if (!geo || !cRows) throw new Error('andmed');
 
@@ -183,10 +224,13 @@
         disposal: str(r.artificial_disposal),
         topFact: str(r.top_fact),
         image: str(r.image_url),
+        population: num(r.population),
+        celebrants: num(r.celebrants),
         source: str(r.source),
         team: str(r.team),
       };
       (byYear[year] = byYear[year] || {})[iso] = row;
+      if (/^testandmed$/i.test(row.source)) testData = true;
       for (const t of ['both', 'live', 'artificial']) {
         const v = valueFor(row, t);
         if (v !== null && v > maxBy[t]) maxBy[t] = v;
@@ -209,11 +253,40 @@
         unit: str(r.unit),
         note: str(r.note),
         source: str(r.source),
+        chain: str(r.chain_id),
+        product: str(r.product),        // Exceli "Tootekategooria" (nt Potis eluspuu)
+        status: str(r.status),          // Dokumenteeritud / Hinnanguline / Teadmata
+        accuracy: str(r.accuracy),      // Mõõdetud / ametlik, Hinnang, Teadmata
+        logistics: str(r.logistics),    // logistiline selgitus
         sLat: centers[from].lat, sLng: centers[from].lng,
         eLat: centers[to].lat, eLng: centers[to].lng,
       };
       flows.push(f);
       if (f.volume !== null) maxFlow[f.unit] = Math.max(maxFlow[f.unit] || 0, f.volume);
+    }
+
+    // routes.csv: tarneahela transpordietapid (Exceli leht "Transpordietapid")
+    for (const r of rRows) {
+      const sLat = num(r.from_lat), sLng = num(r.from_lng), eLat = num(r.to_lat), eLng = num(r.to_lng);
+      if (sLat === null || sLng === null || eLat === null || eLng === null) continue;
+      const mode = str(r.transport);
+      const key = Object.keys(TRANSPORT).find((k) => k.toLowerCase() === mode.toLowerCase()) || 'Teadmata';
+      legs.push({
+        chain: str(r.chain_id), leg: num(r.leg),
+        fromName: str(r.from_name), fromIso: str(r.from_iso3).toUpperCase(),
+        toName: str(r.to_name), toIso: str(r.to_iso3).toUpperCase(),
+        sLat, sLng, eLat, eLng,
+        transport: key, status: str(r.status), km: num(r.distance_km),
+        source: str(r.source), note: str(r.note),
+        points: greatCircle(sLat, sLng, eLat, eLng),
+      });
+    }
+
+    // sources.csv: allikate tabel (ID → pealkiri ja link)
+    for (const r of sRows) {
+      const id = str(r.source_id);
+      if (!id) continue;
+      sources[id.toLowerCase()] = { id, title: str(r.title) || id, url: str(r.url), year: str(r.year) };
     }
 
     // places.csv
@@ -244,6 +317,24 @@
     years = [...yearSet].sort((a, b) => a - b);
     const actual = years.filter((y) => !forecastYears.has(y));
     state.year = actual.length ? actual[actual.length - 1] : years[0];
+  }
+
+  // Punktid kahe koha vahel mööda maakera pinda (et etapi joon järgiks kumerust)
+  function greatCircle(lat1, lng1, lat2, lng2, n = 24) {
+    const rad = Math.PI / 180;
+    const toVec = (la, lo) => [Math.cos(la * rad) * Math.cos(lo * rad), Math.cos(la * rad) * Math.sin(lo * rad), Math.sin(la * rad)];
+    const a = toVec(lat1, lng1), b = toVec(lat2, lng2);
+    const dot = Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    const w = Math.acos(dot);
+    if (w < 1e-6) return [[lat1, lng1], [lat2, lng2]];
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const k1 = Math.sin((1 - t) * w) / Math.sin(w), k2 = Math.sin(t * w) / Math.sin(w);
+      const v = [0, 1, 2].map((j) => k1 * a[j] + k2 * b[j]);
+      pts.push([Math.atan2(v[2], Math.hypot(v[0], v[1])) / rad, Math.atan2(v[1], v[0]) / rad]);
+    }
+    return pts;
   }
 
   function bboxCenter(geom) {
@@ -314,10 +405,25 @@
       .arcLabel((d) => {
         const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
         return `<div class="gtip"><b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b><br>`
-          + `${FLOW_NAMES[d.type]}${d.material ? ' · ' + esc(d.material) : ''}<br>${vol}</div>`;
+          + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''}<br>${vol}`
+          + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}<br><i>Klõpsa, et näha rohkem</i></div>`;
       })
       .onArcHover((d) => { $('globe').style.cursor = d ? 'pointer' : ''; })
       .onArcClick((d) => { hitObject = true; openFlow(d); })
+      // Transpordietapid: madal joon mööda maapinda, värv = transpordiliik, katkendlik = hinnanguline marsruut
+      .pathPoints('points')
+      .pathPointLat((p) => p[0]).pathPointLng((p) => p[1])
+      .pathPointAlt(0.016)
+      .pathColor((d) => TRANSPORT[d.transport].color)
+      .pathStroke(3.2)
+      .pathDashLength((d) => (isEstimate(d.status) ? 0.04 : 1))
+      .pathDashGap((d) => (isEstimate(d.status) ? 0.025 : 0))
+      .pathDashAnimateTime((d) => (REDUCED || !isEstimate(d.status) ? 0 : 12000))
+      .pathTransitionDuration(REDUCED ? 0 : 1200)
+      .pathLabel((d) => `<div class="gtip"><b>${d.leg !== null ? d.leg + '. etapp: ' : ''}${esc(d.fromName || nameOf(d.fromIso))} → ${esc(d.toName || nameOf(d.toIso))}</b><br>`
+        + `${esc(d.transport)}${d.km !== null ? ' · ' + fmt(d.km) + ' km' : ''}${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}</div>`)
+      .onPathHover((d) => { $('globe').style.cursor = d ? 'pointer' : ''; })
+      .onPathClick((d) => { hitObject = true; openChain(d.chain, d); })
       // Pulseerivad rõngad ekspordiriikides
       .ringLat('lat').ringLng('lng')
       .ringColor((d) => (t) => alpha(d.color, Math.max(0, 1 - t) * 0.8))
@@ -480,11 +586,12 @@
           delay: +(((c.lng + 180) / 360) * 1.1).toFixed(2),
         });
       }
-      globe.htmlElementsData(pins).arcsData([]).ringsData([]);
+      globe.htmlElementsData(pins).arcsData([]).ringsData([]).pathsData([]);
       return;
     }
 
     const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+    globe.pathsData(legsForView(types));
     const yearFlows = flows.filter((f) => f.year === state.year && types.includes(f.type));
     const placeType = state.mode === 'live' ? 'farm' : 'factory';
     const shown = placesForYear().filter((p) => p.type === placeType);
@@ -502,6 +609,16 @@
       .htmlElementsData(shown.map((p, i) => ({ kind: 'place', place: p, lat: p.lat, lng: p.lng, delay: 0.4 + i * 0.06 })))
       .arcsData(yearFlows)
       .ringsData(REDUCED ? [] : rings);
+  }
+
+  // Transpordietapid, mis kuuluvad selle vaate tarneahelatesse. Ahela tüüp ja aasta tulevad
+  // flows.csv-ist sama chain_id järgi; ilma vooreata ahelat näidatakse mõlemas tarneahela vaates.
+  function legsForView(types) {
+    return legs.filter((l) => {
+      const fs = flows.filter((f) => f.chain && f.chain === l.chain);
+      if (!fs.length) return true;
+      return fs.some((f) => types.includes(f.type) && f.year === state.year);
+    });
   }
 
   // Iga koha kohta uusim rida, mis pole valitud aastast uuem (tühi aasta = alati)
@@ -660,6 +777,29 @@
         statHtml('Päris puud', row ? row.live : null),
         statHtml('Kunstkuused', row ? row.art : null),
       ];
+      // Võrdluseks: puid 1000 elaniku kohta (väike ja suur riik on nii võrreldavad)
+      const total = valueFor(row, 'both');
+      if (total !== null && row.population) stats.push(statHtml('Puid 1000 elaniku kohta', (total / row.population) * 1000, ''));
+    }
+
+    // Tarneahela vaates: kuhu riik puid saadab ja kust saab (klikitavad partnerid)
+    let partners = '';
+    if (state.mode !== 'both') {
+      const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+      const list = (dir) => flows
+        .filter((f) => f.year === state.year && types.includes(f.type) && (dir === 'out' ? f.from : f.to) === iso)
+        .sort((a, b) => (b.volume || 0) - (a.volume || 0))
+        .map((f) => {
+          const other = dir === 'out' ? f.to : f.from;
+          const what = f.type === 'material' ? `materjal${f.material ? ' (' + esc(f.material) + ')' : ''}` : '';
+          return `<li><button type="button" data-iso="${esc(other)}"><span class="dot" style="background:${ARCS[f.type].color}"></span>`
+            + `<span>${esc(nameOf(other))}${what ? ` <small>${what}</small>` : ''}</span>`
+            + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button></li>`;
+        }).join('');
+      const out = list('out'), inn = list('in');
+      partners = (out ? `<p class="label">Saadab →</p><ul class="partners">${out}</ul>` : '')
+        + (inn ? `<p class="label">← Saab</p><ul class="partners">${inn}</ul>` : '');
+      if (!partners) partners = `<p class="p-hint">Selle riigi kohta pole ${state.year}. aasta vooandmeid.</p>`;
     }
 
     // Faktid: üldised alati, ülejäänud puutüübi järgi
@@ -677,6 +817,11 @@
       <details class="more">
         <summary>Rohkem infot</summary>
         <div class="more-body">
+          <h4>Riik</h4>
+          <dl>
+            <dt>Elanikke</dt><dd>${row && row.population !== null ? fmt(row.population) : textOr('')}</dd>
+            <dt>Jõulude tähistajaid</dt><dd>${row && row.celebrants !== null ? fmt(row.celebrants) : textOr('')}</dd>
+          </dl>
           ${showLive ? `
             <h4>Päris kuused</h4>
             <dl><dt>Peamine sort</dt><dd>${textOr(row && row.species)}</dd></dl>
@@ -693,11 +838,14 @@
         </div>
       </details>`;
 
-    const sourceBits = [row && row.source, row && row.team].filter(Boolean).map(esc);
+    const sourceBits = [];
+    if (row && row.source) sourceBits.push(sourceHtml(row.source));
+    if (row && row.team) sourceBits.push(esc(row.team));
     return `
       <p class="p-kicker">${esc(yearLabel())}</p>
       <h2 class="p-title">${esc(nameOf(iso))}</h2>
       <div class="stats">${stats.join('')}</div>
+      ${partners}
       ${img ? `<figure class="p-photo"><img src="${esc(img)}" alt="${esc(nameOf(iso))}" loading="lazy" onerror="this.parentElement.remove()">${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>` : ''}
       ${factTexts.length
         ? `<ul class="facts">${factTexts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
@@ -735,10 +883,54 @@
       </div>
       <div class="stats">
         ${statHtml('Kogus', d.volume, d.unit ? ' ' + d.unit : '')}
-        ${d.material ? `<div class="stat"><span class="stat-k">Materjal</span><span class="stat-v">${esc(d.material)}</span></div>` : ''}
+        ${textStat('Toode', d.product || FLOW_NAMES[d.type])}
+        ${d.material ? textStat('Materjal', d.material) : ''}
+        ${d.status ? textStat('Kaubavoog', d.status) : ''}
+        ${d.accuracy ? textStat('Koguse täpsus', d.accuracy) : ''}
       </div>
-      ${d.note ? `<ul class="facts"><li>${esc(d.note)}</li></ul>` : ''}
-      <p class="p-source">Allikas: ${d.source ? esc(d.source) : MISSING}</p>`);
+      ${[d.logistics, d.note].filter(Boolean).length
+        ? `<ul class="facts">${[d.logistics, d.note].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${chainStepsHtml(d.chain)}
+      <p class="p-source">Allikas: ${sourceHtml(d.source)}</p>`);
+  }
+
+  const textStat = (k, v) =>
+    `<div class="stat"><span class="stat-k">${esc(k)}</span><span class="stat-v small">${v ? esc(v) : `<span class="missing-txt">${MISSING}</span>`}</span></div>`;
+
+  // Tarneahela etapid järjekorras (routes.csv), nt farm → jaotuskeskus → sadam → pood
+  function chainStepsHtml(chain, activeLeg) {
+    const steps = legs.filter((l) => chain && l.chain === chain).sort((a, b) => (a.leg ?? 0) - (b.leg ?? 0));
+    if (!steps.length) return '';
+    return `<p class="label">Teekond etappide kaupa</p><ol class="steps">${steps.map((l) => `
+      <li class="${l === activeLeg ? 'active' : ''}">
+        <span class="mode" style="background:${TRANSPORT[l.transport].color}"></span>
+        <div><b>${esc(l.fromName || nameOf(l.fromIso))} → ${esc(l.toName || nameOf(l.toIso))}</b>
+        <small>${esc(l.transport)}${l.km !== null ? ' · ' + fmt(l.km) + ' km' : ''}${l.status ? ' · ' + esc(l.status.toLowerCase()) : ''}${l.note ? ' · ' + esc(l.note) : ''}</small></div>
+      </li>`).join('')}</ol>`;
+  }
+
+  // Klõps etapil: kogu ahel koos kõigi etappidega
+  function openChain(chain, leg) {
+    state.selected = null;
+    refreshPolygons();
+    rotateWanted = false;
+    pauseRotation(true);
+    const f = flows.find((x) => x.chain === chain && x.year === state.year) || flows.find((x) => x.chain === chain);
+    const steps = legs.filter((l) => l.chain === chain);
+    const total = steps.reduce((s, l) => (l.km !== null ? s + l.km : s), 0);
+    openPanel(`
+      <p class="p-kicker">Tarneahel${chain ? ' ' + esc(chain) : ''}${f ? ' · ' + esc(f.product || FLOW_NAMES[f.type]) : ''}</p>
+      <div class="flow-route" style="color:${TRANSPORT[leg.transport].color}">
+        <span>${esc(nameOf(f ? f.from : steps[0].fromIso))}</span><span class="arrow"></span><span>${esc(nameOf(f ? f.to : steps[steps.length - 1].toIso))}</span>
+      </div>
+      <div class="stats">
+        ${total ? statHtml('Teekond kokku', total, ' km') : ''}
+        ${f ? statHtml('Kogus', f.volume, f.unit ? ' ' + f.unit : '') : ''}
+      </div>
+      ${chain ? chainStepsHtml(chain, leg)
+        : `<p class="p-hint">${esc(leg.fromName)} → ${esc(leg.toName)} · ${esc(leg.transport)}</p>`}
+      <p class="p-hint">Katkendjoon tähendab, et tegelik marsruut pole teada ja joon näitab ainult suunda.</p>
+      <p class="p-source">Allikas: ${sourceHtml(leg.source)}</p>`);
   }
 
   function openPlace(p) {
@@ -755,7 +947,7 @@
         <div class="stat"><span class="stat-k">${p.type === 'farm' ? 'Puuliik' : 'Toode'}</span><span class="stat-v">${p.product ? esc(p.product) : `<span class="missing-txt">${MISSING}</span>`}</span></div>
       </div>
       ${p.note ? `<ul class="facts"><li>${esc(p.note)}</li></ul>` : ''}
-      <p class="p-source">Allikas: ${[p.source, p.team].filter(Boolean).map(esc).join(' · ') || MISSING}</p>`);
+      <p class="p-source">Allikas: ${[p.source ? sourceHtml(p.source) : '', esc(p.team)].filter(Boolean).join(' · ') || MISSING}</p>`);
     flyTo(p.lat, p.lng, 1.5);
   }
 
@@ -810,6 +1002,7 @@
     renderLayers();
     renderLegend();
     renderBadge();
+    renderSummary();
     rerenderPanel();
   }
 
@@ -825,16 +1018,48 @@
 
   function renderLegend() {
     $('legend-title').textContent = TINTS[state.tint].legend + (isForecast() ? ' (prognoos)' : '');
+    const max = maxBy[state.tint];
+    $('scale-min').textContent = '0';
+    $('scale-max').textContent = max ? fmtShort(max) : 'rohkem';
     const chain = $('legend-chain');
     if (state.mode === 'both') { chain.hidden = true; return; }
     const dashed = isForecast() ? ' dashed' : '';
     const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
     const place = PLACES[state.mode === 'live' ? 'farm' : 'factory'];
+    const modes = [...new Set(legsForView(types).map((l) => l.transport))];
     chain.innerHTML = types.map((t) =>
       `<li><span class="line${dashed}" style="color:${ARCS[t].color};background:${ARCS[t].color}"></span>${ARCS[t].name}</li>`).join('')
-      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`;
+      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`
+      + `<li><span class="ring" style="border-color:${ARCS[types[0]].color}"></span>Eksportiv riik</li>`
+      + (modes.length ? `<li class="sub">Transpordietapid:</li>` + modes.map((m) =>
+          `<li><span class="line thin" style="background:${TRANSPORT[m].color}"></span>${esc(m)}</li>`).join('')
+          + `<li><span class="line thin dashed" style="color:#556"></span>hinnanguline</li>` : '')
+      + `<li class="note">Paksem joon = suurem kogus. Joon näitab suunda, mitte täpset sõiduteed.</li>`;
     chain.hidden = false;
-    chain.style.marginTop = '12px';
+  }
+
+  // Kokkuvõte vaate pealkirja all: mida kaart praegu kokku näitab
+  function renderSummary() {
+    const el = $('view-sum');
+    const rows = Object.values(byYear[state.year] || {});
+    if (state.mode === 'both') {
+      let total = 0, n = 0;
+      for (const r of rows) { const v = valueFor(r, state.tint); if (v !== null) { total += v; n++; } }
+      el.innerHTML = n
+        ? `<b data-count="${total}">${fmt(total)}</b> ${state.tint === 'artificial' ? 'kunstkuuske' : state.tint === 'live' ? 'päris kuuske' : 'jõulupuud'} `
+          + `<span>${n} riigis · ${esc(yearLabel())}</span>`
+        : `<span>${state.year}. aasta kohta andmeid veel pole</span>`;
+    } else {
+      const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+      const fl = flows.filter((f) => f.year === state.year && types.includes(f.type));
+      const trees = fl.filter((f) => f.type !== 'material' && f.unit === 'tk' && f.volume !== null)
+        .reduce((s, f) => s + f.volume, 0);
+      el.innerHTML = fl.length
+        ? `<b data-count="${trees}">${fmt(trees)}</b> puud liikumas <span>${fl.length} voogu · ${esc(yearLabel())}</span>`
+        : `<span>${state.year}. aasta vooandmeid veel pole</span>`;
+    }
+    countUp(el);
+    $('test-note').hidden = !testData;
   }
 
   // ---------- Menüü ja lehed ----------

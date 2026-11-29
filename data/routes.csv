@@ -1,0 +1,7 @@
+chain_id,leg,from_name,from_iso3,from_lat,from_lng,from_precision,to_name,to_iso3,to_lat,to_lng,to_precision,transport,status,distance_km,source,note
+T-EST-01,1,Näidisfarm Fynil,DNK,55.35,10.4,Linn / piirkond,Kopenhaageni jaotuskeskus,DNK,55.68,12.57,Linn / piirkond,Maantee,Hinnanguline,160,TESTANDMED,
+T-EST-01,2,Kopenhaageni sadam,DNK,55.68,12.57,Linn / piirkond,Tallinna sadam,EST,59.44,24.77,Linn / piirkond,Meri,Hinnanguline,850,TESTANDMED,
+T-EST-01,3,Tallinna sadam,EST,59.44,24.77,Linn / piirkond,Tartu jaemüük,EST,58.38,26.72,Linn / piirkond,Maantee,Hinnanguline,185,TESTANDMED,
+T-EST-02,1,Näidistehas Yiwus,CHN,29.3,120.07,Linn / piirkond,Ningbo sadam,CHN,29.87,121.55,Linn / piirkond,Maantee,Hinnanguline,150,TESTANDMED,
+T-EST-02,2,Ningbo sadam,CHN,29.87,121.55,Linn / piirkond,Hamburgi sadam,DEU,53.54,9.97,Linn / piirkond,Meri,Dokumenteeritud,19500,TESTANDMED,Suessi kanali kaudu
+T-EST-02,3,Hamburgi sadam,DEU,53.54,9.97,Linn / piirkond,Tallinna sadam,EST,59.44,24.77,Linn / piirkond,Meri,Hinnanguline,1300,TESTANDMED,

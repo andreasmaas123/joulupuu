@@ -36,6 +36,15 @@ Kood loeb veerge **nime järgi** (mitte järjekorra), uued veerud ei riku vana k
 `data/facts.csv` – mitu fakti riigi kohta (pop-up ja viktoriin):
 `iso3, category (live/artificial/general), fact, image_url, image_credit, source, team`
 
+`data/routes.csv` – transpordietapid (Exceli leht "Transpordietapid"), seotud `flows.csv`-iga `chain_id` kaudu:
+`chain_id, leg, from_name, from_iso3, from_lat, from_lng, from_precision, to_name, to_iso3, to_lat, to_lng, to_precision, transport, status, distance_km, source, note`
+
+`data/sources.csv` – allikad (Exceli leht "Allikad"): `source_id, title, url, year, accessed, claim, type`.
+Mis tahes faili `source` võib olla allika ID → lehel näidatakse pealkiri/link (`sourceHtml()`).
+
+Exceli väljade jaoks lisatud veerud: countries `population, celebrants`; flows `chain_id, product, status,
+accuracy, logistics`. Excel → CSV vastavus on `data/SCHEMA.md` lõpus ("Excelist CSV-sse").
+
 `data/riigikoodid.csv` – kõik lubatud riigikoodid (ADM0_A3) inglise nimedega, tiimidele.
 
 Kõik väljad peale kohustuslike võivad olla tühjad. Kohustuslikud: countries `iso3`, `year`;
@@ -48,9 +57,9 @@ info 1. detsembriks, esitlus 8. detsembril.
 
 Testandmete genereerija ei ole repos; kui vaja, muuda CSV-sid otse.
 
-Kõik neli andmefaili on lehel kasutusel. `flows.csv` → kaared, `places.csv` → punktid,
-`facts.csv` ja uued countries-veerud → riigi pop-up. Puuduvad valikulised failid (places, facts,
-flows) ei riku lehte, vastav osa jääb tühjaks.
+Kõik kuus andmefaili on lehel kasutusel. `flows.csv` → kaared, `places.csv` → punktid,
+`routes.csv` → transpordietapid, `sources.csv` → allikalingid, `facts.csv` ja countries-veerud → riigi
+pop-up. Puuduvad valikulised failid (kõik peale countries) ei riku lehte, vastav osa jääb tühjaks.
 
 ## Lehe eesmärk (lõplik)
 1. 3D-gloobus, pööramine ja suumimine hiirega
@@ -82,8 +91,16 @@ Disaini allikas: Grete Canva (lehed: avaleht, filter + "Vali riik", kuusepin, te
 - [x] Tarneahela vaated: liikuvad kaared (elus roheline, kunst punane, materjal kuldne; paksus = maht;
   prognoosiaastal punktiir), pulseerivad rõngad ekspordiriikides, farmid (3 kuuske) / tehased (jõulumaja),
   klikitavad. Paneelis eksport/import (`flowSum()`, ainult `tk`).
-- [x] Meist: sisu `sisu/meist.html`-ist; kuni tühi, kaarti ei näidata.
+- [x] Meist: sisu `sisu/meist.html`-ist; kui fail on tühi, kaarti ei näidata.
 - [x] "Vähenda liikumist" lülitab animatsioonid välja.
+- [x] Arusaadavus vaatajale: igal gloobusevaatel valge pealkirjakaart (pealkiri, kokkuvõte nt "360 mln jõulupuud
+  11 riigis", lühike "kuidas lugeda", kollane "Näidisandmed" märk, kuni mõne rea `source` = TESTANDMED).
+  Legendis päris arvud (0 … max), "andmed puuduvad" värv, tarneahelas joonte/ringide/etappide seletus.
+- [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
+  klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
+- [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid
+  (Saadab → / ← Saab), "Rohkem infot" all elanikud ja tähistajad.
+- [x] Meist: mustandtekst (projekt, vaated, tiimid); tiimi nimed tuleb lisada.
 - [ ] Exceli põhi (`Joulupuude_globaalne_andmepohi.xlsx`, iga tiim teeb koopia) → andmed sisestatakse käsitsi CSV-desse hiljem.
 - [ ] GitHub Pages avaldamine (joulupuud.ee), pildid, esitluse läbiproov.
 - TODO: fondid ja CDN-teegid repo sisse (offline-esitluseks, vajab luba allalaadimiseks).

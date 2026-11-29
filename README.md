@@ -25,6 +25,8 @@ TalTechi logistikakursuse rühmatöö: elusate ja kunstjõulupuude globaalne tar
    - vood riikide vahel: `data/flows.csv`
    - farmid ja tehased: `data/places.csv`
    - faktid ja pildid: `data/facts.csv`
+   - transpordietapid (farm → sadam → pood): `data/routes.csv`
+   - allikate nimekiri: `data/sources.csv`
    - tekstid lehel: kaust `sisu/` (nt `sisu/meist.html`)
 4. Vajuta üleval paremal **pliiatsi-ikoonile**, muuda ja vajuta **Commit changes**.
 5. Umbes minuti pärast on muudatus avalikul lehel.

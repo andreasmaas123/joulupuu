@@ -93,7 +93,9 @@
   <!-- Vaate pealkiri tarneahela lehtedel -->
   <header id="view-head" hidden>
     <h2 id="view-title"></h2>
+    <p id="view-sum"></p>
     <p id="view-sub"></p>
+    <p id="test-note" hidden>Näidisandmed · tiimide päris andmed lisanduvad enne esitlust</p>
   </header>
 
   <!-- Filter all vasakul -->
@@ -118,7 +120,8 @@
     <div id="legend-scale">
       <p class="label" id="legend-title">Puid riigis</p>
       <div class="scale-bar" aria-hidden="true"></div>
-      <div class="scale-ends"><span>vähem</span><span>rohkem</span></div>
+      <div class="scale-ends"><span id="scale-min">vähem</span><span id="scale-max">rohkem</span></div>
+      <div class="nodata"><span class="sw"></span>andmed puuduvad</div>
     </div>
     <ul id="legend-chain" hidden></ul>
   </div>
