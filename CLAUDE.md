@@ -76,8 +76,8 @@ Disaini allikas: Grete Canva (lehed: avaleht, filter + "Vali riik", kuusepin, te
 (hero "Jõulupuu" + "Vaata lähemalt"). "Päris õige disainiga" Canva fail oli tühi.
 
 - [x] Hero: tume öö, tähed, lumi (`snow.js`), suur kuldne "Jõulupuu" (Fraunces), tähed lendavad ükshaaval sisse.
-  "Vaata lähemalt" / scroll / pühkimine → tähed lendavad üles, gloobus suumib sisse. Hero näidatakse ainult
-  avalehele tulles; otse alamlehele tulles jäetakse vahele.
+  "Vaata lähemalt" / scroll / pühkimine → tähed lendavad üles, gloobus suumib sisse. Menüü "Avaleht" viib alati
+  hero juurde tagasi (`enterIntro()`); otse alamlehe aadressile tulles jäetakse hero vahele.
 - [x] Valge ümar menüü üleval keskel (Avaleht, Tehispuu tarneahel, Pärispuu tarneahel, Meist), roheline
   "mull" liugleb aktiivse lingi alla. Marsruudid: `#/`, `#/tehispuu`, `#/parispuu` (`#/loodus` töötab ka), `#/meist` (`ROUTES` app.js-is).
 - [x] Gloobus: cartoon (helesinine ookean, riigid kollakasrohelisest tumeroheliseni puude arvu järgi,
@@ -95,7 +95,9 @@ Disaini allikas: Grete Canva (lehed: avaleht, filter + "Vali riik", kuusepin, te
 - [x] "Vähenda liikumist" lülitab animatsioonid välja.
 - [x] Arusaadavus vaatajale: igal gloobusevaatel valge pealkirjakaart (pealkiri, kokkuvõte nt "360 mln jõulupuud
   11 riigis", lühike "kuidas lugeda", kollane "Näidisandmed" märk, kuni mõne rea `source` = TESTANDMED).
-  Legendis päris arvud (0 … max), "andmed puuduvad" värv, tarneahelas joonte/ringide/etappide seletus.
+  Legendis päris arvud (0 … max), "andmed puuduvad" värv. **Tarneahela vaated on hõredamad** (kasutaja
+  arvates oli liiga palju korraga): pealkirjakaardil ainult pealkiri + kokkuvõte, legendis ainult voo
+  joon ja farm/tehas, ülejäänud selgitused (ringid, etapid, skaala) "Kuidas lugeda?" all (`body.chain-view`).
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid

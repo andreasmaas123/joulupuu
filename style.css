@@ -295,6 +295,13 @@ body.intro #nav { opacity: 0; transform: translate(-50%, -90px); }
 }
 #view-head p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 #view-head.show { animation: rise .7s var(--ease-out) both; }
+/* Tarneahela vaates väiksem kaart: pealkiri + kokkuvõte (selgitus on legendis) */
+body.chain-view #view-head { padding: 14px 18px; max-width: 280px; }
+body.chain-view #view-head h2 { font-size: 22px; margin-bottom: 2px; }
+body.chain-view #view-sub,
+body.chain-view #test-note { display: none; }
+body.chain-view #view-sum { margin-bottom: 0 !important; }
+body.chain-view #view-sum b { font-size: 20px; }
 #view-sum { margin: 2px 0 8px !important; font-size: 13px !important; color: var(--ink) !important; }
 #view-sum b { display: block; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--ink); }
 #view-sum span { color: var(--muted); }
@@ -398,12 +405,23 @@ body.intro #legend { opacity: 0; pointer-events: none; transform: translateY(30p
 .scale-ends::after { content: none; }
 .nodata { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--muted); }
 .nodata .sw { width: 14px; height: 10px; border-radius: 3px; background: #e4dfbd; }
-#legend-chain { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: auto auto; gap: 5px 14px; font-size: 13px; max-width: 330px; }
-#legend-chain li.sub, #legend-chain li.note { grid-column: 1 / -1; }
-#legend-chain .ring { width: 14px; height: 14px; margin: 0 7px; border: 2px solid; border-radius: 50%; }
-#legend-chain .line.thin { height: 3px; }
-#legend-chain li.sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
-#legend-chain li.note { margin-top: 4px; font-size: 12px; color: var(--muted); }
+#legend-chain { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
+/* Tarneahela vaates: värviskaala peidus, selgitused "Kuidas lugeda?" all */
+#legend.chain { min-width: 0; padding: 12px 16px 10px; }
+#legend.chain #legend-scale { display: none; }
+#legend-help { margin-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+#legend-help summary { padding: 8px 0 0; color: var(--green-dark); font-weight: 500; cursor: pointer; list-style: none; }
+#legend-help summary::-webkit-details-marker { display: none; }
+#legend-help summary::after { content: " ▾"; }
+#legend-help[open] summary::after { content: " ▴"; }
+#legend-help ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; max-width: 240px; }
+#legend-help li { display: flex; align-items: center; gap: 10px; }
+#legend-help .line { width: 28px; height: 3px; border-radius: 2px; flex: none; }
+#legend-help .line.dashed { background-image: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); }
+#legend-help .ring { width: 14px; height: 14px; margin: 0 7px; border: 2px solid; border-radius: 50%; flex: none; }
+#legend-help li.sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+#legend-help li.note { font-size: 12px; line-height: 1.45; color: var(--muted); }
+#legend-help[open] ul { animation: rise .35s var(--ease-out) both; }
 #legend-chain li { display: flex; align-items: center; gap: 10px; }
 #legend-chain .line { width: 28px; height: 4px; border-radius: 2px; }
 #legend-chain .line.dashed { background-image: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px) !important; background-color: transparent !important; height: 3px; }

@@ -1022,20 +1022,30 @@
     $('scale-min').textContent = '0';
     $('scale-max').textContent = max ? fmtShort(max) : 'rohkem';
     const chain = $('legend-chain');
-    if (state.mode === 'both') { chain.hidden = true; return; }
+    const help = $('legend-help');
+    const isChain = state.mode !== 'both';
+    // Avalehel ainult värviskaala. Tarneahelas põhimärgid + "Kuidas lugeda?" (lahti klõpsates), et ekraan
+    // poleks korraga liiga täis.
+    $('legend').classList.toggle('chain', isChain);
+    chain.hidden = !isChain;
+    help.hidden = !isChain;
+    if (!isChain) return;
     const dashed = isForecast() ? ' dashed' : '';
     const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
     const place = PLACES[state.mode === 'live' ? 'farm' : 'factory'];
     const modes = [...new Set(legsForView(types).map((l) => l.transport))];
     chain.innerHTML = types.map((t) =>
       `<li><span class="line${dashed}" style="color:${ARCS[t].color};background:${ARCS[t].color}"></span>${ARCS[t].name}</li>`).join('')
-      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`
-      + `<li><span class="ring" style="border-color:${ARCS[types[0]].color}"></span>Eksportiv riik</li>`
-      + (modes.length ? `<li class="sub">Transpordietapid:</li>` + modes.map((m) =>
-          `<li><span class="line thin" style="background:${TRANSPORT[m].color}"></span>${esc(m)}</li>`).join('')
-          + `<li><span class="line thin dashed" style="color:#556"></span>hinnanguline</li>` : '')
-      + `<li class="note">Paksem joon = suurem kogus. Joon näitab suunda, mitte täpset sõiduteed.</li>`;
-    chain.hidden = false;
+      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`;
+    $('legend-help-body').innerHTML = `<ul>
+      ${state.route.sub ? `<li class="note">${esc(state.route.sub.split('. Paksem')[0])}.</li>` : ''}
+      <li class="note">Paksem joon = suurem kogus.${isForecast() ? ' Punktiir = prognoos.' : ''}</li>
+      <li><span class="ring" style="border-color:${ARCS[types[0]].color}"></span>Pulseeriv ring = eksportiv riik</li>
+      ${modes.length ? `<li class="sub">Transpordietapid</li>` + modes.map((m) =>
+        `<li><span class="line thin" style="background:${TRANSPORT[m].color}"></span>${esc(m)}</li>`).join('')
+        + `<li><span class="line thin dashed" style="color:#556"></span>hinnanguline marsruut</li>` : ''}
+      <li class="note">Joon näitab suunda, mitte täpset sõiduteed. Riigi värv = ${esc(TINTS[state.tint].legend.toLowerCase())}.</li>
+    </ul>`;
   }
 
   // Kokkuvõte vaate pealkirja all: mida kaart praegu kokku näitab
@@ -1098,11 +1108,13 @@
     });
     moveNavBlob();
 
-    // Otse alamlehele tulles jätame sissejuhatuse vahele
+    // Otse alamlehele tulles jätame sissejuhatuse vahele; menüüst "Avaleht" viib sissejuhatuse juurde tagasi
     if (state.intro && r.key !== 'home') leaveIntro(true);
+    if (r.key === 'home' && prev && prev.key !== 'home') enterIntro();
 
     const about = r.key === 'about';
     document.body.classList.toggle('about', about);
+    document.body.classList.toggle('chain-view', !about && r.mode !== 'both');
     $('about').hidden = !about;
     if (about) {
       loadAbout();
@@ -1169,6 +1181,25 @@
     moveNavBlob();
   }
 
+  // Tagasi sissejuhatuse ("Jõulupuu" pealkiri) juurde; gloobus kaob ja tuleb uuesti "Vaata lähemalt" järel
+  function enterIntro() {
+    if (state.intro) return;
+    state.intro = true;
+    closePanel();
+    toggleFilter(false);
+    hideTip();
+    document.body.classList.remove('leaving');
+    // animatsioonid algusest
+    document.querySelectorAll('#hero .ch, .hero-tree, .hero-kicker, .hero-tag, #enter, .hero-hint').forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    document.body.classList.add('intro');
+    // kaamera kaugele tagasi, et järgmine sisenemine suumiks jälle sisse
+    setTimeout(() => { if (state.intro) globe.pointOfView({ lat: 28, lng: 12, altitude: 5.5 }, 0); }, 1500);
+  }
+
   // ---------- Käivitus ----------
 
   async function start() {
@@ -1184,6 +1215,10 @@
     setupGlobe();
     buildFilter();
 
+    // "Avaleht" gloobusel olles: tagasi sissejuhatuse juurde (hash ei muutu, seega eraldi)
+    document.querySelector('#nav a[data-route="home"]').addEventListener('click', () => {
+      if (state.route.key === 'home') enterIntro();
+    });
     $('plus').addEventListener('click', () => openPanel(overviewHtml()));
     $('panel-close').addEventListener('click', closePanel);
     $('panel-body').addEventListener('click', (ev) => {
