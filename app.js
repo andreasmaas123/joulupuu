@@ -263,6 +263,7 @@
   let globe;
   let rotateWanted = true;
   let resumeTimer = null;
+  let hitObject = false; // kas viimane klõps tabas riiki, kaart või kujukest
   const pinEls = {}; // iso -> praegune pini element
 
   function setupGlobe() {
@@ -292,7 +293,7 @@
         $('globe').style.cursor = f ? 'pointer' : '';
         refreshPolygons();
       })
-      .onPolygonClick((f) => selectCountry(f.properties.ADM0_A3))
+      .onPolygonClick((f) => { hitObject = true; selectCountry(f.properties.ADM0_A3); })
       // Kaared (tarneahelad)
       .arcStartLat('sLat').arcStartLng('sLng').arcEndLat('eLat').arcEndLng('eLng')
       .arcColor((d) => {
@@ -307,7 +308,7 @@
       .arcDashLength(() => (isForecast() ? 0.06 : 0.4))
       .arcDashGap(() => (isForecast() ? 0.05 : 0.15))
       .arcDashInitialGap(() => Math.random())
-      .arcDashAnimateTime(() => (REDUCED ? 0 : isForecast() ? 5000 : 2600))
+      .arcDashAnimateTime(() => (REDUCED ? 0 : isForecast() ? 9000 : 5500))
       .arcAltitudeAutoScale(0.45)
       .arcsTransitionDuration(REDUCED ? 0 : 1600)
       .arcLabel((d) => {
@@ -316,7 +317,7 @@
           + `${FLOW_NAMES[d.type]}${d.material ? ' · ' + esc(d.material) : ''}<br>${vol}</div>`;
       })
       .onArcHover((d) => { $('globe').style.cursor = d ? 'pointer' : ''; })
-      .onArcClick((d) => openFlow(d))
+      .onArcClick((d) => { hitObject = true; openFlow(d); })
       // Pulseerivad rõngad ekspordiriikides
       .ringLat('lat').ringLng('lng')
       .ringColor((d) => (t) => alpha(d.color, Math.max(0, 1 - t) * 0.8))
@@ -355,6 +356,19 @@
       resumeTimer = setTimeout(() => {
         if (!state.selected && !REDUCED) { rotateWanted = true; controls.autoRotate = true; }
       }, 12000);
+    });
+
+    // Klõps gloobusel tühja koha peale (ookean, kosmos) sulgeb paneeli.
+    // Lohistamist (gloobuse pööramist) klõpsuks ei loeta.
+    const host = $('globe');
+    let down = null;
+    host.addEventListener('pointerdown', (ev) => { down = { x: ev.clientX, y: ev.clientY }; hitObject = false; });
+    host.addEventListener('click', (ev) => {
+      if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 6) return;
+      setTimeout(() => {
+        if (!hitObject) { closePanel(); toggleFilter(false); }
+        hitObject = false;
+      }, 0);
     });
 
     globe.pointOfView({ lat: 28, lng: 12, altitude: 5.5 });
@@ -415,9 +429,14 @@
     el.appendChild(inner);
 
     // Hiire all: pöörlemine seisma (muidu liigub kujuke klõpsu ajal eest ära) + kohtspikker
-    el.addEventListener('mouseenter', () => { pauseRotation(true); showTip(d); });
+    // Riigi kohtspikker peidetakse samal ajal (body.on-marker), muidu oleks info topelt.
+    el.addEventListener('mouseenter', () => { pauseRotation(true); showTip(d); document.body.classList.add('on-marker'); });
     el.addEventListener('mousemove', moveTip);
-    el.addEventListener('mouseleave', () => { if (!state.selected) pauseRotation(false); hideTip(); });
+    el.addEventListener('mouseleave', () => {
+      if (!state.selected) pauseRotation(false);
+      hideTip();
+      document.body.classList.remove('on-marker');
+    });
     return el;
   }
 
