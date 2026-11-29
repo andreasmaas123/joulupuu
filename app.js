@@ -35,8 +35,8 @@
   const FLOW_NAMES = { live: 'Päris kuused', artificial: 'Kunstkuused', material: 'Materjal' };
 
   const PLACES = {
-    farm:    { icon: 'ico-farm',    view: '0 0 56 40', name: 'Puufarm', w: 46, h: 33 },
-    factory: { icon: 'ico-factory', view: '0 0 40 36', name: 'Tehas',   w: 38, h: 34 },
+    farm:    { icon: 'ico-farm',    view: '0 0 56 40', name: 'Puufarm', w: 38, h: 27 },
+    factory: { icon: 'ico-factory', view: '0 0 40 36', name: 'Tehas',   w: 30, h: 27 },
   };
 
   // Värviskaala: hele kollakasroheline (vähe) → tumeroheline (palju)
@@ -331,7 +331,7 @@
       .htmlElement(makeMarker)
       .htmlElementVisibilityModifier((el, visible) => {
         el.style.opacity = visible ? '1' : '0';
-        el.style.pointerEvents = visible ? 'auto' : 'none';
+        el.classList.toggle('off', !visible); // gloobuse taga olev kujuke pole klikitav
       });
 
     const mat = globe.globeMaterial();
