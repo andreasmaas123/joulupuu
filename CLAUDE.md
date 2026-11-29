@@ -74,16 +74,22 @@ pop-up. Puuduvad valikulised failid (kõik peale countries) ei riku lehte, vasta
 **30.11.2026 ehitati leht nullist uuesti** (vana versioon on git-ajaloos). Andmefailid ja `sisu/meist.html` jäid samaks.
 Disaini allikas: Grete Canva (lehed: avaleht, filter + "Vali riik", kuusepin, tehispuu tarneahel) + Karolina demo
 (hero "Jõulupuu" + "Vaata lähemalt"). "Päris õige disainiga" Canva fail oli tühi.
+**Ilme: puhas ja moodne (kasutaja soov, multikalik stiil EI meeldinud).** Tume öine taust, klaasjad
+poolläbipaistvad paneelid (`--glass`), üks font **Inter**, valged aktiivsed elemendid, sujuv `--ease` ilma
+põrkamiseta. Ära too tagasi cartoon-elemente (Sniglet, kuused-pinid, jõulumajad, helesinine ookean).
 
-- [x] Hero: tume öö, tähed, lumi (`snow.js`), suur kuldne "Jõulupuu" (Fraunces), tähed lendavad ükshaaval sisse.
+- [x] Hero: tume öö, peen lumi (`snow.js`), suur "Jõulupuu" (Inter 700, valge→kuldne gradient), tähed tulevad
+  hägust esile; valge "Vaata lähemalt →" nupp.
   "Vaata lähemalt" / scroll / pühkimine → tähed lendavad üles, gloobus suumib sisse. Menüü "Avaleht" viib alati
   hero juurde tagasi (`enterIntro()`); otse alamlehe aadressile tulles jäetakse hero vahele.
-- [x] Valge ümar menüü üleval keskel (Avaleht, Tehispuu tarneahel, Pärispuu tarneahel, Meist), roheline
+- [x] Klaasjas menüü üleval keskel (Avaleht, Tehispuu tarneahel, Pärispuu tarneahel, Meist), valge
   "mull" liugleb aktiivse lingi alla. Marsruudid: `#/`, `#/tehispuu`, `#/parispuu` (`#/loodus` töötab ka), `#/meist` (`ROUTES` app.js-is).
-- [x] Gloobus: cartoon (helesinine ookean, riigid kollakasrohelisest tumeroheliseni puude arvu järgi,
-  Antarktika/Gröönimaa jää), pöörleb ise; peatub, kui kasutaja haarab (jätkub 12 s pärast) või hiir on kujukesel.
-- [x] **Kuusepin igas riigis, kus on andmeid** (avalehel), suurus = puude arv, ilmuvad lainena läänest itta,
-  õõtsuvad; valitud pin hüppab ja helendab.
+- [x] Gloobus: tume ookean, sinakashallid riigid, andmetega riigid tumerohelisest heleroheliseni (heledam =
+  rohkem), peened valged piirid, madal reljeef; pöörleb ise; peatub, kui kasutaja haarab (jätkub 12 s pärast)
+  või hiir on kujukesel.
+- [x] **Helendav täpp igas riigis, kus on andmeid** (avalehel), suurus = puude arv, ilmuvad lainena läänest itta;
+  hover/valitud → pulseeriv halo, valitud muutub kuldseks. Farm/tehas = valge ümar märk joonikooniga
+  (`#ico-farm`, `#ico-factory`, 24×24).
 - [x] Riigile/pinile klõps → paneel paremal (mobiilis alt): nimi, numbrid jooksevad nullist, pilt, faktid,
   "Rohkem infot" (kasvatus, trend, tootmine, materjal, jalajälg, utiliseerimine), allikas. Kaamera lendab riigile.
 - [x] "+" all paremal → "Vali riik" + edetabel (top 8, klikitav).

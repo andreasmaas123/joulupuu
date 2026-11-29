@@ -14,7 +14,7 @@
   // Iga vaate pealkiri ja lühike selgitus, et vaataja saaks aru, mida ta näeb
   const ROUTES = {
     '':         { key: 'home', mode: 'both', title: 'Jõulupuud maailmas',
-                  sub: 'Mida tumedam roheline, seda rohkem jõulupuid riigis. Klõpsa riigil või kuusel.' },
+                  sub: 'Mida heledam roheline, seda rohkem jõulupuid riigis. Klõpsa riigil või helendaval täpil.' },
     'tehispuu': { key: 'artificial', mode: 'artificial', title: 'Tehispuu tarneahel',
                   sub: 'Materjal liigub tehastesse, tehastest valmis kunstkuused riikidesse. Paksem joon = suurem kogus.' },
     'parispuu': { key: 'live', mode: 'live', title: 'Pärispuu tarneahel',
@@ -30,34 +30,34 @@
   };
 
   const ARCS = {
-    live:       { color: '#58d066', name: 'Päris kuuskede vood' },
-    artificial: { color: '#ff6a5c', name: 'Kunstkuuskede vood' },
-    material:   { color: '#f2c94c', name: 'Materjali vood' },
+    live:       { color: '#4ade80', name: 'Päris kuuskede vood' },
+    artificial: { color: '#fb7185', name: 'Kunstkuuskede vood' },
+    material:   { color: '#fbbf24', name: 'Materjali vood' },
   };
   const FLOW_NAMES = { live: 'Päris kuused', artificial: 'Kunstkuused', material: 'Materjal' };
 
   // Transpordietappide liigid (Exceli valikud) ja nende värvid
   const TRANSPORT = {
-    Maantee:       { color: '#e07b24' },
-    Meri:          { color: '#1f5fbf' },
-    Raudtee:       { color: '#7a4b2a' },
-    'Õhk':         { color: '#9b4fd1' },
-    Multimodaalne: { color: '#37474f' },
-    Teadmata:      { color: '#7d8b92' },
+    Maantee:       { color: '#fb923c' },
+    Meri:          { color: '#38bdf8' },
+    Raudtee:       { color: '#d6a36b' },
+    'Õhk':         { color: '#c084fc' },
+    Multimodaalne: { color: '#cbd5e1' },
+    Teadmata:      { color: '#64748b' },
   };
   const isEstimate = (s) => !/^dokumenteeritud$/i.test(str(s));
 
   const PLACES = {
-    farm:    { icon: 'ico-farm',    view: '0 0 56 40', name: 'Puufarm', w: 38, h: 27 },
-    factory: { icon: 'ico-factory', view: '0 0 40 36', name: 'Tehas',   w: 30, h: 27 },
+    farm:    { icon: 'ico-farm',    view: '0 0 24 24', name: 'Puufarm', w: 24, h: 24 },
+    factory: { icon: 'ico-factory', view: '0 0 24 24', name: 'Tehas',   w: 24, h: 24 },
   };
 
-  // Värviskaala: hele kollakasroheline (vähe) → tumeroheline (palju)
-  const SCALE = ['#eef2b6', '#b8d77a', '#6fb35a', '#2f7d3c'];
-  const NO_DATA = '#e4dfbd';
-  const ICE = '#f4f9fc';
-  const HOVER = '#ffe08a';
-  const SELECTED = '#f2c94c';
+  // Värviskaala tumedal gloobusel: tume rohekas (vähe) → hele roheline (palju)
+  const SCALE = ['#2c5a4c', '#2f8a5c', '#3fc277', '#a7f3c0'];
+  const NO_DATA = '#33435f';
+  const ICE = '#44557a';
+  const HOVER = '#56698c';
+  const SELECTED = '#fbbf24';
 
   // ---------- Abifunktsioonid ----------
 
@@ -361,17 +361,17 @@
     globe = Globe({ animateIn: false })($('globe'))
       .backgroundColor('rgba(0,0,0,0)')
       .showAtmosphere(true)
-      .atmosphereColor('#bfe6ff')
-      .atmosphereAltitude(0.16)
+      .atmosphereColor('#5b9cff')
+      .atmosphereAltitude(0.13)
       .polygonsData(features)
       .polygonCapColor(capColor)
-      .polygonSideColor(() => 'rgba(120, 160, 80, 0.55)')
-      .polygonStrokeColor(() => 'rgba(70, 110, 60, 0.45)')
+      .polygonSideColor(() => 'rgba(255, 255, 255, 0.04)')
+      .polygonStrokeColor(() => 'rgba(255, 255, 255, 0.14)')
       .polygonAltitude((f) => {
         const iso = f.properties.ADM0_A3;
-        if (iso === state.selected) return 0.05;
-        if (iso === state.hover) return 0.03;
-        return 0.012;
+        if (iso === state.selected) return 0.025;
+        if (iso === state.hover) return 0.015;
+        return 0.006;
       })
       .polygonsTransitionDuration(350)
       .polygonLabel((f) => {
@@ -413,7 +413,7 @@
       // Transpordietapid: madal joon mööda maapinda, värv = transpordiliik, katkendlik = hinnanguline marsruut
       .pathPoints('points')
       .pathPointLat((p) => p[0]).pathPointLng((p) => p[1])
-      .pathPointAlt(0.016)
+      .pathPointAlt(0.01)
       .pathColor((d) => TRANSPORT[d.transport].color)
       .pathStroke(3.2)
       .pathDashLength((d) => (isEstimate(d.status) ? 0.04 : 1))
@@ -432,7 +432,7 @@
       .ringRepeatPeriod(1500)
       // Pinid, farmid ja tehased HTML-elementidena
       .htmlLat('lat').htmlLng('lng')
-      .htmlAltitude((d) => (d.kind === 'pin' ? 0.02 : 0.012))
+      .htmlAltitude(0.012)
       .htmlTransitionDuration(0)
       .htmlElement(makeMarker)
       .htmlElementVisibilityModifier((el, visible) => {
@@ -441,9 +441,10 @@
       });
 
     const mat = globe.globeMaterial();
-    mat.color.set('#7cc7ea');
-    mat.emissive.set('#123d5c');
-    mat.shininess = 10;
+    // Tume ookean
+    mat.color.set('#0a1730');
+    mat.emissive.set('#071226');
+    mat.shininess = 4;
 
     const controls = globe.controls();
     controls.autoRotate = !REDUCED;
@@ -510,14 +511,13 @@
     inner.style.animationDelay = REDUCED ? '0s' : `${d.delay}s`;
 
     if (d.kind === 'pin') {
-      const w = d.size, h = Math.round(d.size * 54 / 40);
-      el.style.width = w + 'px';
-      el.style.height = h + 'px';
-      inner.style.width = w + 'px';
-      inner.style.height = h + 'px';
-      inner.innerHTML = '<span><svg viewBox="0 0 40 54" aria-hidden="true"><use href="#ico-pin"/></svg></span>';
-      // Igal pinil veidi erinev kõikumise rütm
-      inner.firstChild.style.animationDelay = `${-(Math.random() * 4).toFixed(2)}s`;
+      // Helendav täpp, suurus = puude arv
+      const s = d.size;
+      el.style.width = s + 'px';
+      el.style.height = s + 'px';
+      inner.style.width = s + 'px';
+      inner.style.height = s + 'px';
+      inner.innerHTML = '<span class="dot"></span>';
       el.setAttribute('aria-label', nameOf(d.iso));
       if (d.iso === state.selected) el.classList.add('active');
       pinEls[d.iso] = el;
@@ -528,7 +528,7 @@
       el.style.height = t.h + 'px';
       inner.style.width = t.w + 'px';
       inner.style.height = t.h + 'px';
-      inner.innerHTML = `<svg viewBox="${t.view}" aria-hidden="true"><use href="#${t.icon}"/></svg>`;
+      inner.innerHTML = `<span class="badge"><svg viewBox="${t.view}" aria-hidden="true"><use href="#${t.icon}"/></svg></span>`;
       el.setAttribute('aria-label', `${t.name}: ${d.place.name}`);
       el.addEventListener('click', (ev) => { ev.stopPropagation(); openPlace(d.place); });
     }
@@ -581,7 +581,7 @@
         const c = centers[iso];
         pins.push({
           kind: 'pin', iso, lat: c.lat, lng: c.lng,
-          size: Math.round(24 + 18 * Math.sqrt(max ? v / max : 0)),
+          size: Math.round(9 + 17 * Math.sqrt(max ? v / max : 0)),
           // laine üle maakera: pinid ilmuvad läänest itta
           delay: +(((c.lng + 180) / 360) * 1.1).toFixed(2),
         });
@@ -737,7 +737,7 @@
     return `
       <p class="p-kicker">${esc(yearLabel())}</p>
       <h2 class="p-title">Vali riik</h2>
-      <p class="p-hint">Klõpsa gloobusel riigil või kuusel, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
+      <p class="p-hint">Klõpsa gloobusel riigil või helendaval täpil, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
       <p class="label">Enim puid · ${esc(TINTS[state.tint].name.toLowerCase())}</p>
       ${rank}`;
   }
@@ -878,7 +878,7 @@
     const c = ARCS[d.type].color;
     openPanel(`
       <p class="p-kicker">${esc(FLOW_NAMES[d.type])} · ${esc(yearLabel())}</p>
-      <div class="flow-route" style="color:${c === '#f2c94c' ? '#b8901c' : c}">
+      <div class="flow-route" style="color:${c}">
         <span>${esc(nameOf(d.from))}</span><span class="arrow"></span><span>${esc(nameOf(d.to))}</span>
       </div>
       <div class="stats">
@@ -1043,7 +1043,7 @@
       <li><span class="ring" style="border-color:${ARCS[types[0]].color}"></span>Pulseeriv ring = eksportiv riik</li>
       ${modes.length ? `<li class="sub">Transpordietapid</li>` + modes.map((m) =>
         `<li><span class="line thin" style="background:${TRANSPORT[m].color}"></span>${esc(m)}</li>`).join('')
-        + `<li><span class="line thin dashed" style="color:#556"></span>hinnanguline marsruut</li>` : ''}
+        + `<li><span class="line thin dashed" style="color:#94a3b8"></span>hinnanguline marsruut</li>` : ''}
       <li class="note">Joon näitab suunda, mitte täpset sõiduteed. Riigi värv = ${esc(TINTS[state.tint].legend.toLowerCase())}.</li>
     </ul>`;
   }
