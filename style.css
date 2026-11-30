@@ -433,7 +433,8 @@ body.intro #forecast-badge { display: none !important; }
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  animation: rise .6s var(--ease) both;
+  /* "backwards", mitte "both": lõppseis ei tohi jääda kehtima, muidu ei saa paneeli kinni libistada */
+  animation: rise .6s var(--ease) backwards;
 }
 body.intro #flows, body.about #flows { display: none !important; }
 #flows { transition: transform .5s var(--ease), opacity .35s var(--ease); }
