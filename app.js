@@ -482,7 +482,7 @@
       }, 0);
     });
 
-    globe.pointOfView({ lat: 28, lng: 12, altitude: 5.5 });
+    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }); // sama kaugus kui pärast sisenemist
     const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
     window.addEventListener('resize', resize);
     resize();
@@ -1190,15 +1190,14 @@
     state.intro = false;
     if (instant || REDUCED) {
       document.body.classList.remove('intro');
-      globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }, 0);
       return;
     }
+    // Pealkiri hajub ja samal ajal tõuseb gloobus nupu alt keskele (CSS-üleminek, kaamera ei hüppa)
     document.body.classList.add('leaving');
-    await sleep(450);
+    await sleep(150);
     document.body.classList.remove('intro');
     expandHead(true); // selgitus näha mõni sekund, siis tõmbub kokku
-    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }, 2400);
-    await sleep(900);
+    await sleep(1200);
     document.body.classList.remove('leaving');
     moveNavBlob();
   }
@@ -1217,9 +1216,11 @@
       void el.offsetWidth;
       el.style.animation = '';
     });
+    // gloobus vajub sujuvalt tagasi nupu alla (CSS); kaamera algasendisse, et Euroopa jääks nähtavale
     document.body.classList.add('intro');
-    // kaamera kaugele tagasi, et järgmine sisenemine suumiks jälle sisse
-    setTimeout(() => { if (state.intro) globe.pointOfView({ lat: 28, lng: 12, altitude: 5.5 }, 0); }, 1500);
+    rotateWanted = !REDUCED;
+    pauseRotation(false);
+    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }, 1800);
   }
 
   // ---------- Käivitus ----------
