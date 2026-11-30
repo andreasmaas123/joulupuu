@@ -1016,6 +1016,8 @@
   // Vali voog: gloobusele jääb ainult see joon, kaamera lendab joone juurde, paremal avaneb info
   function focusFlow(f) {
     if (!f) return;
+    lastFocusAt = performance.now();
+    setFlowsOpen(true); // üksikasjad on paneelis, seega too see nähtavale
     state.focus = f;
     hoverFlow = null;
     document.body.classList.remove('on-arc');
@@ -1055,10 +1057,20 @@
     renderFlowList();
   }
 
+  // Paneel lahti/kinni: kinni libiseb vasakule ja servale jääb nool "›" (#flows-tab)
+  let flowsOpen = true;
+  let lastFocusAt = 0;
+  function setFlowsOpen(open) {
+    flowsOpen = open;
+    document.body.classList.toggle('flows-closed', !open);
+    $('flows-tab').hidden = open || $('flows').hidden;
+  }
+
   function renderFlowList() {
     const box = $('flows');
     const show = state.mode !== 'both' && state.route.key !== 'about';
     box.hidden = !show;
+    $('flows-tab').hidden = !show || flowsOpen;
     if (!show) return;
     const fl = viewFlows();
     $('flows-count').textContent = `${fl.length} · ${yearLabel()}`;
@@ -1344,6 +1356,7 @@
       state.mode = r.mode;
       state.tint = r.mode; // vaade seab filtri puutüübi algväärtuse
       state.focus = null;
+      setFlowsOpen(true); // uues tarneahela vaates on voogude paneel alguses lahti
       if (!$('panel').hidden && !state.selected) closePanel();
     }
 
@@ -1466,6 +1479,17 @@
       globe.arcColor(globe.arcColor());
     });
     $('flows-all').addEventListener('click', clearFocus);
+    $('flows-tab').addEventListener('click', () => setFlowsOpen(true));
+    // Klõps paneelist väljapoole (mitte lohistamine) → paneel libiseb kinni.
+    // Kui sama klõps valis gloobusel voo, jääb paneel lahti (seal on voo info).
+    let downAt = null;
+    document.addEventListener('pointerdown', (ev) => { downAt = { x: ev.clientX, y: ev.clientY }; }, true);
+    document.addEventListener('click', (ev) => {
+      if (!flowsOpen || $('flows').hidden) return;
+      if ($('flows').contains(ev.target) || $('flows-tab').contains(ev.target)) return;
+      if (downAt && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > 6) return;
+      setTimeout(() => { if (performance.now() - lastFocusAt > 300) setFlowsOpen(false); }, 0);
+    });
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
       if (!$('filter-panel').hidden) toggleFilter(false);

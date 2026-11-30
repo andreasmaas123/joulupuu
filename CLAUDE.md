@@ -124,6 +124,9 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   jääb kinni. "Näita kõiki" / sama rea uuesti klõps → `clearFocus()`. Ka gloobusel kaarele ja riigipaneeli
   "Saadab/Saab" ridadele klõps → `focusFlow`. Tarneahela vaates on gloobus CSS-iga 150 px paremale nihutatud
   (`body.chain-view #globe`), et paneel seda ei kataks. "+" näitab ka seal riikide edetabelit.
+  **Klõps paneelist väljapoole** (mitte lohistamine, mitte voo valimine) → paneel libiseb vasakule kinni
+  (`body.flows-closed`, `setFlowsOpen()`), servale jääb nool "›" (`#flows-tab`) tagasi toomiseks; kinni olles
+  liigub gloobus keskele. Voo valimine või uude tarneahela vaatesse minek avab paneeli uuesti.
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid

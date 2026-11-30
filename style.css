@@ -101,7 +101,7 @@ body.intro #globe {
 body.about #globe { filter: blur(6px) brightness(.45); }
 /* Tarneahela vaates nihkub gloobus sujuvalt paremale, vasaku voogude paneeli kõrvale vabale alale */
 @media (min-width: 761px) {
-  body.chain-view #globe { transform: translateX(150px); }
+  body.chain-view:not(.flows-closed) #globe { transform: translateX(150px); }
 }
 
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
@@ -436,6 +436,35 @@ body.intro #forecast-badge { display: none !important; }
   animation: rise .6s var(--ease) both;
 }
 body.intro #flows, body.about #flows { display: none !important; }
+#flows { transition: transform .5s var(--ease), opacity .35s var(--ease); }
+/* Kinni: libiseb vasakule ekraani taha */
+body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0; pointer-events: none; }
+
+/* Väike nool ekraani vasakus servas paneeli tagasi toomiseks */
+#flows-tab {
+  position: fixed;
+  top: 220px;
+  left: 0;
+  z-index: 14;
+  width: 30px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 2px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(12, 18, 26, .86);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  animation: tab-in .4s var(--ease) .25s both;
+  transition: width .25s var(--ease), background .2s;
+}
+#flows-tab:hover { width: 38px; background: rgba(12, 18, 26, .95); }
+@keyframes tab-in { from { transform: translateX(-100%); } to { transform: none; } }
 .fl-head {
   display: flex;
   align-items: center;
@@ -805,6 +834,7 @@ body.about #view-head { display: none; }
   #legend { left: 80px; right: 80px; bottom: 16px; min-width: 0; }
   #filter-panel { width: calc(100vw - 32px); }
   #flows { top: auto; left: 16px; right: 16px; bottom: 84px; width: auto; max-height: 30vh; }
+  #flows-tab { top: auto; bottom: 150px; }
   #panel {
     top: auto;
     left: 0;
