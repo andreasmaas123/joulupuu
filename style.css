@@ -414,10 +414,10 @@ body.intro #forecast-badge { display: none !important; }
 
 #legend { position: fixed; left: 92px; bottom: 28px; z-index: 15; min-width: 210px; padding: 14px 16px; }
 #legend .label { margin-bottom: 10px; }
-.scale-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #eef2b6, #b8d77a, #6fb35a, #2f7d3c); }
+.scale-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #e6ead0, #c3d3a4, #8fb07e, #4f7d55); }
 .scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--muted); }
 .nodata { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--faint); }
-.nodata .sw { width: 12px; height: 8px; border-radius: 2px; background: #e4dfbd; border: 1px solid var(--stroke-2); }
+.nodata .sw { width: 12px; height: 8px; border-radius: 2px; background: #e7e2cf; border: 1px solid var(--stroke-2); }
 
 #legend-chain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--text); }
 #legend-chain li { display: flex; align-items: center; gap: 10px; }

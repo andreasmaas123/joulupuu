@@ -52,12 +52,13 @@
     factory: { icon: 'ico-factory', view: '0 0 24 24', name: 'Tehas',   w: 24, h: 24 },
   };
 
-  // Canva värviskeem: hele kollakasroheline (vähe puid) → tumeroheline (palju)
-  const SCALE = ['#eef2b6', '#b8d77a', '#6fb35a', '#2f7d3c'];
-  const NO_DATA = '#e4dfbd';
-  const ICE = '#f4f9fc';
-  const HOVER = '#ffe08a';
-  const SELECTED = '#f2c94c';
+  // Canva värviskeem, pehmendatud (vähem küllastatud, silmale rahulikum):
+  // hele salvei (vähe puid) → sügav metsaroheline (palju)
+  const SCALE = ['#e6ead0', '#c3d3a4', '#8fb07e', '#4f7d55'];
+  const NO_DATA = '#e7e2cf';
+  const ICE = '#f1f4f6';
+  const HOVER = '#f1e2ae';
+  const SELECTED = '#e6c36a';
 
   // ---------- Abifunktsioonid ----------
 
@@ -361,12 +362,12 @@
     globe = Globe({ animateIn: false })($('globe'))
       .backgroundColor('rgba(0,0,0,0)')
       .showAtmosphere(true)
-      .atmosphereColor('#bfe6ff')
-      .atmosphereAltitude(0.15)
+      .atmosphereColor('#c9dbe6')
+      .atmosphereAltitude(0.12)
       .polygonsData(features)
       .polygonCapColor(capColor)
-      .polygonSideColor(() => 'rgba(120, 160, 80, 0.5)')
-      .polygonStrokeColor(() => 'rgba(70, 110, 60, 0.4)')
+      .polygonSideColor(() => 'rgba(110, 130, 100, 0.35)')
+      .polygonStrokeColor(() => 'rgba(80, 95, 85, 0.3)')
       .polygonAltitude((f) => {
         const iso = f.properties.ADM0_A3;
         if (iso === state.selected) return 0.025;
@@ -441,10 +442,10 @@
       });
 
     const mat = globe.globeMaterial();
-    // Helesinine ookean (Canva näidise järgi)
-    mat.color.set('#7cc7ea');
-    mat.emissive.set('#123d5c');
-    mat.shininess = 10;
+    // Pehme hallikassinine ookean (Canva toon, aga summutatud)
+    mat.color.set('#7ea6bd');
+    mat.emissive.set('#16303f');
+    mat.shininess = 6;
 
     const controls = globe.controls();
     controls.autoRotate = !REDUCED;
