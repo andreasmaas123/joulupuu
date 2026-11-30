@@ -83,8 +83,9 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   hägust esile; valge "Vaata lähemalt →" nupp. **Gloobus piilub hero ajal poolläbipaistvalt nupu alt**
   (`body.intro #globe`: opacity .45, translateY(50vh) scale(1.3); ülevalt tume gradient `#hero::before`).
   "Vaata lähemalt" / scroll / pühkimine → tähed hajuvad ja gloobus tõuseb sujuvalt keskele (ainult CSS-üleminek,
-  kaamera kaugus on algusest 2.4, ei hüppa). Menüü "Avaleht" viib alati
-  hero juurde tagasi (`enterIntro()`); otse alamlehe aadressile tulles jäetakse hero vahele.
+  kaamera kaugus on algusest 2.4, ei hüppa). Hero tuleb lehe esimesel avamisel. Teiselt lehelt "Avaleht" →
+  **otse avalehe gloobusele** (kasutaja: muidu polnud tarneahelast väljapääsu ilma hero'ta); avalehe gloobusel
+  uuesti "Avaleht" → hero (`enterIntro()`). Otse alamlehe aadressile tulles jäetakse hero vahele.
 - [x] Valge menüü üleval keskel (Avaleht, Tehispuu tarneahel, Pärispuu tarneahel, Meist), roheline
   "mull" liugleb aktiivse lingi alla. Marsruudid: `#/`, `#/tehispuu`, `#/parispuu` (`#/loodus` töötab ka), `#/meist` (`ROUTES` app.js-is).
 - [x] Gloobus (Canva toonid, aga **pehmendatud** – kasutajale tundus ere liiga silmatorkav): summutatud

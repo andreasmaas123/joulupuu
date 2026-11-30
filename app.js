@@ -1263,9 +1263,9 @@
     });
     moveNavBlob();
 
-    // Otse alamlehele tulles jätame sissejuhatuse vahele; menüüst "Avaleht" viib sissejuhatuse juurde tagasi
+    // Otse alamlehele tulles jätame sissejuhatuse vahele. Teiselt lehelt "Avaleht" viib otse avalehe
+    // gloobusele; sissejuhatus tuleb alles siis, kui avalehe gloobusel uuesti "Avaleht" klõpsata.
     if (state.intro && r.key !== 'home') leaveIntro(true);
-    if (r.key === 'home' && prev && prev.key !== 'home') enterIntro();
 
     const about = r.key === 'about';
     document.body.classList.toggle('about', about);
