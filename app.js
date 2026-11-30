@@ -1016,7 +1016,6 @@
   // Vali voog: gloobusele jääb ainult see joon, kaamera lendab joone juurde, paremal avaneb info
   function focusFlow(f) {
     if (!f) return;
-    lastFocusAt = performance.now();
     setFlowsOpen(true); // üksikasjad on paneelis, seega too see nähtavale
     state.focus = f;
     hoverFlow = null;
@@ -1059,7 +1058,6 @@
 
   // Paneel lahti/kinni: kinni libiseb vasakule ja servale jääb nool "›" (#flows-tab)
   let flowsOpen = true;
-  let lastFocusAt = 0;
   function setFlowsOpen(open) {
     flowsOpen = open;
     document.body.classList.toggle('flows-closed', !open);
@@ -1480,16 +1478,14 @@
     });
     $('flows-all').addEventListener('click', clearFocus);
     $('flows-tab').addEventListener('click', () => setFlowsOpen(true));
-    // Klõps paneelist väljapoole (mitte lohistamine) → paneel libiseb kinni.
-    // Kui sama klõps valis gloobusel voo, jääb paneel lahti (seal on voo info).
-    let downAt = null;
-    document.addEventListener('pointerdown', (ev) => { downAt = { x: ev.clientX, y: ev.clientY }; }, true);
-    document.addEventListener('click', (ev) => {
+    // Vajutus paneelist väljapoole (ka gloobuse keeramise algus) → paneel libiseb kinni.
+    // Erand: vajutus joone lähedal gloobusel valib voo, siis jääb paneel lahti (seal on voo info).
+    document.addEventListener('pointerdown', (ev) => {
       if (!flowsOpen || $('flows').hidden) return;
       if ($('flows').contains(ev.target) || $('flows-tab').contains(ev.target)) return;
-      if (downAt && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > 6) return;
-      setTimeout(() => { if (performance.now() - lastFocusAt > 300) setFlowsOpen(false); }, 0);
-    });
+      if ($('globe').contains(ev.target) && flowAt(ev.clientX, ev.clientY)) return;
+      setFlowsOpen(false);
+    }, true);
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
       if (!$('filter-panel').hidden) toggleFilter(false);
