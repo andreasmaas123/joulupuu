@@ -314,7 +314,8 @@ body.intro #nav { opacity: 0; transform: translate(-50%, -24px); pointer-events:
   display: flex;
   align-items: baseline;
   gap: 10px;
-  max-width: none;
+  width: max-content;               /* riba on alati nii lai kui tekst */
+  max-width: calc(100vw - 32px) !important; /* tarneahela vaate 260px piirang ei kehti */
   padding: 10px 16px;
   border-radius: 999px;
 }
