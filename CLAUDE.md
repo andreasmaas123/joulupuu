@@ -111,6 +111,11 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   Legendis päris arvud (0 … max), "andmed puuduvad" värv. **Tarneahela vaated on hõredamad** (kasutaja
   arvates oli liiga palju korraga): pealkirjakaardil ainult pealkiri + kokkuvõte, legendis ainult voo
   joon ja farm/tehas, ülejäänud selgitused (ringid, etapid, skaala) "Kuidas lugeda?" all (`body.chain-view`).
+- [x] **Kaartele on lihtne klõpsata**: `flowAt()` arvutab iga kaare kõvera ekraanil (sama kuupkõver, mida
+  globe.gl joonistab; `ARC_ALT_SCALE` peab võrduma `.arcAltitudeAutoScale()`-ga) ja klõps/hover kuni 14 px
+  (`HIT_PX`) kaugusel loeb. Hiire all kaar täisvärvis, teised tuhmimad, silt `#tip`-is; joon on riigist
+  tähtsam (`onPolygonClick` kontrollib enne). Tarneahela vaates "+" = **voogude nimekiri**; riigipaneeli
+  "Saadab/Saab" read avavad voo (`data-flow`), nimekirjast valides keerab gloobus voo juurde.
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid

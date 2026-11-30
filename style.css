@@ -654,7 +654,8 @@ details.more[open] .more-body { animation: rise .4s var(--ease) both; }
 }
 #tip { position: fixed; z-index: 40; pointer-events: none; transform: translate(14px, 14px); }
 #tip b, .gtip b { display: block; font-size: 13px; font-weight: 600; color: #fff; }
-.gtip i { font-style: normal; font-size: 11px; color: #8d99a6; }
+.gtip i, #tip i { font-style: normal; font-size: 11px; color: #8d99a6; }
+body.on-arc .float-tooltip-kap, body.on-arc .scene-tooltip { display: none !important; }
 .float-tooltip-kap, .scene-tooltip { background: none !important; padding: 0 !important; }
 body.on-marker .float-tooltip-kap, body.on-marker .scene-tooltip { display: none !important; }
 

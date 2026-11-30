@@ -356,6 +356,84 @@
   let rotateWanted = true;
   let resumeTimer = null;
   let hitObject = false; // kas viimane klõps tabas riiki, kaart või kujukest
+  let hoverFlow = null;  // kaar, mille lähedal hiir on
+
+  // ---------- Kaarte "laiem" klikiala ----------
+  // Kaared on õhukesed ja neid on raske tabada. Arvutame iga kaare kuju ekraanil (sama kõver, mida
+  // globe.gl joonistab: suurringjoon + kõrgus, kuupkõver) ja loeme tabamuseks klõpsu kuni HIT_PX kaugusel.
+  const HIT_PX = 14;
+  const ARC_ALT_SCALE = 0.45; // peab olema sama mis .arcAltitudeAutoScale()
+
+  function angularDist(lat1, lng1, lat2, lng2) {
+    const r = Math.PI / 180;
+    const a = Math.sin((lat2 - lat1) * r / 2) ** 2
+      + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
+    return 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  // Kaare punktid 3D-s (gloobuse koordinaadid); arvutatakse üks kord ja jäetakse meelde
+  function arcPoints3d(f) {
+    if (f._xyz) return f._xyz;
+    const alt = angularDist(f.sLat, f.sLng, f.eLat, f.eLng) / 2 * ARC_ALT_SCALE;
+    const gc = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 4); // t = 0, .25, .5, .75, 1
+    const P = [
+      globe.getCoords(f.sLat, f.sLng, 0),
+      globe.getCoords(gc[1][0], gc[1][1], alt * 1.5),
+      globe.getCoords(gc[3][0], gc[3][1], alt * 1.5),
+      globe.getCoords(f.eLat, f.eLng, 0),
+    ];
+    const pts = [];
+    for (let i = 0; i <= 32; i++) {
+      const t = i / 32, u = 1 - t;
+      const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      pts.push(['x', 'y', 'z'].reduce((o, c) => { o[c] = k[0] * P[0][c] + k[1] * P[1][c] + k[2] * P[2][c] + k[3] * P[3][c]; return o; }, {}));
+    }
+    f._xyz = pts;
+    return pts;
+  }
+
+  // Lähim kaar ekraanipunktile (x, y) või null. Gloobuse taha jäävaid osi ei arvestata.
+  function flowAt(x, y, tol = HIT_PX) {
+    if (!globe || state.mode === 'both' || state.intro) return null;
+    const arcs = globe.arcsData();
+    if (!arcs.length) return null;
+    const rect = $('globe').getBoundingClientRect();
+    const px = x - rect.left, py = y - rect.top;
+    const cam = globe.camera().position;
+    const R = globe.getGlobeRadius();
+    let best = null, bestD = tol;
+    for (const f of arcs) {
+      let prev = null;
+      for (const p of arcPoints3d(f)) {
+        const visible = p.x * cam.x + p.y * cam.y + p.z * cam.z > R * R;
+        if (!visible) { prev = null; continue; }
+        const g = globe.toGeoCoords(p);
+        const s = globe.getScreenCoords(g.lat, g.lng, g.altitude);
+        if (prev) {
+          const d = segDist(px, py, prev.x, prev.y, s.x, s.y);
+          if (d < bestD) { bestD = d; best = f; }
+        }
+        prev = s;
+      }
+    }
+    return best;
+  }
+
+  function segDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function showFlowTip(d) {
+    const tip = $('tip');
+    const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
+    tip.innerHTML = `<b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b>`
+      + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''} · ${vol}`
+      + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}<br><i>Klõpsa, et näha rohkem</i>`;
+    tip.hidden = false;
+  }
   const pinEls = {}; // iso -> praegune pini element
 
   function setupGlobe() {
@@ -385,12 +463,19 @@
         $('globe').style.cursor = f ? 'pointer' : '';
         refreshPolygons();
       })
-      .onPolygonClick((f) => { hitObject = true; selectCountry(f.properties.ADM0_A3); })
-      // Kaared (tarneahelad)
+      .onPolygonClick((f, ev) => {
+        hitObject = true;
+        // Klõps joone lähedal on tähtsam kui riik joone all
+        const fl = ev && flowAt(ev.clientX, ev.clientY);
+        if (fl) openFlow(fl);
+        else selectCountry(f.properties.ADM0_A3);
+      })
+      // Kaared (tarneahelad). Hiire all olev kaar (hoverFlow) on täisvärvis.
       .arcStartLat('sLat').arcStartLng('sLng').arcEndLat('eLat').arcEndLng('eLng')
       .arcColor((d) => {
         const c = ARCS[d.type].color;
-        return [alpha(c, 0.35), c];
+        if (d === hoverFlow) return [c, c];
+        return [alpha(c, hoverFlow ? 0.2 : 0.35), alpha(c, hoverFlow ? 0.55 : 1)];
       })
       .arcStroke((d) => {
         const max = maxFlow[d.unit];
@@ -403,13 +488,7 @@
       .arcDashAnimateTime(() => (REDUCED ? 0 : isForecast() ? 9000 : 5500))
       .arcAltitudeAutoScale(0.45)
       .arcsTransitionDuration(REDUCED ? 0 : 1600)
-      .arcLabel((d) => {
-        const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
-        return `<div class="gtip"><b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b><br>`
-          + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''}<br>${vol}`
-          + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}<br><i>Klõpsa, et näha rohkem</i></div>`;
-      })
-      .onArcHover((d) => { $('globe').style.cursor = d ? 'pointer' : ''; })
+      // Kaare silt ja hover tulevad flowAt() kaudu (laiem ala), mitte globe.gl-ist
       .onArcClick((d) => { hitObject = true; openFlow(d); })
       // Transpordietapid: madal joon mööda maapinda, värv = transpordiliik, katkendlik = hinnanguline marsruut
       .pathPoints('points')
@@ -477,14 +556,47 @@
     });
     host.addEventListener('click', (ev) => {
       if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 6) return;
+      const x = ev.clientX, y = ev.clientY;
       setTimeout(() => {
-        if (!hitObject) { closePanel(); toggleFilter(false); }
+        if (!hitObject) {
+          // Ookeanil/kosmoses joone lähedal: ava voog; muidu sulge paneel
+          const fl = flowAt(x, y);
+          if (fl) openFlow(fl);
+          else { closePanel(); toggleFilter(false); }
+        }
         hitObject = false;
       }, 0);
     });
 
-    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }); // sama kaugus kui pärast sisenemist
-    const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
+    // Hiir joone lähedal: joon tõuseb esile, silt ja käekursor (riigi silt peidetakse)
+    let moveQueued = false;
+    host.addEventListener('pointermove', (ev) => {
+      if (moveQueued) return;
+      moveQueued = true;
+      const x = ev.clientX, y = ev.clientY;
+      requestAnimationFrame(() => {
+        moveQueued = false;
+        const fl = ev.buttons ? null : flowAt(x, y); // lohistamise ajal mitte
+        if (fl !== hoverFlow) {
+          hoverFlow = fl;
+          globe.arcColor(globe.arcColor());
+          document.body.classList.toggle('on-arc', !!fl);
+          host.style.cursor = fl ? 'pointer' : '';
+          if (fl) showFlowTip(fl); else hideTip();
+          pauseRotation(!!fl || !!state.selected);
+        }
+        if (fl) moveTip({ clientX: x, clientY: y });
+      });
+    });
+    host.addEventListener('pointerleave', () => {
+      if (!hoverFlow) return;
+      hoverFlow = null;
+      globe.arcColor(globe.arcColor());
+      document.body.classList.remove('on-arc');
+      hideTip();
+    });
+
+    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }); // sama kaugus kui pärast sisenemist    const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
     window.addEventListener('resize', resize);
     resize();
   }
@@ -739,6 +851,24 @@
 
   // Algvaade ("+" nupp): juhend ja riikide edetabel
   function overviewHtml() {
+    // Tarneahela vaates: kõigi selle aasta voogude nimekiri (lihtne alternatiiv joonele klõpsamisele)
+    if (state.mode !== 'both') {
+      const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+      const fl = flows.filter((f) => f.year === state.year && types.includes(f.type))
+        .sort((a, b) => (a.type === 'material') - (b.type === 'material') || (b.volume || 0) - (a.volume || 0));
+      const rowsHtml = fl.map((f) => {
+        const what = f.type === 'material' ? `materjal${f.material ? ' (' + esc(f.material) + ')' : ''}` : esc(f.product || '');
+        return `<li><button type="button" data-flow="${flows.indexOf(f)}"><span class="dot" style="background:${ARCS[f.type].color}"></span>`
+          + `<span>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}${what ? ` <small>${what}</small>` : ''}</span>`
+          + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button></li>`;
+      }).join('');
+      return `
+        <p class="p-kicker">${esc(yearLabel())}</p>
+        <h2 class="p-title">Vood</h2>
+        <p class="p-hint">Klõpsa gloobusel joonel (või selle lähedal) või vali voog siit nimekirjast.</p>
+        ${fl.length ? `<p class="label">${fl.length} voogu · suurimad eespool</p><ul class="partners">${rowsHtml}</ul>`
+          : `<p class="missing-txt">Selle aasta vooandmeid veel pole.</p>`}`;
+    }
     const list = [];
     const rows = byYear[state.year] || {};
     for (const iso of Object.keys(rows)) {
@@ -813,7 +943,7 @@
         .map((f) => {
           const other = dir === 'out' ? f.to : f.from;
           const what = f.type === 'material' ? `materjal${f.material ? ' (' + esc(f.material) + ')' : ''}` : '';
-          return `<li><button type="button" data-iso="${esc(other)}"><span class="dot" style="background:${ARCS[f.type].color}"></span>`
+          return `<li><button type="button" data-flow="${flows.indexOf(f)}" title="Ava voo info"><span class="dot" style="background:${ARCS[f.type].color}"></span>`
             + `<span>${esc(nameOf(other))}${what ? ` <small>${what}</small>` : ''}</span>`
             + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button></li>`;
         }).join('');
@@ -1251,6 +1381,14 @@
     $('panel-body').addEventListener('click', (ev) => {
       const b = ev.target.closest('button[data-iso]');
       if (b) selectCountry(b.dataset.iso);
+      const fb = ev.target.closest('button[data-flow]');
+      if (fb && flows[+fb.dataset.flow]) {
+        const f = flows[+fb.dataset.flow];
+        openFlow(f);
+        // nimekirjast valides keerame gloobuse voo keskkoha juurde
+        const mid = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 2)[1];
+        flyTo(mid[0], mid[1], 2.2);
+      }
     });
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
