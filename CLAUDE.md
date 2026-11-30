@@ -89,7 +89,7 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   "mull" liugleb aktiivse lingi alla. Marsruudid: `#/`, `#/tehispuu`, `#/parispuu` (`#/loodus` töötab ka), `#/meist` (`ROUTES` app.js-is).
 - [x] Gloobus (Canva toonid, aga **pehmendatud** – kasutajale tundus ere liiga silmatorkav): summutatud
   hallikassinine ookean `#7ea6bd`, riigid salveirohelisest sügava metsaroheliseni (tumedam = rohkem), andmeteta
-  summutatud beež, Antarktika/Gröönimaa jää, madal reljeef; pöörleb ise; peatub, kui kasutaja haarab
+  summutatud beež, Antarktika/Gröönimaa jää, madal reljeef; pöörleb aeglaselt ise (autoRotateSpeed 0.2); peatub, kui kasutaja haarab
   (jätkub 12 s pärast) või hiir on kujukesel.
 - [x] **Kuusekujuline pin igas riigis, kus on andmeid** (avalehel), suurus = puude arv, ilmuvad lainena
   läänest itta; valitud pin suurem ja kuldse helgiga. Farm/tehas = valge ümar märk rohelise joonikooniga

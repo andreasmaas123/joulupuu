@@ -528,7 +528,7 @@
 
     const controls = globe.controls();
     controls.autoRotate = !REDUCED;
-    controls.autoRotateSpeed = 0.4;
+    controls.autoRotateSpeed = 0.2; // aeglane, et liikumine ei häiriks
     controls.enableDamping = true;
     controls.minDistance = 160;
     controls.maxDistance = 900;
@@ -596,7 +596,8 @@
       hideTip();
     });
 
-    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }); // sama kaugus kui pärast sisenemist    const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
+    globe.pointOfView({ lat: 35, lng: 18, altitude: 2.4 }); // sama kaugus kui pärast sisenemist
+    const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
     window.addEventListener('resize', resize);
     resize();
   }
@@ -1132,6 +1133,8 @@
     });
     document.addEventListener('pointerdown', (ev) => {
       if (!$('filter-panel').hidden && !$('filter').contains(ev.target)) toggleFilter(false);
+      // Legendi "Kuidas lugeda?" sulgub, kui klõpsata mujale
+      if ($('legend-help').open && !$('legend').contains(ev.target)) $('legend-help').open = false;
     });
   }
 
@@ -1207,8 +1210,9 @@
       let total = 0, n = 0;
       for (const r of rows) { const v = valueFor(r, state.tint); if (v !== null) { total += v; n++; } }
       el.innerHTML = n
-        ? `<b data-count="${total}">${fmt(total)}</b> ${state.tint === 'artificial' ? 'kunstkuuske' : state.tint === 'live' ? 'päris kuuske' : 'jõulupuud'} `
-          + `<span>${n} riigis · ${esc(yearLabel())}</span>`
+        // Pealkiri juba ütleb "Jõulupuud maailmas", seega kõigi puude puhul arvu järel sõna ei korrata
+        ? `<b data-count="${total}">${fmt(total)}</b> `
+          + `<span>${state.tint === 'artificial' ? 'kunstkuuske ' : state.tint === 'live' ? 'päris kuuske ' : ''}${n} riigis · ${esc(yearLabel())}</span>`
         : `<span>${state.year}. aasta kohta andmeid veel pole</span>`;
     } else {
       const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
