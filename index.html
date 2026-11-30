@@ -89,6 +89,15 @@
     <p id="test-note" hidden>Näidisandmed · tiimide päris andmed lisanduvad enne esitlust</p>
   </header>
 
+  <!-- Tarneahela vaates: tume voogude nimekiri vasakul. Rea valimine jätab gloobusele ainult selle joone. -->
+  <aside id="flows" aria-label="Vood" hidden>
+    <div class="fl-head">
+      <div><b>Vood</b> <span id="flows-count"></span></div>
+      <button id="flows-all" type="button" hidden>Näita kõiki</button>
+    </div>
+    <ul id="flows-list"></ul>
+  </aside>
+
   <!-- Filter all vasakul -->
   <div id="filter">
     <button id="filter-btn" class="fab" type="button" aria-expanded="false" aria-controls="filter-panel" aria-label="Filtrid">

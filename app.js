@@ -125,6 +125,7 @@
     selected: null,   // valitud riigi ADM0_A3
     hover: null,
     intro: true,
+    focus: null,      // tarneahela vaates valitud voog (siis on gloobusel ainult see joon)
   };
 
   let features = [];
@@ -467,29 +468,30 @@
         hitObject = true;
         // Klõps joone lähedal on tähtsam kui riik joone all
         const fl = ev && flowAt(ev.clientX, ev.clientY);
-        if (fl) openFlow(fl);
+        if (fl) focusFlow(fl);
         else selectCountry(f.properties.ADM0_A3);
       })
       // Kaared (tarneahelad). Hiire all olev kaar (hoverFlow) on täisvärvis.
       .arcStartLat('sLat').arcStartLng('sLng').arcEndLat('eLat').arcEndLng('eLng')
       .arcColor((d) => {
         const c = ARCS[d.type].color;
-        if (d === hoverFlow) return [c, c];
-        return [alpha(c, hoverFlow ? 0.2 : 0.35), alpha(c, hoverFlow ? 0.55 : 1)];
+        if (d === hoverFlow || d === state.focus) return [alpha(c, 0.6), c];
+        return [alpha(c, 0.15), alpha(c, 0.45)]; // valimata: tuhm
       })
       .arcStroke((d) => {
         const max = maxFlow[d.unit];
-        if (d.volume === null || !max) return 0.45;
-        return 0.45 + 1.5 * Math.sqrt(d.volume / max);
+        const k = d.volume === null || !max ? 0 : Math.sqrt(d.volume / max);
+        return d === state.focus ? 0.6 + 1.6 * k : 0.25 + 0.7 * k; // valimata: õhem
       })
-      .arcDashLength(() => (isForecast() ? 0.06 : 0.4))
-      .arcDashGap(() => (isForecast() ? 0.05 : 0.15))
-      .arcDashInitialGap(() => Math.random())
-      .arcDashAnimateTime(() => (REDUCED ? 0 : isForecast() ? 9000 : 5500))
+      // Liigub (katkendjoon jookseb) ainult valitud voog; prognoosiaastal punktiir
+      .arcDashLength((d) => (d === state.focus ? (isForecast() ? 0.06 : 0.4) : (isForecast() ? 0.06 : 1)))
+      .arcDashGap((d) => (d === state.focus ? (isForecast() ? 0.05 : 0.15) : (isForecast() ? 0.05 : 0)))
+      .arcDashInitialGap(() => 0)
+      .arcDashAnimateTime((d) => (REDUCED || d !== state.focus ? 0 : isForecast() ? 9000 : 5500))
       .arcAltitudeAutoScale(0.45)
       .arcsTransitionDuration(REDUCED ? 0 : 1600)
       // Kaare silt ja hover tulevad flowAt() kaudu (laiem ala), mitte globe.gl-ist
-      .onArcClick((d) => { hitObject = true; openFlow(d); })
+      .onArcClick((d) => { hitObject = true; focusFlow(d); })
       // Transpordietapid: madal joon mööda maapinda, värv = transpordiliik, katkendlik = hinnanguline marsruut
       .pathPoints('points')
       .pathPointLat((p) => p[0]).pathPointLng((p) => p[1])
@@ -561,7 +563,7 @@
         if (!hitObject) {
           // Ookeanil/kosmoses joone lähedal: ava voog; muidu sulge paneel
           const fl = flowAt(x, y);
-          if (fl) openFlow(fl);
+          if (fl) focusFlow(fl);
           else { closePanel(); toggleFilter(false); }
         }
         hitObject = false;
@@ -708,25 +710,13 @@
       return;
     }
 
-    const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
-    globe.pathsData(legsForView(types));
-    const yearFlows = flows.filter((f) => f.year === state.year && types.includes(f.type));
     const placeType = state.mode === 'live' ? 'farm' : 'factory';
     const shown = placesForYear().filter((p) => p.type === placeType);
 
-    const rings = [];
-    const seen = new Set();
-    for (const f of yearFlows) {
-      const key = f.from + f.type;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      rings.push({ lat: f.sLat, lng: f.sLng, color: ARCS[f.type].color });
-    }
-
-    globe
-      .htmlElementsData(shown.map((p, i) => ({ kind: 'place', place: p, lat: p.lat, lng: p.lng, delay: 0.4 + i * 0.06 })))
-      .arcsData(yearFlows)
-      .ringsData(REDUCED ? [] : rings);
+    // Valitud voog: ainult see üks joon (+ selle transpordietapid ja ring lähteriigis).
+    // Valimata: kõik jooned tuhmid ja liikumatud, etappe ega ringe pole (rahulik pilt).
+    globe.htmlElementsData(shown.map((p, i) => ({ kind: 'place', place: p, lat: p.lat, lng: p.lng, delay: 0.4 + i * 0.06 })));
+    updateFlowLayers();
   }
 
   // Transpordietapid, mis kuuluvad selle vaate tarneahelatesse. Ahela tüüp ja aasta tulevad
@@ -852,24 +842,6 @@
 
   // Algvaade ("+" nupp): juhend ja riikide edetabel
   function overviewHtml() {
-    // Tarneahela vaates: kõigi selle aasta voogude nimekiri (lihtne alternatiiv joonele klõpsamisele)
-    if (state.mode !== 'both') {
-      const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
-      const fl = flows.filter((f) => f.year === state.year && types.includes(f.type))
-        .sort((a, b) => (a.type === 'material') - (b.type === 'material') || (b.volume || 0) - (a.volume || 0));
-      const rowsHtml = fl.map((f) => {
-        const what = f.type === 'material' ? `materjal${f.material ? ' (' + esc(f.material) + ')' : ''}` : esc(f.product || '');
-        return `<li><button type="button" data-flow="${flows.indexOf(f)}"><span class="dot" style="background:${ARCS[f.type].color}"></span>`
-          + `<span>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}${what ? ` <small>${what}</small>` : ''}</span>`
-          + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button></li>`;
-      }).join('');
-      return `
-        <p class="p-kicker">${esc(yearLabel())}</p>
-        <h2 class="p-title">Vood</h2>
-        <p class="p-hint">Klõpsa gloobusel joonel (või selle lähedal) või vali voog siit nimekirjast.</p>
-        ${fl.length ? `<p class="label">${fl.length} voogu · suurimad eespool</p><ul class="partners">${rowsHtml}</ul>`
-          : `<p class="missing-txt">Selle aasta vooandmeid veel pole.</p>`}`;
-    }
     const list = [];
     const rows = byYear[state.year] || {};
     for (const iso of Object.keys(rows)) {
@@ -1022,6 +994,88 @@
     for (const [iso, el] of Object.entries(pinEls)) el.classList.toggle('active', iso === state.selected);
   }
 
+  // ---------- Tarneahela vood: valimine ja tume nimekirjapaneel ----------
+
+  // Selle vaate ja aasta vood: suurimad eespool, materjalivood lõpus
+  function viewFlows() {
+    if (state.mode === 'both') return [];
+    const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+    return flows.filter((f) => f.year === state.year && types.includes(f.type))
+      .sort((a, b) => (a.type === 'material') - (b.type === 'material') || (b.volume || 0) - (a.volume || 0));
+  }
+
+  // Ainult valitud voo jooned (ilma farme/tehaseid uuesti joonistamata)
+  function updateFlowLayers() {
+    const f = state.focus;
+    globe
+      .arcsData(f ? [f] : viewFlows())
+      .pathsData(f && f.chain ? legs.filter((l) => l.chain === f.chain) : [])
+      .ringsData(f && !REDUCED ? [{ lat: f.sLat, lng: f.sLng, color: ARCS[f.type].color }] : []);
+  }
+
+  // Vali voog: gloobusele jääb ainult see joon, kaamera lendab joone juurde, paremal avaneb info
+  function focusFlow(f) {
+    if (!f) return;
+    state.focus = f;
+    hoverFlow = null;
+    document.body.classList.remove('on-arc');
+    hideTip();
+    updateFlowLayers();
+    renderFlowList();
+    closePanel(); // info on nimekirja rea all, parem paneel ei kata gloobust
+    const mid = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 2)[1];
+    const d = angularDist(f.sLat, f.sLng, f.eLat, f.eLng); // 0 … π
+    const altitude = Math.min(3.2, Math.max(1.5, 1.1 + d * 1.3)); // pikem voog → kaugemalt
+    // (tarneahela vaates on gloobus CSS-iga paremale nihutatud, et vasak paneel ei kataks seda)
+    globe.pointOfView({ lat: mid[0], lng: mid[1], altitude }, REDUCED ? 0 : 1400);
+  }
+
+  // Valitud voo üksikasjad nimekirja rea all (tumedal taustal)
+  function flowDetailHtml(f) {
+    const rows = [
+      ['Kogus', f.volume !== null ? `${fmt(f.volume)} ${esc(f.unit)}` : MISSING],
+      ['Toode', esc(f.product || FLOW_NAMES[f.type]) + (f.material ? ' · ' + esc(f.material) : '')],
+      f.status ? ['Kaubavoog', esc(f.status)] : null,
+      f.accuracy ? ['Koguse täpsus', esc(f.accuracy)] : null,
+    ].filter(Boolean);
+    const steps = legs.filter((l) => f.chain && l.chain === f.chain).sort((a, b) => (a.leg ?? 0) - (b.leg ?? 0));
+    return `<div class="fl-more">
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${[f.logistics, f.note].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('')}
+      ${steps.length ? `<p class="lbl">Teekond</p><ol>${steps.map((l) =>
+        `<li><span class="m" style="background:${TRANSPORT[l.transport].color}"></span>${esc(l.fromName || nameOf(l.fromIso))} → ${esc(l.toName || nameOf(l.toIso))} <small>${esc(l.transport)}${l.km !== null ? ' · ' + fmt(l.km) + ' km' : ''}</small></li>`).join('')}</ol>` : ''}
+      <p class="src">Allikas: ${sourceHtml(f.source)}</p>
+    </div>`;
+  }
+
+  function clearFocus() {
+    if (!state.focus) return;
+    state.focus = null;
+    updateFlowLayers();
+    renderFlowList();
+  }
+
+  function renderFlowList() {
+    const box = $('flows');
+    const show = state.mode !== 'both' && state.route.key !== 'about';
+    box.hidden = !show;
+    if (!show) return;
+    const fl = viewFlows();
+    $('flows-count').textContent = `${fl.length} · ${yearLabel()}`;
+    $('flows-all').hidden = !state.focus;
+    $('flows-list').innerHTML = fl.length ? fl.map((f) => {
+      const what = f.type === 'material' ? `materjal${f.material ? ' · ' + esc(f.material) : ''}` : esc(f.product || FLOW_NAMES[f.type]);
+      const on = f === state.focus;
+      return `<li><button type="button" data-flow="${flows.indexOf(f)}" class="${on ? 'on' : ''}" aria-pressed="${on}">`
+        + `<span class="dot" style="background:${ARCS[f.type].color}"></span>`
+        + `<span class="t">${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}<small>${what}</small></span>`
+        + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button>`
+        + (on ? flowDetailHtml(f) : '') + `</li>`;
+    }).join('') : `<li class="empty">Selle aasta vooandmeid veel pole.</li>`;
+    const on = $('flows-list').querySelector('.on');
+    if (on) on.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+  }
+
   function openFlow(d) {
     state.selected = null;
     refreshPolygons();
@@ -1151,9 +1205,12 @@
   }
 
   function applyFilters() {
+    // valitud voog kaob, kui see ei kuulu enam vaatesse (teine aasta või vaade)
+    if (state.focus && !viewFlows().includes(state.focus)) state.focus = null;
     syncFilter();
     refreshPolygons();
     renderLayers();
+    renderFlowList();
     renderLegend();
     renderBadge();
     renderSummary();
@@ -1286,6 +1343,7 @@
     if (modeChanged) {
       state.mode = r.mode;
       state.tint = r.mode; // vaade seab filtri puutüübi algväärtuse
+      state.focus = null;
       if (!$('panel').hidden && !state.selected) closePanel();
     }
 
@@ -1386,14 +1444,28 @@
       const b = ev.target.closest('button[data-iso]');
       if (b) selectCountry(b.dataset.iso);
       const fb = ev.target.closest('button[data-flow]');
-      if (fb && flows[+fb.dataset.flow]) {
-        const f = flows[+fb.dataset.flow];
-        openFlow(f);
-        // nimekirjast valides keerame gloobuse voo keskkoha juurde
-        const mid = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 2)[1];
-        flyTo(mid[0], mid[1], 2.2);
-      }
+      if (fb && flows[+fb.dataset.flow]) focusFlow(flows[+fb.dataset.flow], true);
     });
+    // Tume voogude paneel: rida valib voo, "Näita kõiki" toob kõik jooned tagasi
+    $('flows-list').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-flow]');
+      if (!b) return;
+      const f = flows[+b.dataset.flow];
+      if (f === state.focus) clearFocus(); else focusFlow(f, true);
+    });
+    $('flows-list').addEventListener('mouseover', (ev) => {
+      const b = ev.target.closest('button[data-flow]');
+      const f = b ? flows[+b.dataset.flow] : null;
+      if (state.focus || f === hoverFlow) return;
+      hoverFlow = f;
+      globe.arcColor(globe.arcColor());
+    });
+    $('flows-list').addEventListener('mouseleave', () => {
+      if (!hoverFlow) return;
+      hoverFlow = null;
+      globe.arcColor(globe.arcColor());
+    });
+    $('flows-all').addEventListener('click', clearFocus);
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
       if (!$('filter-panel').hidden) toggleFilter(false);

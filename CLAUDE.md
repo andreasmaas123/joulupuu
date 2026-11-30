@@ -115,8 +115,15 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
 - [x] **Kaartele on lihtne klõpsata**: `flowAt()` arvutab iga kaare kõvera ekraanil (sama kuupkõver, mida
   globe.gl joonistab; `ARC_ALT_SCALE` peab võrduma `.arcAltitudeAutoScale()`-ga) ja klõps/hover kuni 14 px
   (`HIT_PX`) kaugusel loeb. Hiire all kaar täisvärvis, teised tuhmimad, silt `#tip`-is; joon on riigist
-  tähtsam (`onPolygonClick` kontrollib enne). Tarneahela vaates "+" = **voogude nimekiri**; riigipaneeli
-  "Saadab/Saab" read avavad voo (`data-flow`), nimekirjast valides keerab gloobus voo juurde.
+  tähtsam (`onPolygonClick` kontrollib enne).
+- [x] **Tume voogude paneel** (`#flows`, vasakul, ainult tarneahela vaates; kasutaja: joontele klõpsamine oli
+  "jõhker" ja pilt liiga kirju): kerib kõik selle aasta vood (`viewFlows()`, suurimad eespool). **Valimata** on
+  kõik kaared tuhmid, õhukesed ja liikumatud, etappe/ringe pole. **Rea valimine** (`focusFlow()`, `state.focus`):
+  gloobusel ainult see üks kaar (täisvärv, liigub) + selle transpordietapid + ring lähteriigis, kaamera lendab
+  kaare keskele (kaugus pikkuse järgi), üksikasjad avanevad sama rea all (`flowDetailHtml()`), parem paneel
+  jääb kinni. "Näita kõiki" / sama rea uuesti klõps → `clearFocus()`. Ka gloobusel kaarele ja riigipaneeli
+  "Saadab/Saab" ridadele klõps → `focusFlow`. Tarneahela vaates on gloobus CSS-iga 150 px paremale nihutatud
+  (`body.chain-view #globe`), et paneel seda ei kataks. "+" näitab ka seal riikide edetabelit.
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid

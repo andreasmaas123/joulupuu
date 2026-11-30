@@ -99,6 +99,10 @@ body.intro #globe {
   pointer-events: none;
 }
 body.about #globe { filter: blur(6px) brightness(.45); }
+/* Tarneahela vaates nihkub gloobus sujuvalt paremale, vasaku voogude paneeli kõrvale vabale alale */
+@media (min-width: 761px) {
+  body.chain-view #globe { transform: translateX(150px); }
+}
 
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
 
@@ -411,6 +415,92 @@ body.intro #forecast-badge { display: none !important; }
 .pop { transform-origin: 0 100%; animation: pop .35s var(--ease) both; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* ---------- Tume voogude paneel (tarneahela vaates) ---------- */
+
+#flows {
+  position: fixed;
+  top: 200px;                         /* pealkirjakaardi alt */
+  left: 28px;
+  z-index: 14;
+  width: 290px;
+  max-height: calc(100vh - 380px);    /* jätab ruumi legendile all */
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  color: #e8edf2;
+  background: rgba(12, 18, 26, .86);
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: rise .6s var(--ease) both;
+}
+body.intro #flows, body.about #flows { display: none !important; }
+.fl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.fl-head b { font-weight: 600; }
+.fl-head span { color: #8d99a6; }
+#flows-all {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: transparent;
+  transition: background .2s;
+}
+#flows-all:hover { background: rgba(255, 255, 255, .1); }
+#flows-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .2) transparent;
+}
+#flows-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+  color: #e8edf2;
+  background: transparent;
+  transition: background .2s;
+}
+#flows-list button:hover { background: rgba(255, 255, 255, .07); }
+#flows-list button.on { background: rgba(255, 255, 255, .14); }
+#flows-list .dot { width: 8px; height: 8px; border-radius: 50%; }
+#flows-list .t small { display: block; font-size: 11px; color: #8d99a6; }
+#flows-list .v { font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+#flows-list .empty { padding: 12px 10px; font-size: 13px; color: #8d99a6; }
+/* Valitud voo üksikasjad rea all */
+.fl-more { margin: 2px 4px 8px 28px; font-size: 12px; line-height: 1.5; color: #c3ccd6; animation: rise .35s var(--ease) both; }
+.fl-more dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 4px 0 8px; }
+.fl-more dt { color: #8d99a6; }
+.fl-more dd { margin: 0; color: #fff; }
+.fl-more p { margin: 0 0 6px; }
+.fl-more .lbl { margin-top: 8px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #8d99a6; }
+.fl-more ol { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 4px; }
+.fl-more ol li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fl-more ol small { color: #8d99a6; }
+.fl-more .m { width: 7px; height: 7px; border-radius: 50%; flex: none; transform: translateY(-1px); }
+.fl-more .src { font-size: 11px; color: #8d99a6; }
+.fl-more .src a { color: #c3ccd6; }
+
 /* ---------- Legend ---------- */
 
 #legend { position: fixed; left: 92px; bottom: 28px; z-index: 15; min-width: 210px; padding: 14px 16px; }
@@ -714,6 +804,7 @@ body.about #view-head { display: none; }
   .fab-plus { right: 16px; bottom: 16px; }
   #legend { left: 80px; right: 80px; bottom: 16px; min-width: 0; }
   #filter-panel { width: calc(100vw - 32px); }
+  #flows { top: auto; left: 16px; right: 16px; bottom: 84px; width: auto; max-height: 30vh; }
   #panel {
     top: auto;
     left: 0;
