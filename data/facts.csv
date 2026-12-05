@@ -1,13 +1,276 @@
 iso3,category,fact,image_url,image_credit,source,team
-EST,live,Eesti pere ostab keskmiselt ühe puu aastas.,,,TESTANDMED,Tiim Eesti
-EST,general,Tallinna vanalinna jõulupuu on traditsioon alates 1441. aastast.,,,TESTANDMED,Tiim Eesti
-DNK,live,Taani nulupuu kasvab müügiks 8–10 aastat.,,,TESTANDMED,Tiim Euroopa I
-DEU,live,Saksamaal ostetakse aastas umbes 30 miljonit elusat puud.,,,TESTANDMED,Tiim Euroopa I
-DEU,general,Esimesed kirjalikud jõulupuud pärinevad Strasbourgi lähedalt.,,,TESTANDMED,Tiim Euroopa I
-USA,artificial,Enam kui pooled USA kodudest kasutavad kunstpuud.,,,TESTANDMED,Tiim USA
-USA,general,Valge Maja jõulupuu on traditsioon alates 1889. aastast.,,,TESTANDMED,Tiim USA
 CHN,artificial,Yiwu linna nimetatakse maailma jõulukaupade pealinnaks.,,,TESTANDMED,Tiim Aasia
 CHN,artificial,Ühe kunstpuu valmistamiseks kulub mitu kilo PVC-d.,,,TESTANDMED,Tiim Aasia
 CAN,live,Kanada saadab igal aastal jõulupuu Bostoni linnale tänutäheks.,,,TESTANDMED,Tiim Kanada + Mehhiko
-AUS,general,Austraalias pannakse jõulupuu üles suvevaheajal.,,,TESTANDMED,Tiim Austraalia + Okeaania
 NOR,general,Norra kingib jõulupuu Londonile tänutäheks II maailmasõja abi eest.,,,TESTANDMED,Tiim Euroopa II
+FIN,general,Jõululaupäeval kuulutatakse Turus välja jõulurahu.,,,,Tiim Euroopa I
+FIN,general,Paljud soomlased käivad jõululaupäeval saunas.,,,,Tiim Euroopa I
+FIN,general,Jõululaupäeval süüakse traditsiooniliselt jõuluhammi.,,,,Tiim Euroopa I
+DNK,general,Taanis süüakse jõulude ajal traditsioonilist riisipudingut risalamande.,,,,Tiim Euroopa I
+DNK,general,Risalamande sisse peidetakse üks terve mandel.,,,,Tiim Euroopa I
+DNK,general,Jõulukuuske kaunistatakse sageli väikeste Taani lippudega.,,,,Tiim Euroopa I
+IRL,general,Iirimaal pannakse jõulude ajal sageli küünal aknale.,,,,Tiim Euroopa I
+IRL,general,6. jaanuarit tähistatakse traditsiooniliselt naiste jõuludena.,,,,Tiim Euroopa I
+IRL,general,Jõulude ajal on populaarne jõulupuding.,,,,Tiim Euroopa I
+BEL,general,Belgias tähistatakse jõulude kõrval ka püha Nikolause päeva.,,,,Tiim Euroopa I
+BEL,general,Belgia jõuluturgudel müüakse vahvleid ja šokolaadi.,,,,Tiim Euroopa I
+BEL,general,Belgias on populaarsed jõulude ajal mereannid ja pidulikud road.,,,,Tiim Euroopa I
+LUX,general,Luksemburgis on jõuluturud populaarsed kogu detsembrikuu jooksul.,,,,Tiim Euroopa I
+LUX,general,Jõulude ajal süüakse traditsioonilisi küpsetisi.,,,,Tiim Euroopa I
+LUX,general,Luksemburgi jõuluturgudel on sageli karussellid ja atraktsioonid.,,,,Tiim Euroopa I
+MCO,general,Monacos kaunistatakse jõulude ajal tänavaid ja väljakuid rikkalikult.,,,,Tiim Euroopa I
+MCO,general,Monte Carlo piirkonnas korraldatakse jõulude ajal pidulikke üritusi.,,,,Tiim Euroopa I
+MCO,general,Monaco jõulupidustused ühendavad traditsioonid ja luksusliku atmosfääri.,,,,Tiim Euroopa I
+DEU,general,Saksamaal müüakse aastas umbes 23–25 miljonit naturaalset jõulupuud.,,,,Tiim Euroopa I
+DEU,general,Nordmanni nulg moodustab umbes 80% müüdavatest naturaalsetest jõulupuudest.,,,,Tiim Euroopa I
+DEU,general,"2024. aastal imporditi Saksamaale 1,8 miljonit jõulupuud, neist 83% tuli Taanist.",,,,Tiim Euroopa I
+AUT,general,"Austrias müüakse või jagatakse igal aastal umbes 2,8 miljonit jõulupuud.",,,,Tiim Euroopa I
+AUT,general,Umbes 90% Austrias kasutatavatest naturaalsetest jõulupuudest on kasvatatud kohapeal.,,,,Tiim Euroopa I
+AUT,general,"Alam-Austrias kasvatatakse aastas umbes 1,1 miljonit jõulupuud.",,,,Tiim Euroopa I
+CZE,general,Praha esimene avalik jõulupuu püstitati 1925. aastal Vanalinna väljakule.,,,,Tiim Euroopa I
+CZE,general,Esimene jõulupuu Prahas püstitati juba 1812. aastal Libeňi lossis.,,,,Tiim Euroopa I
+CZE,general,Varem riputati jõulupuid mõnes Tšehhi piirkonnas lakke tagurpidi.,,,,Tiim Euroopa I
+SVN,general,Sloveenia kodudes kasutatakse traditsiooniliselt harilikku kuuske.,,,,Tiim Euroopa I
+SVN,general,Jõulupuu kaunistamise komme levis Sloveenias laiemalt pärast Teist maailmasõda.,,,,Tiim Euroopa I
+SVN,general,Ljubljanas kaunistatakse jõuluajal linna umbes 10 jõulupuuga ning 50 km valguskettidega.,,,,Tiim Euroopa I
+HRV,general,Zagrebis on jõulupuud ja jõulukaunistused olulised iga-aastase Advendiaja osa.,,,,Tiim Euroopa I
+HRV,general,Naturaalsete jõulupuude kõrval kasutatakse Horvaatia kodudes ka kunstkuuski.,,,,Tiim Euroopa I
+HRV,general,Zagrebi peaväljakul asuv jõulupuu on üks linna Advendiaja tuntumaid sümboleid.,,,,Tiim Euroopa I
+MLT,general,Maltal muutusid kunstjõulupuud kodudes populaarsemaks pärast Teist maailmasõda.,,,,Tiim Euroopa I
+MLT,general,Valletta jõulupuud on sageli kunstlikud ja rikkalikult kaunistatud.,,,,Tiim Euroopa I
+MLT,general,2026. aasta Valletta jõulupuu kannab nime „Is-Siġra tan-Nanna” ning sellel on umbes 10 000 kaunistust.,,,,Tiim Euroopa I
+EST,general,Aastal 1441 püstitati Tallinna Raekoja platsile Mustpeade vennaskonna poolt Euroopa esimene avalik jõulupuu.,,,,Tiim Eesti
+EST,general,Eesti riigimetsast (RMK) saab igaüks endale sobiva jõulukuuse leida ja mobiilirakenduse kaudu seaduslikult osta.,,,,Tiim Eesti
+EST,general,"Eestis on kokku hinnanguliselt 556 340 jõulupuud 2025. aastal ja 552 316 jõulupuud 2026. aastal (sh kodud, hoovid, majutus-, haridus- ja kaubandusasutused).",,,,Tiim Eesti
+DZA,general,"Kristlaste osakaal 2020. a: 0,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+DZA,general,"Rahvaarvult 10. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+DZA,general,Pindalalt Aafrika suurim riik.,,,,Tiim Aafrika
+AGO,general,"Kristlaste osakaal 2020. a: 93,0% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+AGO,general,"Rahvaarvult 11. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+AGO,general,Ametlik keel on portugali keel.,,,,Tiim Aafrika
+BEN,general,"Kristlaste osakaal 2020. a: 53,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+BEN,general,"Rahvaarvult 28. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+BEN,general,Vodun'i (voodoo) traditsiooni üks hällidest.,,,,Tiim Aafrika
+BWA,general,"Kristlaste osakaal 2020. a: 82,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+BWA,general,"Rahvaarvult 44. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+BWA,general,Riigis asub Okavango sisemaadelta.,,,,Tiim Aafrika
+BFA,general,"Kristlaste osakaal 2020. a: 28,0% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+BFA,general,"Rahvaarvult 20. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+BFA,general,"Riigi nimi tähendab ligikaudu ""ausate inimeste maa"".",,,,Tiim Aafrika
+BDI,general,"Kristlaste osakaal 2020. a: 95,0% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+BDI,general,"Rahvaarvult 30. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+BDI,general,Piirneb Tanganjika järvega.,,,,Tiim Aafrika
+CPV,general,"Kristlaste osakaal 2020. a: 78,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+CPV,general,"Rahvaarvult 52. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+CPV,general,Vulkaaniline saarriik Atlandi ookeanis.,,,,Tiim Aafrika
+CMR,general,"Kristlaste osakaal 2020. a: 69,8% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+CMR,general,"Rahvaarvult 17. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+CMR,general,Kameruni mägi on tegevvulkaan.,,,,Tiim Aafrika
+CAF,general,"Kristlaste osakaal 2020. a: 90,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+CAF,general,"Rahvaarvult 38. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+CAF,general,"Edelaosas asub Dzanga-Sangha kaitseala, kus elavad metsaelevandid.",,,,Tiim Aafrika
+TCD,general,"Kristlaste osakaal 2020. a: 38,9% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+TCD,general,"Rahvaarvult 23. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+TCD,general,Riik on saanud nime Tšaadi järve järgi.,,,,Tiim Aafrika
+COM,general,"Kristlaste osakaal 2020. a: 0,5% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+COM,general,"Rahvaarvult 51. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+COM,general,Tuntud ülang-ülangi õite kasvatamise poolest.,,,,Tiim Aafrika
+COG,general,"Kristlaste osakaal 2020. a: 92,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+COG,general,"Rahvaarvult 36. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+COG,general,Pealinn Brazzaville asub Kongo jõe ääres Kinshasa vastas.,,,,Tiim Aafrika
+COD,general,"Kristlaste osakaal 2020. a: 96,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+COD,general,"Rahvaarvult 4. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+COD,general,Okaapi elab looduses ainult selles riigis.,,,,Tiim Aafrika
+CIV,general,"Kristlaste osakaal 2020. a: 44,9% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+CIV,general,"Rahvaarvult 16. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+CIV,general,Maailma suurim kakaoubade tootja.,,,,Tiim Aafrika
+DJI,general,"Kristlaste osakaal 2020. a: 1,1% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+DJI,general,"Rahvaarvult 50. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+DJI,general,Assali järv on Aafrika madalaim koht.,,,,Tiim Aafrika
+EGY,general,"Kristlaste osakaal 2020. a: 4,8% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+EGY,general,"Rahvaarvult 3. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+EGY,general,Giza suur püramiid on antiikaja seitsmest maailmaimest ainsana säilinud.,,,,Tiim Aafrika
+GNQ,general,"Kristlaste osakaal 2020. a: 88,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GNQ,general,"Rahvaarvult 47. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GNQ,general,Üks ametlikest keeltest on hispaania keel.,,,,Tiim Aafrika
+ERI,general,"Kristlaste osakaal 2020. a: 46,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+ERI,general,"Rahvaarvult 40. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+ERI,general,Pealinn Asmara on UNESCO nimistus oma modernistliku arhitektuuri tõttu.,,,,Tiim Aafrika
+SWZ,general,"Kristlaste osakaal 2020. a: 93,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SWZ,general,"Rahvaarvult 49. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SWZ,general,"Riik on monarhia, mida valitseb kuningas.",,,,Tiim Aafrika
+ETH,general,"Kristlaste osakaal 2020. a: 61,6% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+ETH,general,"Rahvaarvult 2. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+ETH,general,Kasutab oma kalendrit ja tähistab jõule 7. jaanuaril.,,,,Tiim Aafrika
+GAB,general,"Kristlaste osakaal 2020. a: 83,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GAB,general,"Rahvaarvult 43. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GAB,general,Suurem osa riigist on kaetud vihmametsaga.,,,,Tiim Aafrika
+GMB,general,"Kristlaste osakaal 2020. a: 2,9% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GMB,general,"Rahvaarvult 42. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GMB,general,Mandri-Aafrika väikseim riik.,,,,Tiim Aafrika
+GHA,general,"Kristlaste osakaal 2020. a: 71,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GHA,general,"Rahvaarvult 14. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GHA,general,Volta järv on üks maailma suurimaid tehisjärvi.,,,,Tiim Aafrika
+GIN,general,"Kristlaste osakaal 2020. a: 11,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GIN,general,"Rahvaarvult 27. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GIN,general,"Siit saavad alguse Nigeri, Senegali ja Gambia jõgi.",,,,Tiim Aafrika
+GNB,general,"Kristlaste osakaal 2020. a: 21,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+GNB,general,"Rahvaarvult 46. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+GNB,general,Bijagóse saarestikus elavad soolases vees käivad jõehobud.,,,,Tiim Aafrika
+KEN,general,"Kristlaste osakaal 2020. a: 85,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+KEN,general,"Rahvaarvult 7. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+KEN,general,Suures Rändes liiguvad gnuud Serengeti ja Maasai Mara vahel.,,,,Tiim Aafrika
+LSO,general,"Kristlaste osakaal 2020. a: 97,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+LSO,general,"Rahvaarvult 45. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+LSO,general,Kogu riik asub kõrgemal kui 1000 meetrit merepinnast.,,,,Tiim Aafrika
+LBR,general,"Kristlaste osakaal 2020. a: 85,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+LBR,general,"Rahvaarvult 37. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+LBR,general,Asutati seoses USA-st ümberasunud vabade mustanahalistega.,,,,Tiim Aafrika
+LBY,general,"Kristlaste osakaal 2020. a: 0,5% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+LBY,general,"Rahvaarvult 35. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+LBY,general,Suurema osa riigist katab Sahara kõrb.,,,,Tiim Aafrika
+MDG,general,"Kristlaste osakaal 2020. a: 74,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MDG,general,"Rahvaarvult 15. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MDG,general,Leemurid elavad looduses ainult Madagaskaril.,,,,Tiim Aafrika
+MWI,general,"Kristlaste osakaal 2020. a: 87,4% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MWI,general,"Rahvaarvult 21. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MWI,general,Malawi järves elab sadu kirevahvenaliike.,,,,Tiim Aafrika
+MLI,general,"Kristlaste osakaal 2020. a: 2,6% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MLI,general,"Rahvaarvult 19. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MLI,general,Timbuktu oli ajalooline õpetuse ja kaubanduse keskus.,,,,Tiim Aafrika
+MRT,general,"Kristlaste osakaal 2020. a: 0,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MRT,general,"Rahvaarvult 39. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MRT,general,"Richati struktuur ehk ""Sahara silm"" on näha kosmosest.",,,,Tiim Aafrika
+MUS,general,"Kristlaste osakaal 2020. a: 32,9% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MUS,general,"Rahvaarvult 48. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MUS,general,Väljasurnud dodo elas ainult sellel saarel.,,,,Tiim Aafrika
+MAR,general,"Kristlaste osakaal 2020. a: alla 0,1% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MAR,general,"Rahvaarvult 12. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MAR,general,Fèsis asuvat al-Qarawiyyini peetakse üheks maailma vanimaks tegutsevaks ülikooliks.,,,,Tiim Aafrika
+MOZ,general,"Kristlaste osakaal 2020. a: 61,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+MOZ,general,"Rahvaarvult 13. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+MOZ,general,Riigi lipul on kujutatud automaati AK-47.,,,,Tiim Aafrika
+NAM,general,"Kristlaste osakaal 2020. a: 90,5% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+NAM,general,"Rahvaarvult 41. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+NAM,general,Namibi kõrbe peetakse üheks maailma vanimaks kõrbeks.,,,,Tiim Aafrika
+NER,general,"Kristlaste osakaal 2020. a: 0,6% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+NER,general,"Rahvaarvult 18. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+NER,general,Aïri ja Ténéré kaitseala on UNESCO maailmapärandi nimistus.,,,,Tiim Aafrika
+NGA,general,"Kristlaste osakaal 2020. a: 43,4% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+NGA,general,"Rahvaarvult 1. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+NGA,general,Nollywood on üks maailma suurimaid filmitööstusi.,,,,Tiim Aafrika
+RWA,general,"Kristlaste osakaal 2020. a: 97,0% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+RWA,general,"Rahvaarvult 29. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+RWA,general,"Tuntud kui ""tuhande künka maa"".",,,,Tiim Aafrika
+STP,general,"Kristlaste osakaal 2020. a: 84,4% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+STP,general,"Rahvaarvult 53. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+STP,general,"Saarriik Guinea lahes, tuntud kakao poolest.",,,,Tiim Aafrika
+SEN,general,"Kristlaste osakaal 2020. a: 2,4% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SEN,general,"Rahvaarvult 25. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SEN,general,Retba järv on tuntud roosaka vee poolest.,,,,Tiim Aafrika
+SYC,general,"Kristlaste osakaal 2020. a: 94,0% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SYC,general,"Rahvaarvult 54. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SYC,general,"Seal kasvab merikookospalm, mille seeme on taimeriigi suurim.",,,,Tiim Aafrika
+SLE,general,"Kristlaste osakaal 2020. a: 19,8% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SLE,general,"Rahvaarvult 34. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SLE,general,"Pealinna nimi Freetown tähendab ""vabade linna"".",,,,Tiim Aafrika
+SOM,general,"Kristlaste osakaal 2020. a: alla 0,1% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SOM,general,"Rahvaarvult 24. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SOM,general,Mandri-Aafrika pikima rannajoonega riik.,,,,Tiim Aafrika
+ZAF,general,"Kristlaste osakaal 2020. a: 85,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+ZAF,general,"Rahvaarvult 6. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+ZAF,general,"Riigil on kolm pealinna: Pretoria, Kaplinn ja Bloemfontein.",,,,Tiim Aafrika
+SDS,general,"Kristlaste osakaal 2020. a: 60,5% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SDS,general,"Rahvaarvult 32. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SDS,general,Iseseisvus 2011. aastal.,,,,Tiim Aafrika
+SDN,general,"Kristlaste osakaal 2020. a: 0,5% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+SDN,general,"Rahvaarvult 8. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+SDN,general,Riigis on rohkem püramiide kui Egiptuses.,,,,Tiim Aafrika
+TZA,general,"Kristlaste osakaal 2020. a: 64,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+TZA,general,"Rahvaarvult 5. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+TZA,general,Kilimanjaro on Aafrika kõrgeim mägi.,,,,Tiim Aafrika
+TGO,general,"Kristlaste osakaal 2020. a: 56,9% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+TGO,general,"Rahvaarvult 33. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+TGO,general,Koutammakou savist tornmajad on UNESCO maailmapärandi nimistus.,,,,Tiim Aafrika
+TUN,general,"Kristlaste osakaal 2020. a: 0,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+TUN,general,"Rahvaarvult 31. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+TUN,general,Muistse Kartaago varemed asuvad Tunise lähedal.,,,,Tiim Aafrika
+UGA,general,"Kristlaste osakaal 2020. a: 87,7% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+UGA,general,"Rahvaarvult 9. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+UGA,general,Bwindi metsas elavad mägigorillad.,,,,Tiim Aafrika
+ZMB,general,"Kristlaste osakaal 2020. a: 98,3% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+ZMB,general,"Rahvaarvult 22. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+ZMB,general,Victoria juga asub Sambia ja Zimbabwe piiril.,,,,Tiim Aafrika
+ZWE,general,"Kristlaste osakaal 2020. a: 87,2% (A02). Jõulude tähistajate arv on selle põhjal tehtud hinnang.",,,AFR-A02,Tiim Aafrika
+ZWE,general,"Rahvaarvult 26. kohal Aafrika 54 riigi seas (2025, A01).",,,AFR-A01,Tiim Aafrika
+ZWE,general,Riik sai nime Suure Zimbabwe kivivaremete järgi.,,,,Tiim Aafrika
+USA,general,"2026. aasta Rockefeller Centeri puu lõigatakse 5. novembril, ehitakse üle 50 000 LED-tule ja Swarovski tähega ning pärast hooaega saetakse laudadeks ja annetatakse Habitat for Humanity'le",,,USA-A09,Tiim USA
+USA,general,"Oregon ja North Carolina andsid üle poole 2022. aasta 14,5 mln lõigatud jõulupuust",,,USA-A01,Tiim USA
+USA,general,AFBF andmetel imporditakse 85–95% USA kunstjõulupuudest Hiinast,,,USA-A01,Tiim USA
+USA,general,"Kirre: 2022. aastal lõigati regioonis 1 579 370 jõulupuud ehk 10,9% USA 14 548 694 puust, kuigi seal elab 17,0% USA rahvastikust; suurim kasvataja on Pennsylvania (721 480 puud)",,,USA-A22; USA-A23,Tiim USA
+USA,general,"Kirre: Kanada värskete jõulupuude ekspordi peamiste USA sihtosariikide hulgas on Massachusetts, New York, New Jersey ja Connecticut",,,USA-A24,Tiim USA
+USA,general,"Kirre: New Jerseys asub National Tree Company, kuhu jõuab palju Hiinas valmistatud kunstpuid ja mis müüb neid jaekauplustele",,,USA-A16,Tiim USA
+USA,general,"Kesklääs: 2022. aastal lõigati regioonis 2 940 467 jõulupuud ehk 20,2% USA puudest; regioonis elab 20,4% USA rahvastikust",,,USA-A22; USA-A23,Tiim USA
+USA,general,Kesklääs: Michigan (1 799 391 puud) on USA suuruselt kolmas jõulupuude kasvataja ja Wisconsin (601 199 puud) on regiooni teine,,,USA-A22; USA-A23,Tiim USA
+USA,general,Kesklääs: Frankenmuthis (Michigan) asuv Bronner’s Christmas Wonderland kutsub end maailma suurimaks jõulupoeks; seal on müügil ka kunstjõulupuud,,,USA-A27,Tiim USA
+USA,general,"Lõuna: 2022. aastal lõigati regioonis 4 101 542 jõulupuud ehk 28,2% USA puudest, kuigi seal elab 39,2% USA rahvastikust",,,USA-A22; USA-A23,Tiim USA
+USA,general,"Lõuna: North Carolina (Fraser fir) kasvatas 3 208 419 puud ehk 78,2% regiooni puudest",,,USA-A22; USA-A04,Tiim USA
+USA,general,Lõuna: Texases müüakse potis küpressipuid piirkondliku alternatiivina,,,USA-A20,Tiim USA
+USA,general,"Lääs: 2022. aastal lõigati regioonis 5 927 315 jõulupuud ehk 40,7% USA puudest, kuigi seal elab 23,4% USA rahvastikust; arv sisaldab ka Alaska, Arizona ja Nevada salastatud andmete erinevust (1 590 puud)",,,USA-A22; USA-A23,Tiim USA
+USA,general,Lääs: Oregon (4 823 877 puud) ja Washington (936 904 puud) on USA jõulupuude kasvatajate esimene ja neljas koht,,,USA-A22; USA-A23,Tiim USA
+USA,general,Lääs: Hiinas valmistatud kunstpuud tulevad konteinerlaevadega Los Angelese ja Long Beachi sadamatesse,,,USA-A15; USA-A16,Tiim USA
+AUS,general,"Austraalias on jõulupuuks Monterey mänd (Pinus radiata) – liik, mida USA-s ja Euroopas jõulupuuks enam tavaliselt ei kasvatata.",,,,Tiim Austraalia + Okeaania
+AUS,general,Jõulupuude kasvatamine on Austraalias uus põllumajandusharu – see tekkis alles 21. sajandi alguses.,,,,Tiim Austraalia + Okeaania
+AUS,general,"2025. aastal importis Austraalia 12,7 miljonit kg jõulukaupu (116,6 mln USD), millest ~91% tuli Hiinast.",,,,Tiim Austraalia + Okeaania
+PLW,general,Alates 2017. aastast süüdatakse Kororis Ernguuli pargis (endine Petlemma park) jõulupuu koos laste jõululauludega.,,,,Tiim Austraalia + Okeaania
+PLW,general,"Riigi koolid võistlevad jõulupuude konkursil, kus puu tuleb teha taaskasutatavast materjalist – 2017. a võitja sai 1000 USD.",,,,Tiim Austraalia + Okeaania
+PLW,general,Igal aastal toimub „Operation Christmas Drop“ – sõjaväelennukid heidavad kaugetele saartele langevarjuga kingikaste.,,,,Tiim Austraalia + Okeaania
+FJI,general,Jõulusöök küpsetatakse lovos – maa-aluses kuumade kividega ahjus; jõuluhommikul on suitsu kõikjal.,,,,Tiim Austraalia + Okeaania
+FJI,general,Kalavata – kogu pere kannab jõuludel ühest ja samast kangast tehtud riideid.,,,,Tiim Austraalia + Okeaania
+FJI,general,"Kristlasi on vaid ~64% (suur hindu kogukond), aga 2025. aastal importis Fidži 93,1 tonni jõulukaupu – üle nelja korra rohkem kui Samoa ja Tonga kokku (22,9 t).",,,,Tiim Austraalia + Okeaania
+KIR,general,"Koorid harjutavad jõululaule ja jõulunäidendeid maneabas – külamajas, mis on küla elu keskpunkt.",,,,Tiim Austraalia + Okeaania
+KIR,general,"Kiribati Kiritimati saar (inglise keeles Christmas Island) oli esimene koht Maal, kus tervitati aastat 2026.",,,,Tiim Austraalia + Okeaania
+KIR,general,"Kiribati enda tollistatistikat 2025. aasta kohta pole, aga Hiina andmetel saadeti sinna 2025. aastal 3,1 tonni jõulukaupu.",,,,Tiim Austraalia + Okeaania
+MHL,general,Jõulupühal lükatakse kirikutes pingid seina äärde ja kirik muutub jepta-tantsurühmade tantsupõrandaks.,,,,Tiim Austraalia + Okeaania
+MHL,general,"Jepta-tantsud kujutavad saarte igapäevaelu: kalapüüki, kanuu ehitamist ja isegi kõnnitee või merevalli ehitust.",,,,Tiim Austraalia + Okeaania
+MHL,general,Esimesed kristlased jõudsid Marshalli Saartele Eboni atollile detsembris 1857.,,,,Tiim Austraalia + Okeaania
+FSM,general,Pohnpeil marsivad kirikukoorid jõuludel ja moodustavad oma ridadest tähti; see tava ulatub umbes 1930. aastatesse.,,,,Tiim Austraalia + Okeaania
+FSM,general,Kosraes on traditsiooniline jõulutervitus ingliskeelne „Merry Christmas!“.,,,,Tiim Austraalia + Okeaania
+FSM,general,2. detsembril 2025 süüdati presidendi kantselei ja rahvuskonverentsikeskuse juures jõulutuled.,,,,Tiim Austraalia + Okeaania
+NRU,general,"Nauru jõulude tuntuim heli on kogudused, kes laulavad hümne nauru keeles.",,,,Tiim Austraalia + Okeaania
+NRU,general,President kuulutab jõulupühad igal aastal välja eraldi teadaandega valitsuse teatajas.,,,,Tiim Austraalia + Okeaania
+NRU,general,"Hiina saatis 2025. aastal Naurule 2,8 tonni jõulukaupu (16 930 USD) – umbes 0,23 kg elaniku kohta.",,,,Tiim Austraalia + Okeaania
+PNG,general,"Kirikud ja kodud kaunistatakse jõuludeks värskete puude, sõnajalgade ja lilledega otse võsast.",,,,Tiim Austraalia + Okeaania
+PNG,general,"Külades küpsetatakse jõulusöök maa-ahjus, mida kutsutakse mumu.",,,,Tiim Austraalia + Okeaania
+PNG,general,"Kuigi PNG-s elab üle 10 miljoni inimese, saatis Hiina sinna 2025. aastal vaid 59 tonni jõulukaupu – alla 6 grammi elaniku kohta.",,,,Tiim Austraalia + Okeaania
+SLB,general,Honiara südames Point Cruzis püstitatakse igal aastal hiiglaslik (u 15 m) jõulupuu – õhtuti käivad sajad inimesed seal pilte tegemas ja puu all müüakse süüa ja juua.,,,,Tiim Austraalia + Okeaania
+SLB,general,"Saalomoni Saarte enda statistikas jõulukaupade importi ei ole, aga Hiina andmetel eksporditi sinna 2025. aastal 10 808 kg jõulukaupu (65 330 USD) – kaubavoog on olemas, aga riigi statistikas „nähtamatu“.",,,,Tiim Austraalia + Okeaania
+SLB,general,"Umbes 90% elanikest on kristlased, kuid u 5% (peamiselt Malaita saare kwaio kogukond) järgib siiani põlisrahva animistlikku usku.",,,,Tiim Austraalia + Okeaania
+WSM,general,"2015. aastal lasi Apia katoliku katedraal (Mulivai) teha Samoa esimese kookospalmi lehtedest jõulupuu – põhjendusega, et see on kohalik, keskkonnasõbralik ja säästab kalli puu ostmise raha.",,,,Tiim Austraalia + Okeaania
+WSM,general,Samoa põhiseadus kuulutab riigi kristlikuks rahvuseks; 2021. aasta loendusel märkis „usuta“ vaid 132 inimest 205 557-st.,,,,Tiim Austraalia + Okeaania
+WSM,general,"2025. aastal tuli ~65% Samoa jõulukaupade impordist (9,4 t 14,3 tonnist) Hiinast.",,,,Tiim Austraalia + Okeaania
+TON,general,"Tongalaste sõnul: kui sul on jõulupuu, siis see on päris – see tuuakse võsast ja kaunistatakse õhupallide ja kommidega, mitte klaaskuulidega.",,,,Tiim Austraalia + Okeaania
+TON,general,"Peamine jõulukaunistus on tuled: nt Tongatapu Hihifo piirkonna külad (Kolovai, ʻAhau) ehitakse jõuluööks tuledega üle.",,,,Tiim Austraalia + Okeaania
+TON,general,"Hiina andmetel eksportis ta 2025. aastal Tongasse 20 648 kg jõulukaupu, Tonga enda statistika näitab Hiinast vaid 5 455 kg – sama kaubavoo numbrid erinevad ligi 4 korda.",,,,Tiim Austraalia + Okeaania
+TUV,general,Tuvalu moto ja hümn on „Tuvalu mo te Atua“ – „Tuvalu Kõigevägevamale“.,,,,Tiim Austraalia + Okeaania
+TUV,general,"Kristlaste osakaal on ~99,8% – piirkonna kõrgeim.",,,,Tiim Austraalia + Okeaania
+TUV,general,Ei Tuvalu enda ega Hiina või USA 2025. aasta statistika ei näita jõulukaupade importi – kaubavoog on statistikas nähtamatu.,,,,Tiim Austraalia + Okeaania
+NZL,general,"Pōhutukawa õitseb detsembris erkpunaste õitega, seepärast kutsutakse seda Uus-Meremaa jõulupuuks; esimene teadaolev trükimainimine on aastast 1857.",,,,Tiim Austraalia + Okeaania
+NZL,general,Päris jõulupuud (Pinus radiata) raiutakse tavaliselt 3-aastaselt ja nende asemele istutatakse järgmisel talvel uued seemikud.,,,,Tiim Austraalia + Okeaania
+NZL,general,"2023. aasta loendusel ütles 51,6% uusmeremaalastest, et neil pole usku – esimest korda üle poole rahvastikust.",,,,Tiim Austraalia + Okeaania
+VUT,general,2022. aastal püstitati Port Vila Feiwia pargis 5-meetrine jõulupuu – esimene omataoline Vanuatu ajaloos; seda tulid vaatama tuhanded.,,,,Tiim Austraalia + Okeaania
+VUT,general,Uut aastat kutsutakse Vanuatus „Bonane“.,,,,Tiim Austraalia + Okeaania
+VUT,general,Port Vila käsitööturul müüakse kohalikke jõulupuu-kaunistusi ja pandanusest kilpkonni plastmänguasjade asemel.,,,,Tiim Austraalia + Okeaania
+CHL,general,"Tšiilis Ovalle linnas kasvab 55-meetrine araukaaria, mis on Guinnessi rekordite raamatus maailma suurim looduslik jõulupuu (2015).",,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+CHL,general,Alerce Costero rahvuspargis kasvav Patagoonia küpress „Gran Abuelo“ võib teadlaste 2022. aasta hinnangul olla umbes 5400 aastat vana (vanem hinnang: üle 3600 aasta).,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+VEN,general,Caracases sõidetakse jõulumissale rulluiskudega ja selleks suletakse tänavad autodele.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+URY,general,Uruguays pole ametlikult jõule: alates 1919. aastast on 25. detsember „Perepäev“ (Día de la Familia).,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+BRA,general,Rio de Janeiro Lagoa jõulupuu ujub laguunil ja on maailma suurim ujuv jõulupuu.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+BRA,general,"Brasiilia on regiooni suurim jõulupuude turg: 2025. aastal umbes 132 miljonit dollarit, millest üle poole olid kunstkuused.",,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+BRA,general,Holambras kasvatatakse potis tujasid; São Paulo hulgiturul on müüdud üle 150 000 tuja aastas.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+PER,general,"Peruu sööb maailmas kõige rohkem panettone't, umbes 34 000 tonni aastas – rohkem kui Itaalia.",,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+ARG,general,Regiooni varaseim teadaolev jõulupuu: 24. detsembril 1828 pani iirlane Michael Hines Buenos Aireses oma koju küünalde ja õuntega kaunistatud puu.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+ARG,general,"Kunstkuusk maksab Hiina tehases umbes 9 dollarit, aga Argentina poes mitu korda rohkem maksude, veo ja poe juurdehindluse tõttu.",,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+JAM,general,Blue Mountainsi mägedes kasvatavad Penlyne Castle'i talunikud jõulupuudeks küpresse (Cupressus lusitanica); metsaamet müüb ka potis küpresse.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+COL,general,"Kolumbias kasvatavad väikesed kasvandused jõulupuudeks küpressi („pino ciprés“), näiteks umbes 600 puud aastas.",,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid
+LCA,general,Saint Lucial kasvatavad talunikud jõulupuudeks küpresse ja akaatsiaid; kohalikku kadakat müüakse potis.,,,LAM-Q1,Tiim Lõuna-Ameerika + Kariibid

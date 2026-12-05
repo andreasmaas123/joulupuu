@@ -1,23 +1,96 @@
 iso3,country_et,year,is_forecast,live_trees,artificial_trees,main_species,live_growing_process,live_trend,artificial_production,artificial_material,artificial_footprint,artificial_disposal,top_fact,image_url,source,team,population,celebrants
-EST,Eesti,2025,false,250000,180000,Nordmanni nulg,"Kasvab 8–10 aastat, kasvatatakse nii istandustes kui metsa all.",Nõudlus kasvab aeglaselt.,,,,Kunstpuud viiakse enamasti prügilasse.,Eestis müüakse jõulude eel ligi pool puid kodumaistelt kasvatajatelt.,,TESTANDMED,Tiim Eesti,1370000,1000000
-EST,Eesti,2026,true,263000,189000,Nordmanni nulg,"Kasvab 8–10 aastat, kasvatatakse nii istandustes kui metsa all.",Nõudlus kasvab aeglaselt.,,,,Kunstpuud viiakse enamasti prügilasse.,Eestis müüakse jõulude eel ligi pool puid kodumaistelt kasvatajatelt.,,TESTANDMED,Tiim Eesti,1370000,1000000
-DEU,Saksamaa,2025,false,29000000,4000000,Nordmanni nulg,Nordmanni nulg kasvab müügikõlblikuks 8–12 aastat.,Elusate puude osa püsib stabiilsena.,500000,PVC,Kunstpuu jalajälg võrdub ca 10 aastaga elusate puudega.,Põletatakse jäätmejaamas.,Saksamaal on jõulupuu traditsiooni juured 16. sajandis.,,TESTANDMED,Tiim Euroopa I,84000000,62000000
-DEU,Saksamaa,2026,true,28420000,3920000,Nordmanni nulg,Nordmanni nulg kasvab müügikõlblikuks 8–12 aastat.,Elusate puude osa püsib stabiilsena.,490000,PVC,Kunstpuu jalajälg võrdub ca 10 aastaga elusate puudega.,Põletatakse jäätmejaamas.,Saksamaal on jõulupuu traditsiooni juured 16. sajandis.,,TESTANDMED,Tiim Euroopa I,84000000,62000000
-DNK,Taani,2025,false,10000000,500000,Nordmanni nulg,"Seemnetest istik 2–3 aastat, siis istandus kuni 10 aastat.",Eksport kasvab.,,,,,Taani on Euroopa suurim nulupuude eksportija.,,TESTANDMED,Tiim Euroopa I,5900000,5000000
-DNK,Taani,2026,true,10200000,510000,Nordmanni nulg,"Seemnetest istik 2–3 aastat, siis istandus kuni 10 aastat.",Eksport kasvab.,,,,,Taani on Euroopa suurim nulupuude eksportija.,,TESTANDMED,Tiim Euroopa I,5900000,5000000
-USA,Ameerika Ühendriigid,2025,false,25000000,60000000,Fraseri nulg,"Istandused Põhja-Carolinas ja Oregonis, 7–10 aastat.",Kunstpuude müük kasvab kiiremini kui elusate.,2000000,"PVC, teras",Hinnanguliselt 40 kg CO2 ühe kunstpuu kohta.,Enamasti prügila.,Enamik USA kunstpuid pärineb Hiinast.,,TESTANDMED,Tiim USA,335000000,300000000
-USA,Ameerika Ühendriigid,2026,true,25750000,61800000,Fraseri nulg,"Istandused Põhja-Carolinas ja Oregonis, 7–10 aastat.",Kunstpuude müük kasvab kiiremini kui elusate.,2060000,"PVC, teras",Hinnanguliselt 40 kg CO2 ühe kunstpuu kohta.,Enamasti prügila.,Enamik USA kunstpuid pärineb Hiinast.,,TESTANDMED,Tiim USA,335000000,300000000
 CHN,Hiina,2025,false,500000,200000000,,,Tootmine on koondunud Yiwu piirkonda.,180000000,"PVC, PE, teras",Tehastes kulub palju energiat PVC valmistamisele.,,Hiina toodab suurema osa maailma kunstjõulupuudest.,,TESTANDMED,Tiim Aasia,1410000000,
 CHN,Hiina,2026,true,520000,208000000,,,Tootmine on koondunud Yiwu piirkonda.,187200000,"PVC, PE, teras",Tehastes kulub palju energiat PVC valmistamisele.,,Hiina toodab suurema osa maailma kunstjõulupuudest.,,TESTANDMED,Tiim Aasia,1410000000,
 CAN,Kanada,2025,false,2500000,3000000,Balsaminulg,Kasvab Quebecis ja Nova Scotias 8–12 aastat.,Eksport USA-sse on stabiilne.,,,,Elusaid puid komposteeritakse.,Kanada ekspordib elusaid puid peamiselt USA-sse.,,TESTANDMED,Tiim Kanada + Mehhiko,40000000,32000000
 CAN,Kanada,2026,true,2525000,3030000,Balsaminulg,Kasvab Quebecis ja Nova Scotias 8–12 aastat.,Eksport USA-sse on stabiilne.,,,,Elusaid puid komposteeritakse.,Kanada ekspordib elusaid puid peamiselt USA-sse.,,TESTANDMED,Tiim Kanada + Mehhiko,40000000,32000000
 BRA,Brasiilia,2025,false,300000,5000000,Kunstmännid,,,,,,,,,TESTANDMED,Tiim Lõuna-Ameerika + Kariibid,,
 BRA,Brasiilia,2026,true,324000,5400000,Kunstmännid,,,,,,,,,TESTANDMED,Tiim Lõuna-Ameerika + Kariibid,,
-AUS,Austraalia,2025,false,600000,3500000,Monterey mänd,Kasvab viljakates piirkondades 6–8 aastat.,Nõudlus kasvab kuumade suvede tõttu aeglaselt.,,,,Elusaid puid kasutatakse multšina.,Austraalias tähistatakse jõule keset suve.,,TESTANDMED,Tiim Austraalia + Okeaania,,
-AUS,Austraalia,2026,true,636000,,Monterey mänd,Kasvab viljakates piirkondades 6–8 aastat.,Nõudlus kasvab kuumade suvede tõttu aeglaselt.,,,,Elusaid puid kasutatakse multšina.,Austraalias tähistatakse jõule keset suve.,,TESTANDMED,Tiim Austraalia + Okeaania,,
 FRA,Prantsusmaa,2025,false,6000000,3000000,Nordmanni nulg,Peamine kasvuala on Morvani mäed.,,,,,,Prantsusmaal kasvab jõulupuid eriti Morvani mägedes.,,TESTANDMED,Tiim Euroopa II,68000000,55000000
 FRA,Prantsusmaa,2026,true,5940000,2970000,Nordmanni nulg,Peamine kasvuala on Morvani mäed.,,,,,,Prantsusmaal kasvab jõulupuid eriti Morvani mägedes.,,TESTANDMED,Tiim Euroopa II,68000000,55000000
 NOR,Norra,2025,false,1200000,400000,Harilik kuusk,"Kasvab looduslikult metsas, kasvuaeg 10–15 aastat.",,,,,,Norra saadab igal aastal jõulupuu Londoni Trafalgari väljakule.,,TESTANDMED,Tiim Euroopa II,5500000,4800000
 NOR,Norra,2026,true,1236000,412000,Harilik kuusk,"Kasvab looduslikult metsas, kasvuaeg 10–15 aastat.",,,,,,Norra saadab igal aastal jõulupuu Londoni Trafalgari väljakule.,,TESTANDMED,Tiim Euroopa II,5500000,4800000
 POL,Poola,2025,false,4500000,1500000,Harilik kuusk,,Kodumaine tootmine kasvab.,300000,PVC,,,Poolas on kuusk püha-ajal kodu keskne element.,,TESTANDMED,Tiim Euroopa I,37000000,34000000
 POL,Poola,2026,true,4590000,1530000,Harilik kuusk,,Kodumaine tootmine kasvab.,306000,PVC,,,Poolas on kuusk püha-ajal kodu keskne element.,,TESTANDMED,Tiim Euroopa I,37000000,34000000
+FIN,Soome,2025,false,,,Helsingi Senati väljakul asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,5664010,4596435
+DNK,Taani,2025,false,,,Kopenhaageni raekoja platsil asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,6016030,5023375
+IRL,Iirimaa,2025,false,,,Dublini Grafton Streeti jõulupuu,,,,,,,,,,Tiim Euroopa I,5511056,5070172
+BEL,Belgia,2025,false,,,Brüsseli Grand Placei jõulupuu,,,,,,,,,,Tiim Euroopa I,11955308,7675309
+LUX,Luksemburg,2025,false,,,Place d'Armes'i jõulupuu Luxembourgis,,,,,,,,,,Tiim Euroopa I,689189,485588
+MCO,Monaco,2025,false,,,Monte Carlo Casino väljakul asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,38000,32680
+DEU,Saksamaa,2025,false,,,"Dortmundi Hansaplatzi jõulupuu, Berliini jõulupuud",,,,,,,,,,Tiim Euroopa I,83491249,46048279
+AUT,Austria,2025,false,,,Viini Rathausplatzi jõulupuu,,,,,,,,,,Tiim Euroopa I,9228795,6116904
+CZE,Tšehhi,2025,false,,,Praha Vanalinna väljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,10750206,2778380
+SVN,Sloveenia,2025,false,,,Ljubljana keskväljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,2138751,1379271
+HRV,Horvaatia,2025,false,,,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,9228795,3519496
+MLT,Malta,2025,false,,,Valletta Freedom Square'i jõulupuu,,,,,,,,,,Tiim Euroopa I,553464,460334
+DZA,Alžeeria,2025,false,,,,,,,,,,,,,Tiim Aafrika,47435312,142000
+AGO,Angola,2025,false,,,,,,,,,,,,,Tiim Aafrika,39040039,36307000
+BEN,Benin,2025,false,,,,,,,,,,,,,Tiim Aafrika,14814460,7881000
+BWA,Botswana,2025,false,,,,,,,,,,,,,Tiim Aafrika,2562122,2109000
+BFA,Burkina Faso,2025,false,,,,,,,,,,,,,Tiim Aafrika,24074580,6741000
+BDI,Burundi,2025,false,,,,,,,,,,,,,Tiim Aafrika,14390003,13671000
+CPV,Cabo Verde,2025,false,,,,,,,,,,,,,Tiim Aafrika,527326,413000
+CMR,Kamerun,2025,false,,,,,,,,,,,,,Tiim Aafrika,29879337,20856000
+CAF,Kesk-Aafrika Vabariik,2025,false,,,,,,,,,,,,,Tiim Aafrika,5513282,5001000
+TCD,Tšaad,2025,false,,,,,,,,,,,,,Tiim Aafrika,21003705,8170000
+COM,Komoorid,2025,false,,,,,,,,,,,,,Tiim Aafrika,882847,4000
+COG,Kongo Vabariik,2025,false,,,,,,,,,,,,,Tiim Aafrika,6484437,5979000
+COD,Kongo DV,2025,false,,,,,,,,,,,,,Tiim Aafrika,112832473,108658000
+CIV,Côte d'Ivoire,2025,false,,,,,,,,,,,,,Tiim Aafrika,32711547,14687000
+DJI,Djibouti,2025,false,,,,,,,,,,,,,Tiim Aafrika,1184076,13000
+EGY,Egiptus,2025,false,,,,,,,,,,,,,Tiim Aafrika,118365995,5682000
+GNQ,Ekvatoriaal-Guinea,2025,false,,,,,,,,,,,,,Tiim Aafrika,1938431,1719000
+ERI,Eritrea,2025,false,,,,,,,,,,,,,Tiim Aafrika,3607003,1684000
+SWZ,Eswatini,2025,false,,,,,,,,,,,,,Tiim Aafrika,1256174,1171000
+ETH,Etioopia,2025,false,,,Mänd; linnades on kunstpuud selle suures osas asendanud (A17),,,,,,,,,,Tiim Aafrika,135472051,83451000
+GAB,Gabon,2025,false,,,,,,,,,,,,,Tiim Aafrika,2593130,2170000
+GMB,Gambia,2025,false,,,,,,,,,,,,,Tiim Aafrika,2822093,82000
+GHA,Ghana,2025,false,,,Palmid ja igihaljad taimed (A11),,,,,,,,,,Tiim Aafrika,35064272,25001000
+GIN,Guinea,2025,false,,,,,,,,,,,,,Tiim Aafrika,15099727,1767000
+GNB,Guinea-Bissau,2025,false,,,,,,,,,,,,,Tiim Aafrika,2249515,488000
+KEN,Keenia,2025,false,,,Küpress (A07),,,,,,,,,,Tiim Aafrika,57532493,49305000
+LSO,Lesotho,2025,false,,,,,,,,,,,,,Tiim Aafrika,2363325,2300000
+LBR,Libeeria,2025,false,,,Kellukestega ehitud õlipalm (A11),,,,,,,,,,Tiim Aafrika,5731206,4883000
+LBY,Liibüa,2025,false,,,,,,,,,,,,,Tiim Aafrika,7458555,37000
+MDG,Madagaskar,2025,false,,,,,,,,,,,,,Tiim Aafrika,32740678,24294000
+MWI,Malawi,2025,false,,,,,,,,,,,,,Tiim Aafrika,22216120,19417000
+MLI,Mali,2025,false,,,,,,,,,,,,,Tiim Aafrika,25198821,655000
+MRT,Mauritaania,2025,false,,,,,,,,,,,,,Tiim Aafrika,5315065,11000
+MUS,Mauritius,2025,false,,,"Nulg, filao (kasuariin), mänd, küpress, araukaaria; kunstpuud (A15)",,,,,,,,,,Tiim Aafrika,1268280,417000
+MAR,Maroko,2025,false,,,,,,,,,,,,,Tiim Aafrika,38430770,
+MOZ,Mosambiik,2025,false,,,,,,,,,,,,,Tiim Aafrika,35631653,21842000
+NAM,Namiibia,2025,false,,,,,,,,,,,,,Tiim Aafrika,3092816,2799000
+NER,Niger,2025,false,,,,,,,,,,,,,Tiim Aafrika,27917831,168000
+NGA,Nigeeria,2025,false,,,"Lagose 30 jala (u 9 m) kangastest jõulupuu, 2025 (A18)",,,,,,,,,,Tiim Aafrika,237527782,103087000
+RWA,Rwanda,2025,false,,,Radisson Blu u 20 m jõulupuu Kigalis (A20),,,,,,,,,,Tiim Aafrika,14569341,14132000
+STP,São Tomé ja Príncipe,2025,false,,,,,,,,,,,,,Tiim Aafrika,240254,203000
+SEN,Senegal,2025,false,,,Jõulupuud on levinud ka moslemite seas; liik teadmata (A16),,,,,,,,,,Tiim Aafrika,18931966,454000
+SYC,Seišellid,2025,false,,,,,,,,,,,,,Tiim Aafrika,132779,125000
+SLE,Sierra Leone,2025,false,,,,,,,,,,,,,Tiim Aafrika,8819794,1746000
+SOM,Somaalia,2025,false,,,,,,,,,,,,,Tiim Aafrika,19654739,
+ZAF,Lõuna-Aafrika Vabariik,2025,false,,,"Jõulukuusk (A11); spekboom (A08); GST hiidpuu Hartbeespoortis (ettevõtte sõnul Aafrika kõrgeim, A21)",,,,,,,,,,Tiim Aafrika,64747319,55229000
+SDS,Lõuna-Sudaan,2025,false,,,,,,,,,,,,,Tiim Aafrika,12188788,7374000
+SDN,Sudaan,2025,false,,,,,,,,,,,,,Tiim Aafrika,51662147,258000
+TZA,Tansaania,2025,false,,,,,,,,,,,,,Tiim Aafrika,70545865,45643000
+TGO,Togo,2025,false,,,,,,,,,,,,,Tiim Aafrika,9721608,5532000
+TUN,Tuneesia,2025,false,,,,,,,,,,,,,Tiim Aafrika,12348573,25000
+UGA,Uganda,2025,false,,,Watoto kiriku jõulupuu Kampalas (A19),,,,,,,,,,Tiim Aafrika,51384894,45065000
+ZMB,Sambia,2025,false,,,,,,,,,,,,,Tiim Aafrika,21913874,21541000
+ZWE,Zimbabwe,2025,false,,,"Mänd, kasuariin, küpress; ka kohalikud Terminalia liigid (A14)",,,,,,,,,,Tiim Aafrika,16950795,14781000
+USA,Ameerika Ühendriigid,2025,false,,,"Rockefeller Centeri jõulupuu (New York): 2026. aastal Norway spruce West Edmestonist, New Yorgi osariigist; Valge Maja jõulupuu: alates 1961 Sinises toas",,,,,,,,,,Tiim USA,341784857,307600000
+AUS,Austraalia,2025,false,,,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,,Tiim Austraalia + Okeaania,27614411,12122700
+PLW,Belau (Palau),2025,false,,,"Kunstkuused (import Hiinast ja USA-st); suured avalikud puud (Kapitooliumi hiiglaslik jõulupuu, Ernguuli park Kororis); koolide jõulupuud taaskasutatud materjalist",,,,,,,,,,Tiim Austraalia + Okeaania,17663,15330
+FJI,Fidži,2025,false,,,"Kunstkuused (import Hiinast ja Hongkongist); kuurortides puud taaskasutatud plastpudelitest, triivpuidust ja kookospähklitest",,,,,,,,,,Tiim Austraalia + Okeaania,933154,601000
+KIR,Kiribati,2025,false,,,Kunstkuused ja kaunistused (import Hiinast ja Austraaliast); jõulud keskenduvad maneabale (külamajale),,,,,,,,,,Tiim Austraalia + Okeaania,136488,132400
+MHL,Marshalli Saared,2025,false,,,,,,,,,,,,,Tiim Austraalia + Okeaania,36282,35370
+FSM,Mikroneesia Liiduriigid,2025,false,,,Kunstkuused ja kaunistused (import Hiinast); jõulutulede süütamine presidendi kantselei juures Palikiris,,,,,,,,,,Tiim Austraalia + Okeaania,113683,108200
+NRU,Nauru,2025,false,,,Kunstkuused ja kaunistused (import Hiinast),,,,,,,,,,Tiim Austraalia + Okeaania,12025,9500
+PNG,Paapua Uus-Guinea,2025,false,,,"Kirikud ja kodud kaunistatakse värskete puude, sõnajalgade ja lilledega võsast; poodides plastkaunistused (import Singapurist ja Hiinast)",,,,,,,,,,Tiim Austraalia + Okeaania,10762817,10676700
+SLB,Saalomoni Saared,2025,false,,,"Kunstkuused (imporditud, peamiselt Hiinast); suured avalikud jõulupuud linnades – nt 15 m kõrgune Our Telekomi puu Point Cruzis (Honiara) ja sinise tulega puu Gizos",,,,,,,,,,Tiim Austraalia + Okeaania,838645,754800
+WSM,Samoa,2025,false,,,"Kunstkuused (import Hiinast, Hongkongist, USA-st, Uus-Meremaalt); kohalikud „Vaikse ookeani jõulupuud“ kookospalmi lehtedest (niu), kookospähkli kiust ja banjanipuu (pulu) juurtest",,,,,,,,,,Tiim Austraalia + Okeaania,219306,214900
+TON,Tonga,2025,false,,,"Kohalikud päris puud „võsast“ või koduaiast, kaunistatud õhupallide ja kommidega; poodides imporditud kunstkuused (peamiselt Hiinast)",,,,,,,,,,Tiim Austraalia + Okeaania,103742,101300
+TUV,Tuvalu,2025,false,,,,,,,,,,,,,Tiim Austraalia + Okeaania,9492,9470
+NZL,Uus-Meremaa,2025,false,,,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,,Tiim Austraalia + Okeaania,5334200,1722900
+VUT,Vanuatu,2025,false,,,Kunstkuused (import Hiinast); Port Vila suur avalik jõulupuu,,,,,,,,,,Tiim Austraalia + Okeaania,335169,312700
+EST,Eesti,2025,false,360950,195390,"Harilik kuusk, kunstjõulupuu",,,,,,,,,EST-A01; EST-A03,Tiim Eesti,1374687,1058509
+EST,Eesti,2026,true,358294,194022,"Harilik kuusk, kunstjõulupuu",,,,,,,,,EST-A01; EST-A03,Tiim Eesti,1374687,1058509
