@@ -1,11 +1,7 @@
 from_iso3,to_iso3,year,tree_type,material,volume,unit,note,source,chain_id,product,status,accuracy,logistics
-CHN,BRA,2025,artificial,,4800000,tk,,TESTANDMED,,,,,
 KOR,CHN,2025,material,PVC,30000,tonni,PVC-graanulid,TESTANDMED,,,,,
-SAU,CHN,2025,material,PE,18000,tonni,,TESTANDMED,,,,,
 IND,CHN,2025,material,teras,9000,tonni,,TESTANDMED,,,,,
-CHN,BRA,2026,artificial,,4992000,tk,,TESTANDMED,,,,,
 KOR,CHN,2026,material,PVC,31000,tonni,PVC-graanulid,TESTANDMED,,,,,
-SAU,CHN,2026,material,PE,19000,tonni,,TESTANDMED,,,,,
 IND,CHN,2026,material,teras,9000,tonni,,TESTANDMED,,,,,
 DNK,FIN,2025,live,,25000,tk,Puuliik: Jõulupuu; Taani on üks võimalikest jõulupuude impordipartneritest.,SRC-AT-003,FI-001,Lõigatud looduslik,Hinnanguline,Hinnang,Taanist imporditud jõulupuud tarnitakse Soome maantee- ja meretranspordi kaudu.
 DEU,FIN,2025,live,,5000,tk,Puuliik: Jõulupuu; Saksamaa ja Austria vahel on tihe kaubandus ning lühike transpordivahemaa.,SRC-AT-004,FI-002,Lõigatud looduslik,Hinnanguline,Hinnang,Saksamaalt pärit jõulupuud transporditakse Soome peamiselt maantee- ja meretranspordi kaudu.

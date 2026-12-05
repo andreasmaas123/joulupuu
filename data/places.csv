@@ -1,5 +1,3 @@
 name,place_type,iso3,lat,lng,product,volume,unit,year,note,source,team
-Näidisfarm Quebecis,farm,CAN,46.8,-71.2,Balsaminulg,400000,tk,2025,,TESTANDMED,Tiim Kanada + Mehhiko
 Näidistehas Yiwus,factory,CHN,29.3,120.07,PVC kunstpuud,50000000,tk,2025,,TESTANDMED,Tiim Aasia
 Näidistehas Guangdongis,factory,CHN,23.1,113.3,PE kunstpuud,30000000,tk,2025,,TESTANDMED,Tiim Aasia
-Näidistehas Poolas,factory,POL,52.2,21,PVC kunstpuud,300000,tk,2025,,TESTANDMED,Tiim Euroopa I
