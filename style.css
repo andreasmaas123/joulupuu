@@ -331,12 +331,19 @@ body.intro #nav { opacity: 0; transform: translate(-50%, -24px); pointer-events:
 #view-head.mini #view-sum b { display: inline; font-size: 15px !important; }
 #view-head.mini #view-sum span,
 #view-head.mini #view-sub,
-#view-head.mini #test-note { display: none; }
+#view-head.mini #test-note,
+#view-head.mini #view-help { display: none; }
 #view-head.mini::after { content: "ⓘ"; font-size: 13px; color: var(--muted); }
 #view-head:not(.mini) #view-sum b { animation: fade .4s var(--ease) both; }
 #view-sum { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 #view-sum b { display: block; margin-bottom: 2px; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--text); }
 #view-sub { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+/* Avalehe kasutusjuhend pealkirjakaardi all */
+#view-help { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--stroke); }
+#view-help .vh-title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
+#view-help ul { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+#view-help li { margin: 3px 0; }
+#view-help b { font-weight: 600; color: var(--text); }
 #test-note {
   display: inline-flex;
   align-items: center;

@@ -738,7 +738,7 @@
     $('view-head').classList.remove('mini');
     $('view-head').setAttribute('aria-expanded', 'true');
     clearTimeout(headTimer);
-    if (auto) headTimer = setTimeout(collapseHead, 7000);
+    if (auto) headTimer = setTimeout(collapseHead, $('view-help').hidden ? 7000 : 15000); // juhendi lugemiseks rohkem aega
   }
   function collapseHead() {
     clearTimeout(headTimer);
@@ -1321,6 +1321,7 @@
     if (r.title) {
       $('view-title').textContent = r.title;
       $('view-sub').textContent = r.sub;
+      $('view-help').hidden = r.key !== 'home'; // kasutusjuhend ainult avalehel
       head.hidden = false;
       head.classList.remove('show'); void head.offsetWidth; head.classList.add('show');
       expandHead(true);
