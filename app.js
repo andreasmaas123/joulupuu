@@ -473,13 +473,22 @@
   // Riikide kujude ehitamine võtab kokku ~1 s. Korraga tehes jääks leht selleks ajaks seisma
   // (ka "Jõulupuu" tähtede animatsioon). Seepärast: sissejuhatuses oota, kuni tähed on ilmunud,
   // ja lisa riigid väikeste osade kaupa, iga osa eraldi kaadris.
+  // Laadimise ajal on gloobus nähtamatu (body.countries-loading) ja riigid tekivad kohe õigel kõrgusel
+  // (üleminek 0): muidu "kasvaksid" pooleli riigid läbi ookeani pinna ja kera paistaks auklik.
+  // Kui kõik on valmis, ilmub gloobus sujuvalt (CSS-üleminek).
   function addCountries(wait) {
     const CHUNK = 20;
     let i = 0;
+    document.body.classList.add('countries-loading');
+    globe.polygonsTransitionDuration(0);
     const step = () => {
       i = Math.min(features.length, i + CHUNK);
       globe.polygonsData(features.slice(0, i));
-      if (i < features.length) setTimeout(step, 16);
+      if (i < features.length) { setTimeout(step, 16); return; }
+      setTimeout(() => {
+        globe.polygonsTransitionDuration(350);
+        document.body.classList.remove('countries-loading');
+      }, 50);
     };
     setTimeout(step, wait);
   }
@@ -737,14 +746,16 @@
     hideTip();
     for (const k of Object.keys(pinEls)) delete pinEls[k];
 
-    // Avalehel kujukesi pole (kuusepinid eemaldati, neid oli liiga palju): riigid on värvi järgi ja klikitavad
+    // Avalehel on kuusepin ainult valitud riigil (kõigil riikidel oleks neid liiga palju)
     if (state.mode === 'both') {
-      globe.htmlElementsData([]).arcsData([]).ringsData([]).pathsData([]);
+      globe.arcsData([]).ringsData([]).pathsData([]);
+      showSelectedPin();
       return;
     }
 
     const placeType = state.mode === 'live' ? 'farm' : 'factory';
     const shown = placesForYear().filter((p) => p.type === placeType);
+    pinIso = null; // avalehe pin asendub siin farmide/tehastega
 
     // Valitud voog: ainult see üks joon (+ selle transpordietapid ja ring lähteriigis).
     // Valimata: kõik jooned tuhmid ja liikumatud, etappe ega ringe pole (rahulik pilt).
@@ -1057,7 +1068,18 @@
   }
 
   function setActivePin() {
+    if (state.mode === 'both') { showSelectedPin(); return; }
     for (const [iso, el] of Object.entries(pinEls)) el.classList.toggle('active', iso === state.selected);
+  }
+
+  // Avalehel: valitud riigile kukub kuusepin (kaob, kui paneel suletakse)
+  let pinIso = null;
+  function showSelectedPin() {
+    const iso = state.selected, c = iso && centers[iso];
+    if ((c ? iso : null) === pinIso) return; // sama riik: pin jääb, ei animeeri uuesti
+    pinIso = c ? iso : null;
+    for (const k of Object.keys(pinEls)) delete pinEls[k];
+    globe.htmlElementsData(c ? [{ kind: 'pin', iso, lat: c.lat, lng: c.lng, size: 38, delay: 0.1 }] : []);
   }
 
   // ---------- Tarneahela vood: valimine ja tume nimekirjapaneel ----------

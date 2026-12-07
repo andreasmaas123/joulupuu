@@ -105,7 +105,10 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   hallikassinine ookean `#7ea6bd`, riigid salveirohelisest sügava metsaroheliseni (tumedam = rohkem), andmeteta
   summutatud beež, Antarktika/Gröönimaa jää, madal reljeef; pöörleb aeglaselt ise (autoRotateSpeed 0.2); peatub, kui kasutaja haarab
   (jätkub 12 s pärast) või hiir on kujukesel.
-- [x] ~~Kuusekujuline pin igas riigis~~ (eemaldatud 7.12, liiga palju). Varem: (avalehel), suurus = puude arv, ilmuvad lainena
+- [x] **Kuusepin ainult valitud riigil** (7.12, grupi soov: pin jääb, aga kõigil riikidel oleks neid liiga palju): riigile klõpsates
+  laskub pin ülevalt riigi keskele (`showSelectedPin()`, `pin-drop`) ja paneel avaneb; paneeli sulgedes pin kaob.
+  Gloobus on laadimise ajal peidus (`body.countries-loading`, juba index.html-is), et pooleli riigid ei paistaks auklikud.
+  ~~Kuusekujuline pin igas riigis~~ (eemaldatud 7.12, liiga palju). Varem: (avalehel), suurus = puude arv, ilmuvad lainena
   läänest itta; valitud pin suurem ja kuldse helgiga. Farm/tehas = valge ümar märk rohelise joonikooniga
   (`#ico-farm`, `#ico-factory`, 24×24).
 - [x] **Pealkirjakaart tõmbub kokku** (`expandHead`/`collapseHead`): täissuuruses 7 s pärast vaatesse tulekut,

@@ -99,6 +99,8 @@ body.intro #globe {
   pointer-events: none;
 }
 body.about #globe { filter: blur(6px) brightness(.45); }
+/* Riigid alles laevad: gloobust pole näha, pärast ilmub sujuvalt (vt addCountries) */
+body.countries-loading #globe { opacity: 0 !important; }
 /* Tarneahela vaates nihkub gloobus sujuvalt paremale, vasaku voogude paneeli kõrvale vabale alale */
 @media (min-width: 761px) {
   body.chain-view:not(.flows-closed) #globe { transform: translateX(150px); }
@@ -828,7 +830,12 @@ details.more[open] .more-body { animation: rise .4s var(--ease) both; }
 /* Kuusekujuline pin (Canva näidise järgi): ankur all keskel, suurus = puude arv.
    Hiir tabab ainult joonistatud kuuske. */
 .marker.pin { transform: translate(-50%, -100%); }
-.marker.pin .inner { transform-origin: 50% 100%; }
+.marker.pin .inner { transform-origin: 50% 100%; animation-name: pin-drop; animation-duration: .8s; }
+/* Valitud riigile laskub pin ülevalt sujuvalt (ilma põrkamiseta, nagu kogu lehel) */
+@keyframes pin-drop {
+  from { opacity: 0; transform: translateY(-40px) scale(.7); }
+  to { opacity: 1; transform: none; }
+}
 .marker.pin svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); }
 .marker.pin svg use { pointer-events: visiblePainted; cursor: pointer; }
 .marker.pin.off svg use { pointer-events: none; }
