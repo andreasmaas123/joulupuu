@@ -140,6 +140,7 @@
   const maxBy = { both: 0, live: 0, artificial: 0 };
   const maxFlow = {};      // ühik -> suurim maht
   const legs = [];         // transpordietapid (routes.csv)
+  const speciesList = [];  // liigid.csv: puuliigid ja nende pildid
   const sources = {};      // allika ID (väiketähtedega) -> {title, url}
   let testData = false;    // kas lehel on veel näidisandmed
 
@@ -177,7 +178,7 @@
   // ---------- Andmete laadimine ----------
 
   async function loadData() {
-    const [geo, cRows, fRows, pRows, factRows, rRows, sRows] = await Promise.all([
+    const [geo, cRows, fRows, pRows, factRows, rRows, sRows, spRows] = await Promise.all([
       fetch('data/world.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       loadCsv('data/countries.csv', false),
       loadCsv('data/flows.csv', true),
@@ -185,6 +186,7 @@
       loadCsv('data/facts.csv', true),
       loadCsv('data/routes.csv', true),
       loadCsv('data/sources.csv', true),
+      loadCsv('data/liigid.csv', true),
     ]);
     if (!geo || !cRows) throw new Error('andmed');
 
@@ -285,6 +287,19 @@
       const id = str(r.source_id);
       if (!id) continue;
       sources[id.toLowerCase()] = { id, title: str(r.title) || id, url: str(r.url), year: str(r.year) };
+    }
+
+    // liigid.csv: puuliikide pildid (märksõna tekstis → pilt)
+    for (const r of spRows) {
+      const latin = str(r.latin);
+      // märksõna peab olema terve sõna: "kuusk" ei leia "tehiskuusk"-i
+      const keys = str(r.keywords).split(';').map((k) => norm(k).trim().replace(/[^a-z ]/g, '')).filter(Boolean)
+        .map((k) => new RegExp('(^|[^a-z])' + k + '(?=[^a-z]|$)', 'g'));
+      if (!str(r.id) || !keys.length) continue;
+      speciesList.push({
+        id: str(r.id), name: str(r.name_et), latin, genus: latin.split(' ')[0],
+        generic: !latin.includes(' '), keys, image: str(r.image), credit: str(r.image_credit),
+      });
     }
 
     // places.csv
@@ -1048,6 +1063,7 @@
       <h2 class="p-title"><svg class="title-tree" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>${esc(nameOf(iso))}</h2>
       <div class="stats">${stats.join('')}</div>
       ${partners}
+      ${speciesHtml(row && row.species)}
       ${img ? `<figure class="p-photo"><img src="${esc(img)}" alt="${esc(nameOf(iso))}" loading="lazy" onerror="this.parentElement.remove()">${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>` : ''}
       ${factTexts.length
         ? `<ul class="facts">${factTexts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
@@ -1201,10 +1217,45 @@
         ${d.status ? textStat('Kaubavoog', d.status) : ''}
         ${d.accuracy ? textStat('Koguse täpsus', d.accuracy) : ''}
       </div>
+      ${speciesHtml([d.note, d.product, d.material].join(' ; '))}
       ${[d.logistics, d.note].filter(Boolean).length
         ? `<ul class="facts">${[d.logistics, d.note].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${chainStepsHtml(d.chain)}
       <p class="p-source">Allikas: ${sourceHtml(d.source)}</p>`);
+  }
+
+  // Tunneb tekstist ära puuliigid (liigid.csv märksõnad), kuni 4 tükki teksti järjekorras.
+  // Üldnimi (nt "nulg") jääb ära, kui sama perekonna täpne liik on juba leitud.
+  function speciesIn(text) {
+    let t = norm(text);
+    if (!t || !speciesList.length) return [];
+    const found = [];
+    for (const sp of speciesList) {
+      if (sp.generic && found.some((f) => f.sp.genus === sp.genus)) continue;
+      let pos = -1;
+      for (const re of sp.keys) {
+        t = t.replace(re, (m, pre, at) => {
+          if (pos < 0) pos = at;
+          return pre + ' '.repeat(m.length - pre.length);
+        });
+      }
+      if (pos >= 0) found.push({ sp, pos });
+    }
+    return found.sort((a, b) => a.pos - b.pos).slice(0, 4).map((f) => f.sp);
+  }
+
+  function speciesHtml(text) {
+    const list = speciesIn(text);
+    if (!list.length) return '';
+    return `<div class="species">
+        <p class="species-k">${list.length > 1 ? 'Puuliigid' : 'Puuliik'}</p>
+        ${list.map((sp) => `<figure class="sp">
+          <img src="${esc(sp.image)}" alt="${esc(sp.name)}" decoding="async" onerror="this.remove()">
+          <figcaption><strong>${esc(sp.name.charAt(0).toUpperCase() + sp.name.slice(1))}</strong>
+            <em>${esc(sp.generic ? sp.latin + ' (perekond)' : sp.latin)}</em>
+            <small>Foto: ${esc(sp.credit)}</small></figcaption>
+        </figure>`).join('')}
+      </div>`;
   }
 
   const textStat = (k, v) =>

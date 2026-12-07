@@ -749,6 +749,22 @@ body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0
 .p-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .p-photo figcaption { padding: 6px 12px; font-size: 11px; color: var(--muted); }
 
+/* Puuliigi kaart: foto vasakul, nimi ja ladinakeelne nimi paremal (liigid.csv) */
+.species { margin: 0 0 18px; display: grid; gap: 8px; }
+.species-k { margin: 0 0 2px; font-size: 13px; color: var(--muted); }
+.sp {
+  margin: 0; display: flex; align-items: center; gap: 14px; padding: 8px;
+  border-radius: var(--radius-sm); background: var(--accent-soft);
+}
+.sp img {
+  flex: none; width: 76px; height: 76px; object-fit: cover; border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(20, 50, 30, .18);
+}
+.sp figcaption { display: grid; gap: 2px; min-width: 0; }
+.sp strong { font-size: 15px; font-weight: 600; color: var(--text); }
+.sp em { font-size: 13px; color: var(--accent); }
+.sp small { margin-top: 3px; font-size: 10.5px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+
 .facts { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 12px; }
 .facts li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text); }
 /* Faktide ees väikesed jõulukuulid (punane, kuldne, roheline) */

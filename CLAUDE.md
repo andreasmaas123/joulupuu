@@ -58,6 +58,11 @@ Mis tahes faili `source` võib olla allika ID → lehel näidatakse pealkiri/lin
 Exceli väljade jaoks lisatud veerud: countries `population, celebrants`; flows `chain_id, product, status,
 accuracy, logistics`. Excel → CSV vastavus on `data/SCHEMA.md` lõpus ("Excelist CSV-sse").
 
+`data/liigid.csv` – puuliikide pildid (7.12): `id, name_et, latin, keywords (;-ga), image, image_credit`.
+`speciesIn()` otsib märksõnu (terve sõnana, täpitundetu) riigi `main_species`-ist ja voo `note/product/material`-ist,
+`speciesHtml()` näitab paneelis kaardi "Puuliik" (foto, nimi, ladina nimi, autor). Ühesõnalise `latin`-iga rida
+(nt "Abies") = üldnimi, jääb ära kui sama perekonna liik on leitud. Pildid `sisu/liigid/` (Wikimedia Commons, 330 px).
+
 `data/riigikoodid.csv` – kõik lubatud riigikoodid (ADM0_A3) inglise nimedega, tiimidele.
 
 Kõik väljad peale kohustuslike võivad olla tühjad. Kohustuslikud: countries `iso3`, `year`;
