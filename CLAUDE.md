@@ -26,7 +26,8 @@ Andmeid **ei kirjutata kunagi koodi sisse**, kõik loetakse CSV-dest. Põhjalik 
 Kood loeb veerge **nime järgi** (mitte järjekorra), uued veerud ei riku vana koodi.
 
 `data/countries.csv` – üks rida = üks riik ühel aastal:
-`iso3, country_et, year, is_forecast, live_trees, artificial_trees, main_species, live_growing_process, live_trend, artificial_production, artificial_material, artificial_footprint, artificial_disposal, top_fact, image_url, source, team`
+`iso3, country_et, year, is_forecast, live_trees, artificial_trees, main_species, source, team, population, celebrants`
+(7.12 eemaldati tühjad veerud: kasvatus, trend, tootmine, materjal, jalajälg, utiliseerimine, top_fact, image_url)
 
 `data/flows.csv` – üks rida = üks vool riigist riiki:
 `from_iso3, to_iso3, year, tree_type (live/artificial/material), material, volume, unit (tk/tonni), note, source`

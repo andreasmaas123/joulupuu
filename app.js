@@ -218,14 +218,6 @@
         live: num(r.live_trees),
         art: num(r.artificial_trees),
         species: str(r.main_species),
-        growing: str(r.live_growing_process),
-        trend: str(r.live_trend),
-        production: num(r.artificial_production),
-        material: str(r.artificial_material),
-        footprint: str(r.artificial_footprint),
-        disposal: str(r.artificial_disposal),
-        topFact: str(r.top_fact),
-        image: str(r.image_url),
         population: num(r.population),
         celebrants: num(r.celebrants),
         source: str(r.source),
@@ -919,13 +911,10 @@
     const facts = (factsByIso[iso] || []).filter((f) =>
       tint === 'both' || f.category === 'general' || f.category === tint);
     const factTexts = facts.map((f) => f.fact);
-    if (row && row.topFact && !factTexts.includes(row.topFact)) factTexts.unshift(row.topFact);
-    const withImg = facts.find((f) => f.image);
-    const img = (row && row.image) || (withImg && withImg.image);
-    const credit = !(row && row.image) && withImg ? withImg.credit : '';
+    const withImg = facts.find((f) => f.image); // pilt tuleb facts.csv-ist
+    const img = withImg && withImg.image;
+    const credit = withImg ? withImg.credit : '';
 
-    const showLive = tint !== 'artificial';
-    const showArt = tint !== 'live';
     const more = `
       <details class="more">
         <summary>Rohkem infot</summary>
@@ -934,20 +923,8 @@
           <dl>
             <dt>Elanikke</dt><dd>${row && row.population !== null ? fmt(row.population) : textOr('')}</dd>
             <dt>Jõulude tähistajaid</dt><dd>${row && row.celebrants !== null ? fmt(row.celebrants) : textOr('')}</dd>
+            <dt>Levinuim jõulupuu</dt><dd>${textOr(row && row.species)}</dd>
           </dl>
-          ${showLive ? `
-            <h4>Päris kuused</h4>
-            <dl><dt>Peamine sort</dt><dd>${textOr(row && row.species)}</dd></dl>
-            <p class="label">Kasvatusprotsess</p><p>${textOr(row && row.growing)}</p>
-            <p class="label">Trend</p><p>${textOr(row && row.trend)}</p>` : ''}
-          ${showArt ? `
-            <h4>Kunstkuused</h4>
-            <dl>
-              <dt>Toodetakse riigis</dt><dd>${row && row.production !== null ? fmt(row.production) + ' tk' : textOr('')}</dd>
-              <dt>Materjal</dt><dd>${textOr(row && row.material)}</dd>
-            </dl>
-            <p class="label">Jalajälg</p><p>${textOr(row && row.footprint)}</p>
-            <p class="label">Utiliseerimine</p><p>${textOr(row && row.disposal)}</p>` : ''}
         </div>
       </details>`;
 

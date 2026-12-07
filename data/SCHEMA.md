@@ -45,14 +45,6 @@ kaardile kihte (farmid/tehased, faktid, transpordietapid, allikate nimekiri).
 | `live_trees` | Elusate jõulupuude arv aastas (tk) | `250000` | ei |
 | `artificial_trees` | Kunstjõulupuude arv (tk), mis riigis aastas müüakse või kasutatakse | `180000` | ei |
 | `main_species` | Peamine elusate puude sort | `Nordmanni nulg` | ei |
-| `live_growing_process` | Kuidas elusat jõulupuud kasvatatakse (kasvuaeg, istandus, hooldus) | `Kasvab 8–10 aastat istandustes.` | ei |
-| `live_trend` | Trend: kas puude arv kasvab, kahaneb, miks | `Nõudlus kasvab aeglaselt.` | ei |
-| `artificial_production` | Kunstpuid **toodetakse** selles riigis aastas (tk) | `180000000` | ei |
-| `artificial_material` | Millest kunstpuid tehakse | `PVC, teras` | ei |
-| `artificial_footprint` | Jalajälg (CO2, energia, vesi), vabas vormis | `Hinnanguliselt 40 kg CO2 ühe puu kohta.` | ei |
-| `artificial_disposal` | Kuidas kunstpuud utiliseeritakse | `Enamasti prügila.` | ei |
-| `top_fact` | Üks huvitav fakt riigi kohta (1–2 lauset) | `Taani on suurim nulupuude eksportija.` | ei |
-| `image_url` | Pildi veebiaadress (algab `https://`), pilt peab olema vabalt kasutatav | `https://...jpg` | ei |
 | `source` | Allikas: tekst või `sources.csv` ID (mitu eralda `;`-ga) | `S-EST-01` | ei, aga väga soovitatav |
 | `team` | Sinu tiimi nimi | `Tiim Eesti` | ei |
 | `population` | Elanike arv | `1370000` | ei |
