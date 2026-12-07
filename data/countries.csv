@@ -21,14 +21,14 @@ ARM,Armeenia,2025,false,247500,202500,Jõulupuu Jerevani Vabariigi väljakul,,,,
 ARM,Armeenia,2026,true,254907,217143,Jõulupuu Jerevani Vabariigi väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,3100000,
 AZE,Aserbaidžaan,2025,false,416000,624000,Jõulupuud Bakuu Fountain väljaku (Fountain Square) jõuluturul ja Nizami tänaval,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,10300000,
 AZE,Aserbaidžaan,2026,true,425474,665486,Jõulupuud Bakuu Fountain väljaku (Fountain Square) jõuluturul ja Nizami tänaval,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,10300000,
-AUS,Austraalia,2025,false,,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,27614411,12122700
-AUS,Austraalia,2026,true,,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,27614411,12122700
+AUS,Austraalia,2025,false,549000,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED; AUS-INST-2023,Tiim Austraalia + Okeaania,27614411,12122700
+AUS,Austraalia,2026,true,549000,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED; AUS-INST-2023,Tiim Austraalia + Okeaania,27614411,12122700
 AUT,Austria,2025,false,2800000,420000,Viini Rathausplatzi jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,6116904
 AUT,Austria,2026,true,2823800,428400,Viini Rathausplatzi jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,6116904
 BHS,Bahama,2025,false,4000,92500,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BHS,Bahama,2026,true,4024,93100,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BHR,Bahrein,2025,false,10,25000,Eraldi tuntud jõulupuud allikatega ei tuvastatud; jõulude keskus on Our Lady of Arabia katedraal Awalis,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,1675572,180000
-BHR,Bahrein,2026,true,,30000,Eraldi tuntud jõulupuud allikatega ei tuvastatud; jõulude keskus on Our Lady of Arabia katedraal Awalis,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,1675572,180000
+BHR,Bahrein,2026,true,2014,30000,Eraldi tuntud jõulupuud allikatega ei tuvastatud; jõulude keskus on Our Lady of Arabia katedraal Awalis,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,1675572,180000
 BGD,Bangladesh,2025,false,35000,315000,Jõulupuud Dhakas,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,178000000,
 BGD,Bangladesh,2026,true,33043,334107,Jõulupuud Dhakas,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,178000000,
 BRB,Barbados,2025,false,8200,46200,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -37,6 +37,8 @@ PLW,Belau (Palau),2025,false,0,10,"Kunstkuused (import Hiinast ja USA-st); suure
 PLW,Belau (Palau),2026,true,0,10,"Kunstkuused (import Hiinast ja USA-st); suured avalikud puud (Kapitooliumi hiiglaslik jõulupuu, Ernguuli park Kororis); koolide jõulupuud taaskasutatud materjalist",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,17663,15330
 BEL,Belgia,2025,false,1800000,400000,Brüsseli Grand Placei jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,11955308,7675309
 BEL,Belgia,2026,true,1814000,408000,Brüsseli Grand Placei jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,11955308,7675309
+BLZ,Belize,2025,false,3400,70300,,,,,,,,,,HINNANG-NAABRID,,410000,
+BLZ,Belize,2026,true,3500,71700,,,,,,,,,,HINNANG-NAABRID,,410000,
 BEN,Benin,2025,false,79000,320000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,14814460,7881000
 BEN,Benin,2026,true,81000,320000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,14814460,7881000
 BTN,Bhutan,2025,false,120,2280,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,800000,
@@ -61,14 +63,16 @@ CPV,Cabo Verde,2025,false,4100,17000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-
 CPV,Cabo Verde,2026,true,4100,17000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,527326,413000
 COL,Colombia,2025,false,5000,14106000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 COL,Colombia,2026,true,5025,14176500,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+CRI,Costa Rica,2025,false,500000,892000,"Mehhiko küpress (ciprés, Cupressus lusitanica)",,,,,,,,,TEC-CR; HINNANG-NAABRID,,5200000,
+CRI,Costa Rica,2026,true,500000,909000,"Mehhiko küpress (ciprés, Cupressus lusitanica)",,,,,,,,,TEC-CR; HINNANG-NAABRID,,5200000,
 CIV,Côte d'Ivoire,2025,false,150000,590000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,32711547,14687000
 CIV,Côte d'Ivoire,2026,true,150000,600000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,32711547,14687000
 DJI,Djibouti,2025,false,130,520,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,1184076,13000
 DJI,Djibouti,2026,true,130,530,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,1184076,13000
 DMA,Dominica,2025,false,600,11400,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 DMA,Dominica,2026,true,600,11400,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
-DOM,Dominikaani Vabariik,2025,false,,62776,charamicos’ed,,,,,,,,,RIIKIDE-ANDMED,,,
-DOM,Dominikaani Vabariik,2026,true,,62776,charamicos’ed,,,,,,,,,RIIKIDE-ANDMED,,,
+DOM,Dominikaani Vabariik,2025,false,11100,62776,charamicos’ed,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
+DOM,Dominikaani Vabariik,2026,true,11100,62776,charamicos’ed,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
 ECU,Ecuador,2025,false,100000,650000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ECU,Ecuador,2026,true,105000,670000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 EST,Eesti,2025,false,360950,195390,"Harilik kuusk, kunstjõulupuu",,,,,,,,,EST-A01; EST-A03; RIIKIDE-ANDMED,Tiim Eesti,1374687,1058509
@@ -77,6 +81,8 @@ EGY,Egiptus,2025,false,57000,230000,Kopti kirikute ja kaubanduskeskuste jõulupu
 EGY,Egiptus,2026,true,58000,230000,Kopti kirikute ja kaubanduskeskuste jõulupuud; Baba Noeli ja puude kaunistused eriti Shubra kristlikus linnaosas,,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,118365995,5682000
 GNQ,Ekvatoriaal-Guinea,2025,false,17000,69000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,1938431,1719000
 GNQ,Ekvatoriaal-Guinea,2026,true,18000,70000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,1938431,1719000
+SLV,El Salvador,2025,false,52500,1081000,,,,,,,,,,HINNANG-NAABRID,,6300000,
+SLV,El Salvador,2026,true,53500,1101000,,,,,,,,,,HINNANG-NAABRID,,6300000,
 ERI,Eritrea,2025,false,17000,67000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,3607003,1684000
 ERI,Eritrea,2026,true,17000,69000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,3607003,1684000
 SWZ,Eswatini,2025,false,12000,47000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,1256174,1171000
@@ -97,6 +103,8 @@ GRD,Grenada,2025,false,900,16700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GRD,Grenada,2026,true,900,16800,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GEO,Gruusia,2025,false,66600,377400,Thbilisi peamine jõulupuu Esimese vabariigi väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,3940000,
 GEO,Gruusia,2026,true,65206,400550,Thbilisi peamine jõulupuu Esimese vabariigi väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,3940000,
+GTM,Guatemala,2025,false,25000,3156000,"Guatemala nulg (pinabete, Abies guatemalensis)",,,,,,,,,INAB-CONAP-2024; HINNANG-NAABRID,,18400000,
+GTM,Guatemala,2026,true,25000,3216000,"Guatemala nulg (pinabete, Abies guatemalensis)",,,,,,,,,INAB-CONAP-2024; HINNANG-NAABRID,,18400000,
 GIN,Guinea,2025,false,18000,71000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,15099727,1767000
 GIN,Guinea,2026,true,18000,72000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,15099727,1767000
 GNB,Guinea-Bissau,2025,false,4900,20000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2249515,488000
@@ -111,6 +119,8 @@ ESP,Hispaania,2025,false,1750000,12000000,Madridi Puerta del Soli jõulupuu,,,,,
 ESP,Hispaania,2026,true,1750000,12500000,Madridi Puerta del Soli jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,49935642,43943000
 NLD,Holland,2025,false,2350000,400000,Gerbrandytoreni jõulupuu IJsselsteinis,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,18515667,14812534
 NLD,Holland,2026,true,2375000,405000,Gerbrandytoreni jõulupuu IJsselsteinis,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,18515667,14812534
+HND,Honduras,2025,false,88400,1818000,,,,,,,,,,HINNANG-NAABRID,,10600000,
+HND,Honduras,2026,true,90000,1852000,,,,,,,,,,HINNANG-NAABRID,,10600000,
 HRV,Horvaatia,2025,false,400000,100000,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,3519496
 HRV,Horvaatia,2026,true,403000,102000,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,3519496
 TLS,Ida-Timor,2025,false,14000,42000,Jõulupuu Timor Plazas Dilis,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,1430000,
@@ -161,12 +171,14 @@ COD,Kongo DV,2025,false,1100000,4300000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKI
 COD,Kongo DV,2026,true,1100000,4500000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,112832473,108658000
 COG,Kongo Vabariik,2025,false,60000,240000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,6484437,5979000
 COG,Kongo Vabariik,2026,true,61000,240000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,6484437,5979000
+KOS,Kosovo,2025,false,8700,64200,,,,,,,,,,HINNANG-NAABRID,,1600000,
+KOS,Kosovo,2026,true,9000,66200,,,,,,,,,,HINNANG-NAABRID,,1600000,
 GRC,Kreeka,2025,false,180000,450000,Ateena kesklinnas Syntagma väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,10366586,9500000
 GRC,Kreeka,2026,true,183000,468000,Ateena kesklinnas Syntagma väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,10366586,9500000
-CUB,Kuuba,2025,false,,1263700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
-CUB,Kuuba,2026,true,,1232100,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+CUB,Kuuba,2025,false,223000,1263700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
+CUB,Kuuba,2026,true,218000,1232100,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
 KWT,Kuveit,2025,false,10,60000,Tuntud puid ei tuvastatud; The Avenues'i kaubanduskeskuse suur puu eemaldati 2021. a detsembris,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5102773,390000
-KWT,Kuveit,2026,true,,65000,Tuntud puid ei tuvastatud; The Avenues'i kaubanduskeskuse suur puu eemaldati 2021. a detsembris,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5102773,390000
+KWT,Kuveit,2026,true,4112,65000,Tuntud puid ei tuvastatud; The Avenues'i kaubanduskeskuse suur puu eemaldati 2021. a detsembris,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5102773,390000
 KGZ,Kõrgõzstan,2025,false,594000,486000,Jõulupuu Biškekis Ala-Too väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,7500000,
 KGZ,Kõrgõzstan,2026,true,611777,521143,Jõulupuu Biškekis Ala-Too väljakul,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,7500000,
 CYP,Küpros,2025,false,2000,25000,Nikosia Eleftheria väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,996571,780000
@@ -237,20 +249,24 @@ NRU,Nauru,2025,false,0,230,Kunstkuused ja kaunistused (import Hiinast),,,,,,,,,R
 NRU,Nauru,2026,true,0,230,Kunstkuused ja kaunistused (import Hiinast),,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,12025,9500
 NPL,Nepal,2025,false,23760,213840,Jõulupuude väljapanekud Katmandus,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,30000000,
 NPL,Nepal,2026,true,22432,226810,Jõulupuude väljapanekud Katmandus,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,30000000,
+NIC,Nicaragua,2025,false,58400,1201000,,,,,,,,,,HINNANG-NAABRID,,7000000,
+NIC,Nicaragua,2026,true,59500,1223000,,,,,,,,,,HINNANG-NAABRID,,7000000,
 NGA,Nigeeria,2025,false,1000000,4100000,"Lagose 30 jala (u 9 m) kangastest jõulupuu, 2025 (A18)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,237527782,103087000
 NGA,Nigeeria,2026,true,1100000,4200000,"Lagose 30 jala (u 9 m) kangastest jõulupuu, 2025 (A18)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,237527782,103087000
 NER,Niger,2025,false,1700,6700,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,27917831,168000
 NER,Niger,2026,true,1700,6900,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,27917831,168000
 NOR,Norra,2025,false,850000,1300000,Oslo linna poolt Londoni Trafalgari väljakule kingitav jõulukuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,5688220,5165000
 NOR,Norra,2026,true,840000,1330000,Oslo linna poolt Londoni Trafalgari väljakule kingitav jõulukuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,5688220,5165000
-OMN,Omaan,2025,false,,20000,Eraldi tuntud puud allikatega ei tuvastatud; jõulud keskenduvad Muscati Ruwi ja Ghala kirikukompleksidele,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5671458,190000
-OMN,Omaan,2026,true,,25000,Eraldi tuntud puud allikatega ei tuvastatud; jõulud keskenduvad Muscati Ruwi ja Ghala kirikukompleksidele,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5671458,190000
+OMN,Omaan,2025,false,4770,20000,Eraldi tuntud puud allikatega ei tuvastatud; jõulud keskenduvad Muscati Ruwi ja Ghala kirikukompleksidele,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5671458,190000
+OMN,Omaan,2026,true,3336,25000,Eraldi tuntud puud allikatega ei tuvastatud; jõulud keskenduvad Muscati Ruwi ja Ghala kirikukompleksidele,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5671458,190000
 PNG,Paapua Uus-Guinea,2025,false,0,4900,"Kirikud ja kodud kaunistatakse värskete puude, sõnajalgade ja lilledega võsast; poodides plastkaunistused (import Singapurist ja Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,10762817,10676700
 PNG,Paapua Uus-Guinea,2026,true,0,4900,"Kirikud ja kodud kaunistatakse värskete puude, sõnajalgade ja lilledega võsast; poodides plastkaunistused (import Singapurist ja Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,10762817,10676700
 PAK,Pakistan,2025,false,150600,853400,Karachis Püha Patricku katedraali jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,255500000,
 PAK,Pakistan,2026,true,147447,905749,Karachis Püha Patricku katedraali jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,255500000,
 PSX,Palestiina,2025,false,100,10000,Betlemma Sünnikiriku ees Seimiväljakul (Manger Square) - 2011. a 15 m kunstpuu Hiinast; 2021. a 12 m plastpuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5692790,50000
 PSX,Palestiina,2026,true,150,15000,Betlemma Sünnikiriku ees Seimiväljakul (Manger Square) - 2011. a 15 m kunstpuu Hiinast; 2021. a 12 m plastpuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,5692790,50000
+PAN,Panama,2025,false,55000,772000,Imporditud nulud Kanadast ja USA-st,,,,,,,,,MIDA-PA-2025; HINNANG-NAABRID,,4500000,
+PAN,Panama,2026,true,50600,786000,Imporditud nulud Kanadast ja USA-st,,,,,,,,,MIDA-PA-2025; HINNANG-NAABRID,,4500000,
 PRY,Paraguay,2025,false,24000,777000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PRY,Paraguay,2026,true,23800,786000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PER,Peruu,2025,false,150000,1200000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -265,6 +281,8 @@ MKD,Põhja- Makedoonia,2025,false,25000,95000,Ohridi järve põhja paigaldatava 
 MKD,Põhja- Makedoonia,2026,true,25000,99000,Ohridi järve põhja paigaldatava veealuse kuuse,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,1800812,1100000
 PRK,Põhja-Korea,2025,false,655,12445,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,26500000,
 PRK,Põhja-Korea,2026,true,550,13192,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,26500000,
+CYN,Põhja-Küpros,2025,false,4400,25000,,,,,,,,,,HINNANG-NAABRID,,480000,
+CYN,Põhja-Küpros,2026,true,4600,26200,,,,,,,,,,HINNANG-NAABRID,,480000,
 SWE,Rootsi,2025,false,2900000,1100000,Skeppsbro,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,10727331,10100000
 SWE,Rootsi,2026,true,2880000,1140000,Skeppsbro,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,10727331,10100000
 ROU,Rumeenia,2025,false,3000000,3660000,Brașovi jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,19041322,16565950
@@ -275,8 +293,8 @@ SLB,Saalomoni Saared,2025,false,0,900,"Kunstkuused (imporditud, peamiselt Hiinas
 SLB,Saalomoni Saared,2026,true,0,900,"Kunstkuused (imporditud, peamiselt Hiinast); suured avalikud jõulupuud linnades – nt 15 m kõrgune Our Telekomi puu Point Cruzis (Honiara) ja sinise tulega puu Gizos",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,838645,754800
 KNA,Saint Kitts ja Nevis,2025,false,24,76,Kunstpuud,,,,,,,,,RIIKIDE-ANDMED,,,
 KNA,Saint Kitts ja Nevis,2026,true,24,76,Kunstpuud,,,,,,,,,RIIKIDE-ANDMED,,,
-LCA,Saint Lucia,2025,false,,895,Küpress,,,,,,,,,RIIKIDE-ANDMED,,,
-LCA,Saint Lucia,2026,true,,895,Küpress,,,,,,,,,RIIKIDE-ANDMED,,,
+LCA,Saint Lucia,2025,false,158,895,Küpress,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
+LCA,Saint Lucia,2026,true,158,895,Küpress,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,,,
 VCT,Saint Vincent ja Grenadiinid,2025,false,51,254,,,,,,,,,,RIIKIDE-ANDMED,,,
 VCT,Saint Vincent ja Grenadiinid,2026,true,51,254,,,,,,,,,,RIIKIDE-ANDMED,,,
 DEU,Saksamaa,2025,false,24000000,3940000,"Dortmundi Hansaplatzi jõulupuu, Berliini jõulupuud",,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,83491249,46048279
@@ -331,10 +349,12 @@ TGO,Togo,2025,false,55000,220000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDM
 TGO,Togo,2026,true,57000,230000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,9721608,5532000
 TON,Tonga,2025,false,0,700,"Kohalikud päris puud „võsast“ või koduaiast, kaunistatud õhupallide ja kommidega; poodides imporditud kunstkuused (peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,103742,101300
 TON,Tonga,2026,true,0,700,"Kohalikud päris puud „võsast“ või koduaiast, kaunistatud õhupallide ja kommidega; poodides imporditud kunstkuused (peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,103742,101300
+TTO,Trinidad ja Tobago,2025,false,42400,240000,,,,,,,,,,HINNANG-NAABRID,,1500000,
+TTO,Trinidad ja Tobago,2026,true,42400,240000,,,,,,,,,,HINNANG-NAABRID,,1500000,
 TUN,Tuneesia,2025,false,250,1000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,12348573,25000
 TUN,Tuneesia,2026,true,250,1000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,12348573,25000
-TUV,Tuvalu,2025,false,0,,,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,9492,9470
-TUV,Tuvalu,2026,true,0,,,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,9492,9470
+TUV,Tuvalu,2025,false,0,18,,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,Tiim Austraalia + Okeaania,9492,9470
+TUV,Tuvalu,2026,true,0,18,,,,,,,,,,RIIKIDE-ANDMED; HINNANG-NAABRID,Tiim Austraalia + Okeaania,9492,9470
 TUR,Türgi,2025,false,5000,70000,Istanbuli Nişantaşi (Abdi İpekçi avenüü) ja teiste linnade uue aasta (yılbaşı) puud,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,87926082,210000
 TUR,Türgi,2026,true,5100,75000,Istanbuli Nişantaşi (Abdi İpekçi avenüü) ja teiste linnade uue aasta (yılbaşı) puud,,,,,,,,,RIIKIDE-ANDMED,Tiim Lähis-Ida,87926082,210000
 TKM,Türkmenistan,2025,false,210000,390000,Jõulupuu Älem kultuuri- ja meelelahutuskeskuses,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,7700000,
@@ -355,14 +375,16 @@ URY,Uruguay,2025,false,26000,495000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 URY,Uruguay,2026,true,25500,495000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 UZB,Usbekistan,2025,false,1965600,2402400,Taškenti peamine jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,39050000,
 UZB,Usbekistan,2026,true,2016094,2565938,Taškenti peamine jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,39050000,
-NZL,Uus-Meremaa,2025,false,,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,5334200,1722900
-NZL,Uus-Meremaa,2026,true,,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,5334200,1722900
+NZL,Uus-Meremaa,2025,false,104000,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED; AUS-INST-2023; HINNANG-NAABRID,Tiim Austraalia + Okeaania,5334200,1722900
+NZL,Uus-Meremaa,2026,true,104000,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED; AUS-INST-2023; HINNANG-NAABRID,Tiim Austraalia + Okeaania,5334200,1722900
 BLR,Valgevene,2025,false,900000,2350000,Minski Kastrychnitskaya väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,905608,7245000
 BLR,Valgevene,2026,true,900000,2450000,Minski Kastrychnitskaya väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,905608,7245000
 VUT,Vanuatu,2025,false,0,250,Kunstkuused (import Hiinast); Port Vila suur avalik jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,335169,312700
 VUT,Vanuatu,2026,true,0,250,Kunstkuused (import Hiinast); Port Vila suur avalik jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,335169,312700
 VAT,Vatikani linn,2025,false,48,2,St. Peter's Square,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,506,506
 VAT,Vatikani linn,2026,true,48,2,St. Peter's Square,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa II,506,506
+RUS,Venemaa,2025,false,176600,34161000,,,,,,,,,,ROSLESHOZ-2024; HINNANG-NAABRID,,144000000,
+RUS,Venemaa,2026,true,176600,34161000,,,,,,,,,,ROSLESHOZ-2024; HINNANG-NAABRID,,144000000,
 VEN,Venezuela,2025,false,3200,5343700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 VEN,Venezuela,2026,true,3200,5370400,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 VNM,Vietnam,2025,false,101000,1919000,Jõulupuu Notre-Dame'i katedraalis Ho Chi Minhis,,,,,,,,,RIIKIDE-ANDMED,Tiim Aasia,102500000,
