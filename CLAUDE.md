@@ -145,6 +145,10 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid
   (Saadab → / ← Saab), "Rohkem infot" all elanikud ja tähistajad.
+- [x] **Jõulukujundus (7.12):** jõulutuled ekraani ülaservas (`#lights`, joonistab `snow.js` ekraani laiuse järgi; pirnid vilguvad aeglaselt, z-index hero kohal, menüü tulede kohal),
+  kuldne täht hero pealkirja kohal (`.hero-star`), faktide ees jõulukuulid (punane/kuldne/roheline), lähimad lumehelbed kuueharulised.
+- [x] **Elavamad värvid + kuusk (7.12, kasutaja soov):** ookean `#5f9fd2`, skaala `#eef4c4 → #1f7a3f`, rohkem lund (kuni 170 helvest).
+  Kuuse ikoon (`#ico-tree`) menüüs logona (`.nav-logo`, mobiilis peidus), riigipaneeli pealkirjas ja puude arvu ridadel (`statHtml` 4. param `live`/`art`, kunstkuusk punakas), laadimisel (`.load-tree`).
 - [x] Avalehe pealkirjakaardil kasutusjuhend "Kuidas lehte kasutada" (`#view-help`, ainult avalehel; kaart tõmbub kokku 15 s pärast).
 - [x] Meist: mustandtekst (projekt, vaated, tiimid). "Tiim" osa eemaldati 7.12 kasutaja soovil.
 - [ ] Exceli põhi (`Joulupuude_globaalne_andmepohi.xlsx`, iga tiim teeb koopia) → andmed sisestatakse käsitsi CSV-desse hiljem.
