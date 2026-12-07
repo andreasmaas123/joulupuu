@@ -610,7 +610,7 @@ body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0
 
 #legend { position: fixed; left: 92px; bottom: 28px; z-index: 15; min-width: 210px; padding: 14px 16px; }
 #legend .label { margin-bottom: 10px; }
-.scale-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #e6ead0, #c3d3a4, #8fb07e, #4f7d55); }
+.scale-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #eef4c4, #b9dc7e, #5fb05a, #1f7a3f); }
 .scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--muted); }
 .nodata { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--faint); }
 .nodata .sw { width: 12px; height: 8px; border-radius: 2px; background: #e7e2cf; border: 1px solid var(--stroke-2); }
@@ -950,3 +950,13 @@ body.about #view-head { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Kuusepuu ikoonid (7.12) ---------- */
+.nav-logo { flex: none; align-self: center; width: 22px; height: 28px; margin: 0 4px 0 8px; position: relative; z-index: 1; }
+.title-tree { width: 26px; height: 32px; margin-right: 8px; vertical-align: -3px; }
+.stat-k { display: inline-flex; align-items: center; gap: 8px; }
+.tree-ico { flex: none; width: 15px; height: 19px; }
+.tree-ico.art { filter: hue-rotate(-145deg) saturate(1.3); } /* kunstkuusk punakas nagu tema vood */
+.load-tree { width: 18px; height: 22px; animation: tree-glow 1.4s ease-in-out infinite; }
+@keyframes tree-glow { 50% { opacity: .45; transform: scale(.92); } }
+@media (max-width: 760px) { .nav-logo { display: none; } }

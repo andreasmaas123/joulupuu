@@ -47,14 +47,14 @@
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(Math.min(90, (w * h) / 16000));
+    const count = Math.round(Math.min(170, (w * h) / 8000)); // 7.12: rohkem lund
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random(); // 0 = kaugel, 1 = lähedal
       return {
         x: Math.random() * w,
         y: Math.random() * h,
         r: 0.6 + depth * 1.6,
-        a: 0.15 + depth * 0.45,
+        a: 0.2 + depth * 0.5,
         v: 0.15 + depth * 0.5,
         d: Math.random() * Math.PI * 2,
       };

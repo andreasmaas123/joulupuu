@@ -52,10 +52,9 @@
     factory: { icon: 'ico-factory', view: '0 0 24 24', name: 'Tehas',   w: 24, h: 24 },
   };
 
-  // Canva värviskeem, pehmendatud (vähem küllastatud, silmale rahulikum):
-  // hele salvei (vähe puid) → sügav metsaroheline (palju)
-  const SCALE = ['#e6ead0', '#c3d3a4', '#8fb07e', '#4f7d55'];
-  const NO_DATA = '#e7e2cf';
+  // Canva värviskeem, elavam (7.12 kasutaja soov): hele kollakasroheline (vähe puid) → sügav kuuseroheline (palju)
+  const SCALE = ['#eef4c4', '#b9dc7e', '#5fb05a', '#1f7a3f'];
+  const NO_DATA = '#eee3c4';
   const ICE = '#f1f4f6';
   const HOVER = '#f1e2ae';
   const SELECTED = '#e6c36a';
@@ -456,7 +455,7 @@
     globe = Globe({ animateIn: false })($('globe'))
       .backgroundColor('rgba(0,0,0,0)')
       .showAtmosphere(true)
-      .atmosphereColor('#c9dbe6')
+      .atmosphereColor('#bfe3fb')
       .atmosphereAltitude(0.12)
       .polygonsData(features)
       .polygonCapColor(capColor)
@@ -538,9 +537,9 @@
       });
 
     const mat = globe.globeMaterial();
-    // Pehme hallikassinine ookean (Canva toon, aga summutatud)
-    mat.color.set('#7ea6bd');
-    mat.emissive.set('#16303f');
+    // Selge talvesinine ookean (Canva toon)
+    mat.color.set('#5f9fd2');
+    mat.emissive.set('#0f3150');
     mat.shininess = 6;
 
     const controls = globe.controls();
@@ -834,11 +833,13 @@
     });
   }
 
-  const statHtml = (label, value, unit = ' tk') => {
+  // icon: 'live' (roheline kuusk) või 'art' (punakas kunstkuusk) puude arvu ridadel
+  const statHtml = (label, value, unit = ' tk', icon = '') => {
+    const k = `<span class="stat-k">${icon ? `<svg class="tree-ico ${icon}" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>` : ''}${esc(label)}</span>`;
     if (value === null || value === undefined) {
-      return `<div class="stat"><span class="stat-k">${esc(label)}</span><span class="stat-v missing">${MISSING}</span></div>`;
+      return `<div class="stat">${k}<span class="stat-v missing">${MISSING}</span></div>`;
     }
-    return `<div class="stat"><span class="stat-k">${esc(label)}</span>`
+    return `<div class="stat">${k}`
       + `<span class="stat-v" data-count="${value}" data-suffix="${esc(unit)}">0</span></div>`;
   };
   const textOr = (s) => (s ? esc(s) : `<span class="missing-txt">${MISSING}</span>`);
@@ -933,21 +934,21 @@
     let stats;
     if (state.mode === 'artificial') {
       stats = [
-        statHtml('Kunstkuuski riigis', row ? row.art : null),
+        statHtml('Kunstkuuski riigis', row ? row.art : null, ' tk', 'art'),
         statHtml('Tehispuude eksport', flowSum(iso, 'out', 'artificial')),
         statHtml('Tehispuude import', flowSum(iso, 'in', 'artificial')),
       ];
     } else if (state.mode === 'live') {
       stats = [
-        statHtml('Päris kuuski riigis', row ? row.live : null),
+        statHtml('Päris kuuski riigis', row ? row.live : null, ' tk', 'live'),
         statHtml('Päris puude eksport', flowSum(iso, 'out', 'live')),
         statHtml('Päris puude import', flowSum(iso, 'in', 'live')),
       ];
     } else {
       stats = [
-        statHtml('Puid kokku', valueFor(row, 'both')),
-        statHtml('Päris puud', row ? row.live : null),
-        statHtml('Kunstkuused', row ? row.art : null),
+        statHtml('Puid kokku', valueFor(row, 'both'), ' tk', 'live'),
+        statHtml('Päris puud', row ? row.live : null, ' tk', 'live'),
+        statHtml('Kunstkuused', row ? row.art : null, ' tk', 'art'),
       ];
       // Võrdluseks: puid 1000 elaniku kohta (väike ja suur riik on nii võrreldavad)
       const total = valueFor(row, 'both');
@@ -1000,7 +1001,7 @@
     if (row && row.team) sourceBits.push(esc(row.team));
     return `
       <p class="p-kicker">${esc(yearLabel())}</p>
-      <h2 class="p-title">${esc(nameOf(iso))}</h2>
+      <h2 class="p-title"><svg class="title-tree" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>${esc(nameOf(iso))}</h2>
       <div class="stats">${stats.join('')}</div>
       ${partners}
       ${img ? `<figure class="p-photo"><img src="${esc(img)}" alt="${esc(nameOf(iso))}" loading="lazy" onerror="this.parentElement.remove()">${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>` : ''}
