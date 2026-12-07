@@ -9,13 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-07b">
+  <link rel="stylesheet" href="style.css?v=2026-12-07c">
 </head>
 <body class="intro">
 
   <!-- Kujukesed, mida leht mitmes kohas kasutab (pin, farm, tehas, ikoonid) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <linearGradient id="g-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e9b955"/>
+      </linearGradient>
       <linearGradient id="g-pin" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#7fd08c"/><stop offset=".55" stop-color="#4caa59"/><stop offset="1" stop-color="#357f3d"/>
       </linearGradient>
@@ -54,10 +57,16 @@
 
   <div id="globe" aria-label="Pööratav maakera" role="img"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
+  <!-- Jõulutuled ekraani ülaservas (snow.js joonistab ekraani laiuse järgi) -->
+  <div id="lights" aria-hidden="true"></div>
 
   <!-- 1. Sissejuhatus: tume öö, lumi ja suur pealkiri -->
   <section id="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
+      <!-- Kuldne täht nagu kuuse tipus -->
+      <svg class="hero-star" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <path d="M24 3l5.6 13.4L44 17.6l-11 9.5 3.4 14.2L24 33.7l-12.4 7.6L15 27.1 4 17.6l14.4-1.2Z" fill="url(#g-star)"/>
+      </svg>
       <p class="hero-kicker">TalTech · Liikuvus ja logistika</p>
       <h1 id="hero-title" class="hero-title" aria-label="Jõulupuu"></h1>
       <p class="hero-tag">Kust tuleb sinu jõulupuu? Elusate ja kunstkuuskede teekond üle maailma.</p>
@@ -167,7 +176,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  <script src="snow.js?v=2026-12-07b"></script>
-  <script src="app.js?v=2026-12-07b"></script>
+  <script src="snow.js?v=2026-12-07c"></script>
+  <script src="app.js?v=2026-12-07c"></script>
 </body>
 </html>
