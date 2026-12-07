@@ -19,6 +19,12 @@ Päris andmed tulevad tiimidelt hiljem, praegu on kõik testandmed (`source` = "
   **Kiirus:** globe.gl joonistab iga saare eraldi; 50m kaardi ~1600 tükki tegid gloobuse hakkivaks (14 kaadrit/s).
   `dropTinyIslands()` jätab laadimisel ära pisisaared alla 0,3 ruutkraadi (suurim osa jääb alati, Eesti kõik
   saared jäävad) → ~50 kaadrit/s. Hiire all muutub riigil ainult värv, mitte kõrgus (kõrguse muutus ehitab kuju uuesti).
+  **7.12 kaardifail eeltöödeldud** (1,7 MB → 0,48 MB, 85k → 26k punkti; riikide ehitamine 3,7 s → 0,8 s): pisisaared
+  failist väljas, rannajooned ja piirid lihtsustatud (Douglas–Peucker 0,05°, ühine piir lihtsustatakse mõlemale
+  naabrile ühtemoodi, auke pole), **Lääne-Sahara (SAH) liidetud Marokoga (MAR)** kasutaja soovil. Uue kaardifaili
+  korral tuleb sama eeltöötlus uuesti teha. Riigid lisatakse gloobusele osade kaupa (`addCountries()`, 20 korraga)
+  ja sissejuhatuses alles pärast "Jõulupuu" tähtede ilmumist (~2,2 s), muidu jääb tähtede animatsioon seisma.
+  `body.intro #globe`-l ei tohi olla CSS-filtrit (filter WebGL-i peal = lisatöö igas kaadris).
 - **Riike seotakse välja `ADM0_A3` kaudu, MITTE `ISO_A3`** (ISO_A3 on nt Prantsusmaal ja Norras "-99").
 - Testimiseks kohalik server (`npx serve`), sest `file://` pealt CSV-d ei laadi.
 - GitHub Pages: failid peavad töötama ka alamteelt, kasuta suhtelisi teid (`data/...`).
@@ -125,7 +131,9 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   globe.gl joonistab; `ARC_ALT_SCALE` peab võrduma `.arcAltitudeAutoScale()`-ga) ja klõps/hover kuni 14 px
   (`HIT_PX`) kaugusel loeb. Hiire all kaar täisvärvis, teised tuhmimad, silt `#tip`-is; joon on riigist
   tähtsam (`onPolygonClick` kontrollib enne).
-- [x] **Tume voogude paneel** (`#flows`, vasakul, ainult tarneahela vaates; kasutaja: joontele klõpsamine oli
+- [x] **Voogude paneel** (7.12 heledaks muudetud, sama valge klaas nagu teised kaardid; tarneahela vaatesse minek
+  sulgeb ka avatud riigipaneeli; farm/tehas on legendis ainult siis, kui `places.csv`-s on neid)
+  (`#flows`, vasakul, ainult tarneahela vaates; kasutaja: joontele klõpsamine oli
   "jõhker" ja pilt liiga kirju): kerib kõik selle aasta vood (`viewFlows()`, suurimad eespool). **Valimata** on
   kõik kaared tuhmid, õhukesed ja liikumatud, etappe/ringe pole. **Rea valimine** (`focusFlow()`, `state.focus`):
   gloobusel ainult see üks kaar (täisvärv, liigub) + selle transpordietapid + ring lähteriigis, kaamera lendab

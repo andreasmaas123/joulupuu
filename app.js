@@ -470,13 +470,27 @@
     return { ...f, geometry: { type: 'MultiPolygon', coordinates: keep } };
   }
 
+  // Riikide kujude ehitamine võtab kokku ~1 s. Korraga tehes jääks leht selleks ajaks seisma
+  // (ka "Jõulupuu" tähtede animatsioon). Seepärast: sissejuhatuses oota, kuni tähed on ilmunud,
+  // ja lisa riigid väikeste osade kaupa, iga osa eraldi kaadris.
+  function addCountries(wait) {
+    const CHUNK = 20;
+    let i = 0;
+    const step = () => {
+      i = Math.min(features.length, i + CHUNK);
+      globe.polygonsData(features.slice(0, i));
+      if (i < features.length) setTimeout(step, 16);
+    };
+    setTimeout(step, wait);
+  }
+
   function setupGlobe() {
     globe = Globe({ animateIn: false })($('globe'))
       .backgroundColor('rgba(0,0,0,0)')
       .showAtmosphere(true)
       .atmosphereColor('#bfe3fb')
       .atmosphereAltitude(0.12)
-      .polygonsData(features)
+      .polygonsData([]) // riigid lisatakse osade kaupa (addCountries), et leht ei lukustuks
       .polygonCapColor(capColor)
       .polygonSideColor(() => 'rgba(110, 130, 100, 0.35)')
       .polygonStrokeColor(() => 'rgba(80, 95, 85, 0.3)')
@@ -1299,11 +1313,14 @@
     if (!isChain) return;
     const dashed = isForecast() ? ' dashed' : '';
     const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
-    const place = PLACES[state.mode === 'live' ? 'farm' : 'factory'];
+    const placeType = state.mode === 'live' ? 'farm' : 'factory';
+    const place = PLACES[placeType];
+    // Farm/tehas legendis ainult siis, kui places.csv-s on vähemalt üks selline koht
+    const hasPlaces = places.some((p) => p.type === placeType);
     const modes = [...new Set(legsForView(types).map((l) => l.transport))];
     chain.innerHTML = types.map((t) =>
       `<li><span class="line${dashed}" style="color:${ARCS[t].color};background:${ARCS[t].color}"></span>${ARCS[t].name}</li>`).join('')
-      + `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>`;
+      + (hasPlaces ? `<li><svg viewBox="${place.view}" aria-hidden="true"><use href="#${place.icon}"/></svg>${place.name}</li>` : '');
     $('legend-help-body').innerHTML = `<ul>
       ${state.route.sub ? `<li class="note">${esc(state.route.sub.split('. Paksem')[0])}.</li>` : ''}
       <li class="note">Paksem joon = suurem kogus.${isForecast() ? ' Punktiir = prognoos.' : ''}</li>
@@ -1401,7 +1418,7 @@
       state.tint = r.mode; // vaade seab filtri puutüübi algväärtuse
       state.focus = null;
       setFlowsOpen(true); // uues tarneahela vaates on voogude paneel alguses lahti
-      if (!$('panel').hidden && !state.selected) closePanel();
+      closePanel(); // ka valitud riigi paneel (nt Saksamaa) läheb vaadet vahetades kinni
     }
 
     const head = $('view-head');
@@ -1477,6 +1494,7 @@
   // ---------- Käivitus ----------
 
   async function start() {
+    const t0 = performance.now();
     buildHero();
     try {
       await loadData();
@@ -1487,6 +1505,11 @@
       return;
     }
     setupGlobe();
+    // Sissejuhatuses lõpetavad "Jõulupuu" tähed ilmumise ~2,2 s pärast; riigid tulevad pärast seda
+    // (otse alamlehele tulles sissejuhatust pole, siis kohe)
+    const startKey = location.hash.replace(/^#\/?/, '').split('/')[0];
+    const heroShown = !ROUTES[startKey] || ROUTES[startKey].key === 'home';
+    addCountries(heroShown ? Math.max(0, 2200 - (performance.now() - t0)) : 0);
     buildFilter();
 
     // "Avaleht" gloobusel olles: tagasi sissejuhatuse juurde (hash ei muutu, seega eraldi)
@@ -1517,7 +1540,7 @@
       const fb = ev.target.closest('button[data-flow]');
       if (fb && flows[+fb.dataset.flow]) focusFlow(flows[+fb.dataset.flow], true);
     });
-    // Tume voogude paneel: rida valib voo (joon + pop-up), "Tühista valik" eemaldab valiku
+    // Voogude paneel: rida valib voo (joon + pop-up), "Tühista valik" eemaldab valiku
     $('flows-list').addEventListener('click', (ev) => {
       const b = ev.target.closest('button[data-flow]');
       if (!b) return;
