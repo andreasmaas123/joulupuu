@@ -594,6 +594,29 @@ body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0
 #flows-list .dot { width: 8px; height: 8px; border-radius: 50%; }
 #flows-list .t small { display: block; font-size: 11px; color: var(--muted); }
 #flows-list .v { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; }
+/* Prognoosiaasta märge: vähe tiimide andmeid */
+#flows-list .fl-note {
+  margin: 4px 4px 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5c4300;
+  background: #fbf1d3;
+}
+#flows-list .fl-note button {
+  display: inline-block;
+  width: auto;
+  margin-top: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+}
+#flows-list .fl-note button:hover { background: #4f8a3d; }
 #flows-list .empty { padding: 12px 10px; font-size: 13px; color: var(--muted); }
 /* Valitud voo üksikasjad rea all */
 .fl-more { margin: 2px 4px 8px 28px; font-size: 12px; line-height: 1.5; color: var(--muted); animation: rise .35s var(--ease) both; }

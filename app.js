@@ -1156,7 +1156,20 @@
     const fl = q ? all.filter((f) => flowText(f).includes(q)) : all;
     $('flows-count').textContent = q ? `${fl.length}/${all.length} · ${yearLabel()}` : `${all.length} · ${yearLabel()}`;
     $('flows-all').hidden = !state.focus;
-    $('flows-list').innerHTML = fl.length ? fl.map((f) => {
+    // Prognoosiaastal on tiimide vooandmeid vähe: ütle seda otse ja paku eelmist (päris) aastat,
+    // et vaataja ei arvaks, et leht on katki. Vanu andmeid prognoosiks ei panda.
+    let note = '';
+    if (isForecast() && !q) {
+      const prev = years.filter((y) => y < state.year && !forecastYears.has(y)).pop();
+      const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
+      const prevCount = prev ? flows.filter((f) => f.year === prev && types.includes(f.type)).length : 0;
+      if (prev && prevCount > all.length) {
+        note = `<li class="fl-note">${state.year}. aasta prognoosi kohta on tiimid andnud vähe vooge (${all.length}). `
+          + `${prev}. aasta vaates on kõik ${prevCount} voogu.`
+          + `<button type="button" data-year="${prev}">Vaata ${prev} →</button></li>`;
+      }
+    }
+    $('flows-list').innerHTML = note + (fl.length ? fl.map((f) => {
       const what = (f.type === 'material' ? `materjal${f.material ? ' · ' + esc(f.material) : ''}` : esc(f.product || FLOW_NAMES[f.type]))
         + (dataYearNote(f) ? ' · ' + dataYearNote(f) : '');
       const on = f === state.focus;
@@ -1165,7 +1178,7 @@
         + `<span class="t">${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}<small>${what}</small></span>`
         + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button>`
         + `</li>`;
-    }).join('') : `<li class="empty">${q ? 'Otsingule vastavaid vooge pole.' : 'Selle aasta vooandmeid veel pole.'}</li>`;
+    }).join('') : `<li class="empty">${q ? 'Otsingule vastavaid vooge pole.' : 'Selle aasta vooandmeid veel pole.'}</li>`);
     const on = $('flows-list').querySelector('.on');
     if (on) on.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
   }
@@ -1566,6 +1579,8 @@
     });
     // Voogude paneel: rida valib voo (joon + pop-up), "Tühista valik" eemaldab valiku
     $('flows-list').addEventListener('click', (ev) => {
+      const yb = ev.target.closest('button[data-year]'); // prognoosi märke "Vaata 2025 →"
+      if (yb) { state.year = Number(yb.dataset.year); applyFilters(); return; }
       const b = ev.target.closest('button[data-flow]');
       if (!b) return;
       const f = flows[+b.dataset.flow];

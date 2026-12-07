@@ -173,6 +173,9 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   alumine paneel max 58vh ja gloobus nihkub paneeli avamisel üles (`body.panel-open #globe`), kaamera ei nihuta
   enam laiuskraadi; voo valimisel kaamera telefonis 1,5× kaugemal; legend peidus, kui voogude nimekiri on lahti;
   voogude nool "›" ei paista Meist-lehel ega sissejuhatuses.
+- [x] **Prognoosiaasta märge** (7.12): 2026 kohta andsid tiimid ainult 5 voogu (4 pärispuu, 1 tehispuu). Voogude
+  paneeli ülaosas kollane märge "tiimid on andnud vähe vooge (N), 2025 vaates on kõik M voogu" + nupp "Vaata 2025 →"
+  (`.fl-note`, ainult kui eelmisel päris-aastal on rohkem vooge). Vanu vooge prognoosiks EI näidata (oleks väljamõeldud).
 ## Failid
 - `index.html` (struktuur + SVG-ikoonid), `style.css` (kujundus, animatsioonid), `app.js` (loogika), `snow.js` (lumi)
 - `data/` – CSV-d, GeoJSON, SCHEMA.md; `sisu/meist.html` – Meist-lehe tekst
