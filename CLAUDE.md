@@ -19,6 +19,8 @@ Päris andmed tulevad tiimidelt hiljem, praegu on kõik testandmed (`source` = "
 - **Riike seotakse välja `ADM0_A3` kaudu, MITTE `ISO_A3`** (ISO_A3 on nt Prantsusmaal ja Norras "-99").
 - Testimiseks kohalik server (`npx serve`), sest `file://` pealt CSV-d ei laadi.
 - GitHub Pages: failid peavad töötama ka alamteelt, kasuta suhtelisi teid (`data/...`).
+- **Vahemälu:** `index.html`-is on `style.css`, `app.js`, `snow.js` lingid kujul `?v=KUUPÄEV+täht`. **Muuda versiooni iga
+  CSS/JS muudatusega**, muidu võib brauser võtta uue HTML-i koos vana CSS-iga (Pages hoiab faile 10 min vahemälus).
 
 ## Andmed (kaust data/)
 Andmeid **ei kirjutata kunagi koodi sisse**, kõik loetakse CSV-dest. Põhjalik seletus: `data/SCHEMA.md`.
