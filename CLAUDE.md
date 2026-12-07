@@ -137,7 +137,7 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid
   (Saadab → / ← Saab), "Rohkem infot" all elanikud ja tähistajad.
-- [x] Meist: mustandtekst (projekt, vaated, tiimid); tiimi nimed tuleb lisada.
+- [x] Meist: mustandtekst (projekt, vaated, tiimid). "Tiim" osa eemaldati 7.12 kasutaja soovil.
 - [ ] Exceli põhi (`Joulupuude_globaalne_andmepohi.xlsx`, iga tiim teeb koopia) → andmed sisestatakse käsitsi CSV-desse hiljem.
 - [ ] GitHub Pages avaldamine (joulupuud.ee), pildid, esitluse läbiproov.
 - TODO: fondid ja CDN-teegid repo sisse (offline-esitluseks, vajab luba allalaadimiseks).
