@@ -67,7 +67,9 @@ accuracy, logistics`. Excel → CSV vastavus on `data/SCHEMA.md` lõpus ("Exceli
 
 Kõik väljad peale kohustuslike võivad olla tühjad. Kohustuslikud: countries `iso3`, `year`;
 flows `from_iso3`, `to_iso3`, `year`, `tree_type`; places `name`, `place_type`, `iso3`, `lat`, `lng`;
-facts `iso3`, `fact`. Puuduv väärtus kuvatakse lehel kui "andmed puuduvad".
+facts `iso3`, `fact`. **Puuduva väärtusega rida lehel ei näidata** (7.12 kasutaja soov: `statHtml`/`textStat` tagastavad
+tühja, "Rohkem infot" ainult olemasolevate ridadega, allika rida ainult kui allikas on, tühi `.stats` kast eemaldatakse `openPanel`-is).
+Ainult legendis jääb "andmed puuduvad" värv (beež riik gloobusel).
 
 **Tiimid on regioonid** (Eesti, Euroopa I/II, Lähis-Ida, Aafrika, Aasia, Austraalia + Okeaania, USA,
 Kanada + Mehhiko, Lõuna-Ameerika + Kariibid), iga tiim katab mitu riiki. Tähtaeg: tiimid koguvad

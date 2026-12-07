@@ -458,9 +458,9 @@
 
   function showFlowTip(d) {
     const tip = $('tip');
-    const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
+    const vol = d.volume !== null ? ` · ${fmt(d.volume)} ${esc(d.unit)}` : '';
     tip.innerHTML = `<b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b>`
-      + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''} · ${vol}`
+      + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''}${vol}`
       + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}${d.dataYear !== d.year ? ' · andmed ' + d.dataYear : ''}<br><i>Klõpsa, et näha rohkem</i>`;
     tip.hidden = false;
   }
@@ -527,7 +527,7 @@
       .polygonLabel((f) => {
         const iso = f.properties.ADM0_A3;
         const v = valueFor(rowOf(iso), state.tint);
-        return `<div class="gtip"><b>${esc(nameOf(iso))}</b><br>${v !== null ? fmt(v) + ' puud' : MISSING}</div>`;
+        return `<div class="gtip"><b>${esc(nameOf(iso))}</b>${v !== null ? '<br>' + fmt(v) + ' puud' : ''}</div>`;
       })
       .onPolygonHover((f) => {
         state.hover = f ? f.properties.ADM0_A3 : null;
@@ -741,7 +741,7 @@
     const tip = $('tip');
     if (d.kind === 'pin') {
       const v = valueFor(rowOf(d.iso), state.tint);
-      tip.innerHTML = `<b>${esc(nameOf(d.iso))}</b><br>${v !== null ? fmt(v) + ' puud' : MISSING}`;
+      tip.innerHTML = `<b>${esc(nameOf(d.iso))}</b>${v !== null ? '<br>' + fmt(v) + ' puud' : ''}`;
     } else {
       const p = d.place;
       tip.innerHTML = `<b>${esc(p.name)}</b><br>${PLACES[p.type].name}`
@@ -832,6 +832,8 @@
     const panel = $('panel');
     panel.classList.remove('closing');
     $('panel-body').innerHTML = html;
+    // Kui kõik read jäid andmete puudumise tõttu ära, ei näidata ka tühja kasti
+    $('panel-body').querySelectorAll('.stats').forEach((el) => { if (!el.children.length) el.remove(); });
     panel.scrollTop = 0;
     // Animatsioon algusest (kui paneel juba lahti oli)
     if (!panel.hidden) {
@@ -895,13 +897,10 @@
   // icon: 'live' (roheline kuusk) või 'art' (punakas kunstkuusk) puude arvu ridadel
   const statHtml = (label, value, unit = ' tk', icon = '') => {
     const k = `<span class="stat-k">${icon ? `<svg class="tree-ico ${icon}" viewBox="0 0 32 40" aria-hidden="true"><use href="#ico-tree"/></svg>` : ''}${esc(label)}</span>`;
-    if (value === null || value === undefined) {
-      return `<div class="stat">${k}<span class="stat-v missing">${MISSING}</span></div>`;
-    }
+    if (value === null || value === undefined) return ''; // puuduvat rida ei näidata
     return `<div class="stat">${k}`
       + `<span class="stat-v" data-count="${value}" data-suffix="${esc(unit)}">0</span></div>`;
   };
-  const textOr = (s) => (s ? esc(s) : `<span class="missing-txt">${MISSING}</span>`);
   const yearLabel = () => `${state.year}${isForecast() ? ' · prognoos' : ''}`;
   // Kui voo andmed on vanemast aastast kui vaade, öeldakse see välja (nt "andmed 2022")
   const dataYearNote = (f) => (f.dataYear !== f.year ? `andmed ${f.dataYear}` : '');
@@ -969,7 +968,7 @@
       ? found.map((r) => {
           const v = valueFor(rows[r.iso] || null, state.tint);
           return `<li><button type="button" data-iso="${esc(r.iso)}"><span class="n"></span><span>${esc(r.name)}</span>`
-            + `<span class="v${v === null ? ' missing-txt' : ''}">${v === null ? MISSING : fmt(v)}</span></button></li>`;
+            + `<span class="v">${v === null ? '' : fmt(v)}</span></button></li>`;
         }).join('')
       : `<li class="missing-txt">Sellist riiki ei leitud.</li>`;
   }
@@ -1042,18 +1041,20 @@
     const img = withImg && withImg.image;
     const credit = withImg ? withImg.credit : '';
 
-    const more = `
+    // "Rohkem infot": ainult read, mille kohta on andmed; kui ühtegi pole, jääb kogu osa ära
+    const moreRows = [
+      ['Elanikke', row && row.population !== null ? fmt(row.population) : ''],
+      ['Jõulude tähistajaid', row && row.celebrants !== null ? fmt(row.celebrants) : ''],
+      ['Levinuim jõulupuu', row && row.species ? esc(row.species) : ''],
+    ].filter((r) => r[1]);
+    const more = moreRows.length ? `
       <details class="more">
         <summary>Rohkem infot</summary>
         <div class="more-body">
           <h4>Riik</h4>
-          <dl>
-            <dt>Elanikke</dt><dd>${row && row.population !== null ? fmt(row.population) : textOr('')}</dd>
-            <dt>Jõulude tähistajaid</dt><dd>${row && row.celebrants !== null ? fmt(row.celebrants) : textOr('')}</dd>
-            <dt>Levinuim jõulupuu</dt><dd>${textOr(row && row.species)}</dd>
-          </dl>
+          <dl>${moreRows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
         </div>
-      </details>`;
+      </details>` : '';
 
     const sourceBits = [];
     if (row && row.source) sourceBits.push(sourceHtml(row.source));
@@ -1066,10 +1067,9 @@
       ${speciesHtml(row && row.species)}
       ${img ? `<figure class="p-photo"><img src="${esc(img)}" alt="${esc(nameOf(iso))}" loading="lazy" onerror="this.parentElement.remove()">${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>` : ''}
       ${factTexts.length
-        ? `<ul class="facts">${factTexts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
-        : `<p class="p-hint">Fakte selle riigi kohta veel pole.</p>`}
+        ? `<ul class="facts">${factTexts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${more}
-      <p class="p-source">Allikas: ${sourceBits.length ? sourceBits.join(' · ') : MISSING}</p>`;
+      ${sourceBits.length ? `<p class="p-source">Allikas: ${sourceBits.join(' · ')}</p>` : ''}`;
   }
 
   function selectCountry(iso) {
@@ -1221,7 +1221,7 @@
       ${[d.logistics, d.note].filter(Boolean).length
         ? `<ul class="facts">${[d.logistics, d.note].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${chainStepsHtml(d.chain)}
-      <p class="p-source">Allikas: ${sourceHtml(d.source)}</p>`);
+      ${d.source ? `<p class="p-source">Allikas: ${sourceHtml(d.source)}</p>` : ''}`);
   }
 
   // Tunneb tekstist ära puuliigid (liigid.csv märksõnad), kuni 4 tükki teksti järjekorras.
@@ -1258,8 +1258,8 @@
       </div>`;
   }
 
-  const textStat = (k, v) =>
-    `<div class="stat"><span class="stat-k">${esc(k)}</span><span class="stat-v small">${v ? esc(v) : `<span class="missing-txt">${MISSING}</span>`}</span></div>`;
+  const textStat = (k, v) => (v
+    ? `<div class="stat"><span class="stat-k">${esc(k)}</span><span class="stat-v small">${esc(v)}</span></div>` : '');
 
   // Tarneahela etapid järjekorras (routes.csv), nt farm → jaotuskeskus → sadam → pood
   function chainStepsHtml(chain, activeLeg) {
@@ -1294,7 +1294,7 @@
       ${chain ? chainStepsHtml(chain, leg)
         : `<p class="p-hint">${esc(leg.fromName)} → ${esc(leg.toName)} · ${esc(leg.transport)}</p>`}
       <p class="p-hint">Katkendjoon tähendab, et tegelik marsruut pole teada ja joon näitab ainult suunda.</p>
-      <p class="p-source">Allikas: ${sourceHtml(leg.source)}</p>`);
+      ${leg.source ? `<p class="p-source">Allikas: ${sourceHtml(leg.source)}</p>` : ''}`);
   }
 
   function openPlace(p) {
@@ -1308,10 +1308,10 @@
       <div class="stats">
         ${statHtml(p.type === 'farm' ? 'Kasvatatakse aastas' : 'Toodetakse aastas', p.volume, p.unit ? ' ' + p.unit : '')}
         <div class="stat"><span class="stat-k">Riik</span><span class="stat-v">${esc(nameOf(p.iso))}</span></div>
-        <div class="stat"><span class="stat-k">${p.type === 'farm' ? 'Puuliik' : 'Toode'}</span><span class="stat-v">${p.product ? esc(p.product) : `<span class="missing-txt">${MISSING}</span>`}</span></div>
+        ${p.product ? `<div class="stat"><span class="stat-k">${p.type === 'farm' ? 'Puuliik' : 'Toode'}</span><span class="stat-v">${esc(p.product)}</span></div>` : ''}
       </div>
       ${p.note ? `<ul class="facts"><li>${esc(p.note)}</li></ul>` : ''}
-      <p class="p-source">Allikas: ${[p.source ? sourceHtml(p.source) : '', esc(p.team)].filter(Boolean).join(' · ') || MISSING}</p>`);
+      ${p.source || p.team ? `<p class="p-source">Allikas: ${[p.source ? sourceHtml(p.source) : '', esc(p.team)].filter(Boolean).join(' · ')}</p>` : ''}`);
     flyTo(p.lat, p.lng, 1.5);
   }
 
