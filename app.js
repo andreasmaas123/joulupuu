@@ -188,7 +188,7 @@
     ]);
     if (!geo || !cRows) throw new Error('andmed');
 
-    features = geo.features;
+    features = geo.features.map(dropTinyIslands);
     for (const f of features) {
       const p = f.properties;
       const iso = p.ADM0_A3;
@@ -451,6 +451,25 @@
   }
   const pinEls = {}; // iso -> praegune pini element
 
+  // Kiirus: 50m kaardil on ~1600 eraldi saart/tükki ja globe.gl joonistab igaüht eraldi
+  // (6000+ joonistuskäsku kaadris → gloobus hakkis, ~14 kaadrit/s). Jätame ära riikide
+  // pisisaared (alla ~0,3 ruutkraadi ≈ 3000 km²). Iga riigi suurim osa jääb alati alles,
+  // nii et ükski riik (ka väike saareriik) ei kao. Eestil jäävad kõik saared alles.
+  const MIN_ISLAND = 0.3, KEEP_ALL_PARTS = ['EST'];
+  function ringArea(r) {
+    let a = 0;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]);
+    return Math.abs(a / 2);
+  }
+  function dropTinyIslands(f) {
+    const g = f.geometry;
+    if (!g || g.type !== 'MultiPolygon' || KEEP_ALL_PARTS.includes(f.properties.ADM0_A3)) return f;
+    const parts = g.coordinates.map((p) => ({ p, a: ringArea(p[0]) }));
+    const max = Math.max(...parts.map((x) => x.a));
+    const keep = parts.filter((x) => x.a === max || x.a >= MIN_ISLAND).map((x) => x.p);
+    return { ...f, geometry: { type: 'MultiPolygon', coordinates: keep } };
+  }
+
   function setupGlobe() {
     globe = Globe({ animateIn: false })($('globe'))
       .backgroundColor('rgba(0,0,0,0)')
@@ -463,9 +482,8 @@
       .polygonStrokeColor(() => 'rgba(80, 95, 85, 0.3)')
       .polygonAltitude((f) => {
         const iso = f.properties.ADM0_A3;
-        if (iso === state.selected) return 0.025;
-        if (iso === state.hover) return 0.015;
-        return 0.006;
+        // Hiire all ainult värv muutub (kõrguse muutus ehitaks riigi kuju uuesti → hakib)
+        return iso === state.selected ? 0.025 : 0.006;
       })
       .polygonsTransitionDuration(350)
       .polygonLabel((f) => {
@@ -476,7 +494,7 @@
       .onPolygonHover((f) => {
         state.hover = f ? f.properties.ADM0_A3 : null;
         $('globe').style.cursor = f ? 'pointer' : '';
-        refreshPolygons();
+        globe.polygonCapColor(capColor); // ainult värv, kõrgus jääb samaks
       })
       .onPolygonClick((f, ev) => {
         hitObject = true;

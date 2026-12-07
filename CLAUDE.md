@@ -16,6 +16,9 @@ Päris andmed tulevad tiimidelt hiljem, praegu on kõik testandmed (`source` = "
 - `globe.gl` (CDN) ja `papaparse` (CDN) CSV lugemiseks.
 - Riigipiirid: Natural Earth GeoJSON (`data/world.geojson`, **50m** admin_0_countries, et väikeriigid oleks näha;
   alles ainult omadused ADM0_A3, NAME, ISO_A2_EH, LABEL_X, LABEL_Y ja koordinaadid 3 komakohaga).
+  **Kiirus:** globe.gl joonistab iga saare eraldi; 50m kaardi ~1600 tükki tegid gloobuse hakkivaks (14 kaadrit/s).
+  `dropTinyIslands()` jätab laadimisel ära pisisaared alla 0,3 ruutkraadi (suurim osa jääb alati, Eesti kõik
+  saared jäävad) → ~50 kaadrit/s. Hiire all muutub riigil ainult värv, mitte kõrgus (kõrguse muutus ehitab kuju uuesti).
 - **Riike seotakse välja `ADM0_A3` kaudu, MITTE `ISO_A3`** (ISO_A3 on nt Prantsusmaal ja Norras "-99").
 - Testimiseks kohalik server (`npx serve`), sest `file://` pealt CSV-d ei laadi.
 - GitHub Pages: failid peavad töötama ka alamteelt, kasuta suhtelisi teid (`data/...`).
