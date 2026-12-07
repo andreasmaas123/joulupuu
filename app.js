@@ -163,6 +163,7 @@
     try { return new Intl.DisplayNames(['et'], { type: 'region' }); } catch (e) { return null; }
   })();
   const nameOf = (iso) => namesFromCsv[iso] || featureName[iso] || iso;
+  const englishName = {}; // iso -> ingliskeelne nimi kaardifailist (otsing leiab ka "Germany")
   const rowOf = (iso, y = state.year) => (byYear[y] && byYear[y][iso]) || null;
   const isForecast = (y = state.year) => forecastYears.has(y);
 
@@ -202,6 +203,7 @@
       const a2 = p.ISO_A2_EH && p.ISO_A2_EH !== '-99' ? p.ISO_A2_EH : null;
       if (a2 && regionNames) { try { nm = regionNames.of(a2); } catch (e) { nm = null; } }
       featureName[iso] = nm && nm !== a2 ? nm : p.NAME;
+      englishName[iso] = p.NAME || '';
     }
 
     // countries.csv – aastafiltri aastad tulevad ainult siit (vood ja punktid ei lisa aastaid,
@@ -865,9 +867,51 @@
     return `
       <p class="p-kicker">${esc(yearLabel())}</p>
       <h2 class="p-title">Vali riik</h2>
-      <p class="p-hint">Klõpsa gloobusel riigil, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
-      <p class="label">Enim puid · ${esc(TINTS[state.tint].name.toLowerCase())}</p>
-      ${rank}`;
+      <div class="c-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="country-search" type="search" placeholder="Kirjuta riigi nimi, nt Eesti" aria-label="Otsi riiki" autocomplete="off">
+      </div>
+      <ol id="country-results" class="rank c-results" hidden></ol>
+      <div id="country-rank">
+        <p class="p-hint">Või klõpsa gloobusel riigil.</p>
+        <p class="label">Enim puid · ${esc(TINTS[state.tint].name.toLowerCase())}</p>
+        ${rank}
+      </div>`;
+  }
+
+  // Riigi otsing "Vali riik" paneelis: nimi eesti või inglise keeles või kood, tõstu- ja täpitundetu.
+  // Kõigepealt riigid, mille nimi algab otsitavaga, siis need, kus mõni sõna algab, siis muud vasted.
+  function countryMatches(q) {
+    const n = norm(q).trim();
+    if (!n) return [];
+    const out = [];
+    for (const iso of Object.keys(centers)) {
+      const et = norm(nameOf(iso)), en = norm(englishName[iso]);
+      let score = null;
+      if (et.startsWith(n) || en.startsWith(n) || norm(iso) === n) score = 0;
+      else if ([...et.split(/[\s-]+/), ...en.split(/[\s-]+/)].some((w) => w.startsWith(n))) score = 1;
+      else if (et.includes(n) || en.includes(n)) score = 2;
+      if (score !== null) out.push({ iso, score, name: nameOf(iso) });
+    }
+    out.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, 'et'));
+    return out.slice(0, 8);
+  }
+
+  function renderCountryResults() {
+    const input = $('country-search'), box = $('country-results');
+    if (!input || !box) return;
+    const q = input.value;
+    const found = countryMatches(q);
+    box.hidden = !q.trim();
+    $('country-rank').hidden = !!q.trim();
+    const rows = byYear[state.year] || {};
+    box.innerHTML = found.length
+      ? found.map((r) => {
+          const v = valueFor(rows[r.iso] || null, state.tint);
+          return `<li><button type="button" data-iso="${esc(r.iso)}"><span class="n"></span><span>${esc(r.name)}</span>`
+            + `<span class="v${v === null ? ' missing-txt' : ''}">${v === null ? MISSING : fmt(v)}</span></button></li>`;
+        }).join('')
+      : `<li class="missing-txt">Sellist riiki ei leitud.</li>`;
   }
 
   // Ekspordi ja impordi summa (ainult tükkides) valitud aastal
@@ -1430,7 +1474,20 @@
     document.querySelector('#nav a[data-route="home"]').addEventListener('click', () => {
       if (state.route.key === 'home') enterIntro();
     });
-    $('plus').addEventListener('click', () => openPanel(overviewHtml()));
+    $('plus').addEventListener('click', () => {
+      openPanel(overviewHtml());
+      const input = $('country-search');
+      if (input) input.focus({ preventScroll: true });
+    });
+    // "Vali riik" otsing: tulemused kirjutamise ajal, Enter valib esimese
+    $('panel-body').addEventListener('input', (ev) => {
+      if (ev.target.id === 'country-search') renderCountryResults();
+    });
+    $('panel-body').addEventListener('keydown', (ev) => {
+      if (ev.target.id !== 'country-search' || ev.key !== 'Enter') return;
+      const first = $('country-results').querySelector('button[data-iso]');
+      if (first) { ev.preventDefault(); selectCountry(first.dataset.iso); }
+    });
     $('view-head').addEventListener('click', () => {
       if ($('view-head').classList.contains('mini')) expandHead(false); else collapseHead();
     });

@@ -393,7 +393,29 @@ body.chain-view #test-note { display: none; }
   background: var(--accent);
   border-color: transparent;
 }
-.fab-plus:hover { transform: translateY(-2px) rotate(90deg); }
+.fab-plus:hover { transform: translateY(-2px); }
+/* "Otsi riiki" nupp: ikoon + silt (mobiilis ainult ikoon) */
+#plus { width: auto; display: flex; align-items: center; gap: 8px; padding: 0 22px 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+
+/* Riigi otsing "Vali riik" paneelis */
+.c-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  padding: 0 14px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 999px;
+  color: var(--muted);
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.c-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.c-search svg { flex: none; }
+#country-search { flex: 1; min-width: 0; padding: 11px 0; border: 0; outline: 0; font: inherit; font-size: 15px; color: var(--text); background: transparent; }
+.c-results { margin-bottom: 6px; }
+.c-results .v.missing-txt { font-weight: 400; font-size: 12px; }
+.c-results > li.missing-txt { padding: 9px 10px; font-size: 14px; }
 
 .fab-plus, #filter, #legend { transition: opacity .8s var(--ease) .5s, transform .9s var(--ease) .5s; }
 body.intro .fab-plus,
@@ -880,6 +902,8 @@ body.about #view-head { display: none; }
   #view-sum b { font-size: 22px; }
   #filter { left: 16px; bottom: 16px; }
   .fab-plus { right: 16px; bottom: 16px; }
+  #plus { width: 52px; padding: 0; justify-content: center; }
+  #plus span { display: none; }
   #legend { left: 80px; right: 80px; bottom: 16px; min-width: 0; }
   #filter-panel { width: calc(100vw - 32px); }
   #flows { top: auto; left: 16px; right: 16px; bottom: 84px; width: auto; max-height: 30vh; }

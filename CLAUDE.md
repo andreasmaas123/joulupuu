@@ -102,7 +102,9 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   klõps ribal avab/sulgeb (kasutaja: kaart jäi kasutamisel ette).
 - [x] Riigile/pinile klõps → paneel paremal (mobiilis alt): nimi, numbrid jooksevad nullist, pilt, faktid,
   "Rohkem infot" (kasvatus, trend, tootmine, materjal, jalajälg, utiliseerimine), allikas. Kaamera lendab riigile.
-- [x] "+" all paremal → "Vali riik" + edetabel (top 8, klikitav).
+- [x] **"Otsi riiki"** nupp all paremal (`#plus`, oli "+"; mobiilis ainult luup) → paneel "Vali riik": otsinguväli
+  (`#country-search`, `countryMatches()`: eesti/inglise nimi või kood, tõstu- ja täpitundetu, Enter valib esimese)
+  + edetabel (top 8, klikitav), mis peitub kirjutamise ajal.
 - [x] Filter all vasakul: aasta (prognoosiaasta "· prognoos") ja puutüüp. Prognoosiaastal kuldne "PROGNOOS" märk.
 - [x] Tarneahela vaated: liikuvad kaared (elus roheline, kunst punane, materjal kuldne; paksus = maht;
   prognoosiaastal punktiir), pulseerivad rõngad ekspordiriikides, farmid (3 kuuske) / tehased (jõulumaja),
@@ -125,7 +127,7 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   kaare keskele (kaugus pikkuse järgi), üksikasjad avanevad sama rea all (`flowDetailHtml()`), parem paneel
   jääb kinni. "Näita kõiki" / sama rea uuesti klõps → `clearFocus()`. Ka gloobusel kaarele ja riigipaneeli
   "Saadab/Saab" ridadele klõps → `focusFlow`. Tarneahela vaates on gloobus CSS-iga 150 px paremale nihutatud
-  (`body.chain-view #globe`), et paneel seda ei kataks. "+" näitab ka seal riikide edetabelit.
+  (`body.chain-view #globe`), et paneel seda ei kataks. "Otsi riiki" töötab ka seal.
   **Vajutus paneelist väljapoole** (ka gloobuse keeramise algus; erand: vajutus joone lähedal valib voo) → paneel libiseb vasakule kinni
   (`body.flows-closed`, `setFlowsOpen()`), servale jääb nool "›" (`#flows-tab`) tagasi toomiseks; kinni olles
   liigub gloobus keskele. Voo valimine või uude tarneahela vaatesse minek avab paneeli uuesti.
