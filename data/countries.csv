@@ -1,4 +1,6 @@
 iso3,country_et,year,is_forecast,live_trees,artificial_trees,main_species,live_growing_process,live_trend,artificial_production,artificial_material,artificial_footprint,artificial_disposal,top_fact,image_url,source,team,population,celebrants
+AFG,Afganistan,2025,false,1050,19950,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+AFG,Afganistan,2026,true,881,21148,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ALB,Albaania,2025,false,15000,110000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ALB,Albaania,2026,true,15000,114000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 DZA,Alžeeria,2025,false,1400,5700,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,47435312,142000
@@ -15,20 +17,30 @@ ARE,Araabia ühendemiraadid,2025,false,20000,100000,Tehiskuusk,,,,,,,,,RIIKIDE-A
 ARE,Araabia ühendemiraadid,2026,true,30000,120000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ARG,Argentina,2025,false,410000,7860000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 ARG,Argentina,2026,true,410000,7890000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
+ARM,Armeenia,2025,false,247500,202500,Päris kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+ARM,Armeenia,2026,true,254907,217143,Päris kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+AZE,Aserbaidžaan,2025,false,416000,624000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+AZE,Aserbaidžaan,2026,true,425474,665486,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 AUS,Austraalia,2025,false,,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,27614411,12122700
 AUS,Austraalia,2026,true,,1056000,"Päris jõulupuud: Monterey mänd (Pinus radiata) jõulupuufarmidest, nt NSW mägismaal; kunstkuused (import peamiselt Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,27614411,12122700
-AUT,Austria,2025,false,,,Viini Rathausplatzi jõulupuu,,,,,,,,,,Tiim Euroopa I,9228795,6116904
+AUT,Austria,2025,false,2800000,420000,Viini Rathausplatzi jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,6116904
+AUT,Austria,2026,true,2823800,428400,Viini Rathausplatzi jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,6116904
 BHS,Bahama,2025,false,4000,92500,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BHS,Bahama,2026,true,4024,93100,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BHR,Bahrein,2025,false,10,25000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BHR,Bahrein,2026,true,,30000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+BGD,Bangladesh,2025,false,35000,315000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+BGD,Bangladesh,2026,true,33043,334107,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BRB,Barbados,2025,false,8200,46200,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BRB,Barbados,2026,true,8000,46400,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PLW,Belau (Palau),2025,false,0,10,"Kunstkuused (import Hiinast ja USA-st); suured avalikud puud (Kapitooliumi hiiglaslik jõulupuu, Ernguuli park Kororis); koolide jõulupuud taaskasutatud materjalist",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,17663,15330
 PLW,Belau (Palau),2026,true,0,10,"Kunstkuused (import Hiinast ja USA-st); suured avalikud puud (Kapitooliumi hiiglaslik jõulupuu, Ernguuli park Kororis); koolide jõulupuud taaskasutatud materjalist",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,17663,15330
-BEL,Belgia,2025,false,,,Brüsseli Grand Placei jõulupuu,,,,,,,,,,Tiim Euroopa I,11955308,7675309
+BEL,Belgia,2025,false,1800000,400000,Brüsseli Grand Placei jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,11955308,7675309
+BEL,Belgia,2026,true,1814000,408000,Brüsseli Grand Placei jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,11955308,7675309
 BEN,Benin,2025,false,79000,320000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,14814460,7881000
 BEN,Benin,2026,true,81000,320000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,14814460,7881000
+BTN,Bhutan,2025,false,120,2280,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+BTN,Bhutan,2026,true,101,2417,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BOL,Boliivia,2025,false,45000,300000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BOL,Boliivia,2026,true,45000,310000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BIH,Bosnia ja Hertsegoviina,2025,false,220000,330000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -37,6 +49,8 @@ BWA,Botswana,2025,false,21000,84000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-A
 BWA,Botswana,2026,true,21000,86000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2562122,2109000
 BRA,Brasiilia,2025,false,515000,33810000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BRA,Brasiilia,2026,true,507000,33956000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+BRN,Brunei,2025,false,450,8550,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+BRN,Brunei,2026,true,378,9063,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BGR,Bulgaaria,2025,false,940000,1420000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BGR,Bulgaaria,2026,true,920000,1430000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 BFA,Burkina Faso,2025,false,67000,270000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,24074580,6741000
@@ -71,6 +85,8 @@ ETH,Etioopia,2025,false,830000,3300000,Mänd; linnades on kunstpuud selle suures
 ETH,Etioopia,2026,true,860000,3400000,Mänd; linnades on kunstpuud selle suures osas asendanud (A17),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,135472051,83451000
 FJI,Fidži,2025,false,0,7800,"Kunstkuused (import Hiinast ja Hongkongist); kuurortides puud taaskasutatud plastpudelitest, triivpuidust ja kookospähklitest",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,933154,601000
 FJI,Fidži,2026,true,0,7800,"Kunstkuused (import Hiinast ja Hongkongist); kuurortides puud taaskasutatud plastpudelitest, triivpuidust ja kookospähklitest",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,933154,601000
+PHL,Filipiinid,2025,false,1840000,21160000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+PHL,Filipiinid,2026,true,1688890,22438110,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GAB,Gabon,2025,false,22000,87000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2593130,2170000
 GAB,Gabon,2026,true,22000,89000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2593130,2170000
 GMB,Gambia,2025,false,820,3300,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2822093,82000
@@ -79,6 +95,8 @@ GHA,Ghana,2025,false,250000,1000000,Palmid ja igihaljad taimed (A11),,,,,,,,,RII
 GHA,Ghana,2026,true,250000,1000000,Palmid ja igihaljad taimed (A11),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,35064272,25001000
 GRD,Grenada,2025,false,900,16700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GRD,Grenada,2026,true,900,16800,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+GEO,Gruusia,2025,false,66600,377400,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+GEO,Gruusia,2026,true,65206,400550,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GIN,Guinea,2025,false,18000,71000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,15099727,1767000
 GIN,Guinea,2026,true,18000,72000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,15099727,1767000
 GNB,Guinea-Bissau,2025,false,4900,20000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2249515,488000
@@ -87,34 +105,48 @@ GUY,Guyana,2025,false,2000,129400,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 GUY,Guyana,2026,true,2020,130700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 HTI,Haiti,2025,false,110000,441000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 HTI,Haiti,2026,true,111000,446000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
-CHN,Hiina,2025,false,500000,200000000,,,Tootmine on koondunud Yiwu piirkonda.,180000000,"PVC, PE, teras",Tehastes kulub palju energiat PVC valmistamisele.,,Hiina toodab suurema osa maailma kunstjõulupuudest.,,TESTANDMED,Tiim Aasia,1410000000,
-CHN,Hiina,2026,true,520000,208000000,,,Tootmine on koondunud Yiwu piirkonda.,187200000,"PVC, PE, teras",Tehastes kulub palju energiat PVC valmistamisele.,,Hiina toodab suurema osa maailma kunstjõulupuudest.,,TESTANDMED,Tiim Aasia,1410000000,
+CHN,Hiina,2025,false,169200,16750800,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+CHN,Hiina,2026,true,177322,17554838,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ESP,Hispaania,2025,false,1750000,12000000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ESP,Hispaania,2026,true,1750000,12500000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 NLD,Holland,2025,false,2350000,400000,Nordmanni nulg,,,,,,,,,RIIKIDE-ANDMED,,,
 NLD,Holland,2026,true,2375000,405000,Nordmanni nulg,,,,,,,,,RIIKIDE-ANDMED,,,
-HRV,Horvaatia,2025,false,,,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,9228795,3519496
-IRL,Iirimaa,2025,false,,,Dublini Grafton Streeti jõulupuu,,,,,,,,,,Tiim Euroopa I,5511056,5070172
+HRV,Horvaatia,2025,false,400000,100000,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,3519496
+HRV,Horvaatia,2026,true,403000,102000,Zagrebi Ban Jelačići väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,9228795,3519496
+TLS,Ida-Timor,2025,false,14000,42000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TLS,Ida-Timor,2026,true,14099,44645,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IRL,Iirimaa,2025,false,450000,90000,Dublini Grafton Streeti jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,5511056,5070172
+IRL,Iirimaa,2026,true,453600,91800,Dublini Grafton Streeti jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,5511056,5070172
 ISR,Iisrael,2025,false,15000,67000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ISR,Iisrael,2026,true,15500,70000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IND,India,2025,false,580000,5220000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IND,India,2026,true,548100,5541900,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IDN,Indoneesia,2025,false,495250,6579750,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IDN,Indoneesia,2026,true,445300,6976375,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 IRQ,Iraak,2025,false,50,45000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 IRQ,Iraak,2026,true,50,50000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
-IRN,Iraan,2025,false,,,,,,,,,,,,RIIKIDE-ANDMED,,,
-IRN,Iraan,2026,true,,,,,,,,,,,,RIIKIDE-ANDMED,,,
+IRN,Iraan,2025,false,27300,245700,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+IRN,Iraan,2026,true,25774,260603,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ISL,Island,2025,false,42000,85000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ISL,Island,2026,true,42000,87000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ITA,Itaalia,2025,false,3400000,4500000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ITA,Itaalia,2026,true,3400000,4500000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+JPN,Jaapan,2025,false,738000,14022000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+JPN,Jaapan,2026,true,619330,14863910,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 JAM,Jamaica,2025,false,77000,437000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 JAM,Jamaica,2026,true,77000,437000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
-YEM,Jeemen,2025,false,0,,,,,,,,,,,RIIKIDE-ANDMED,,,
-YEM,Jeemen,2026,true,0,,,,,,,,,,,RIIKIDE-ANDMED,,,
+YEM,Jeemen,2025,false,1750,33250,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+YEM,Jeemen,2026,true,1469,35246,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 JOR,Jordaania,2025,false,100,40000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 JOR,Jordaania,2026,true,100,42000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KHM,Kambodža,2025,false,14080,126720,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KHM,Kambodža,2026,true,13293,134406,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 CMR,Kamerun,2025,false,210000,830000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,29879337,20856000
 CMR,Kamerun,2026,true,210000,860000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,29879337,20856000
 CAN,Kanada,2025,false,1900000,10160000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 CAN,Kanada,2026,true,1920000,10240000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KAZ,Kasahstan,2025,false,1030000,3090000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KAZ,Kasahstan,2026,true,1037251,3284629,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 QAT,Katar,2025,false,10,40000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 QAT,Katar,2026,true,10,45000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 KEN,Keenia,2025,false,490000,2000000,Küpress (A07),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,57532493,49305000
@@ -135,8 +167,12 @@ CUB,Kuuba,2025,false,,1263700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 CUB,Kuuba,2026,true,,1232100,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 KWT,Kuveit,2025,false,10,60000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 KWT,Kuveit,2026,true,,65000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KGZ,Kõrgõzstan,2025,false,594000,486000,Päris kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KGZ,Kõrgõzstan,2026,true,611777,521143,Päris kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 CYP,Küpros,2025,false,2000,25000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 CYP,Küpros,2026,true,2000,26000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+LAO,Laos,2025,false,7700,69300,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+LAO,Laos,2026,true,7270,73503,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LTU,Leedu,2025,false,580000,520000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LTU,Leedu,2026,true,570000,530000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LSO,Lesotho,2025,false,23000,92000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,2363325,2300000
@@ -149,20 +185,28 @@ LBN,Liibanon,2025,false,10000,150000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LBN,Liibanon,2026,true,12000,160000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LBY,Liibüa,2025,false,370,1500,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,7458555,37000
 LBY,Liibüa,2026,true,370,1500,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,7458555,37000
-LUX,Luksemburg,2025,false,,,Place d'Armes'i jõulupuu Luxembourgis,,,,,,,,,,Tiim Euroopa I,689189,485588
+LUX,Luksemburg,2025,false,120000,24000,Place d'Armes'i jõulupuu Luxembourgis,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,689189,485588
+LUX,Luksemburg,2026,true,120960,24480,Place d'Armes'i jõulupuu Luxembourgis,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,689189,485588
 LVA,Läti,2025,false,420000,280000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 LVA,Läti,2026,true,410000,290000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ZAF,Lõuna-Aafrika Vabariik,2025,false,550000,2200000,"Jõulukuusk (A11); spekboom (A08); GST hiidpuu Hartbeespoortis (ettevõtte sõnul Aafrika kõrgeim, A21)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,64747319,55229000
 ZAF,Lõuna-Aafrika Vabariik,2026,true,560000,2200000,"Jõulukuusk (A11); spekboom (A08); GST hiidpuu Hartbeespoortis (ettevõtte sõnul Aafrika kõrgeim, A21)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,64747319,55229000
+KOR,Lõuna-Korea,2025,false,387750,7367250,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+KOR,Lõuna-Korea,2026,true,325400,7809595,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SDS,Lõuna-Sudaan,2025,false,74000,290000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,12188788,7374000
 SDS,Lõuna-Sudaan,2026,true,75000,300000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,12188788,7374000
 MDG,Madagaskar,2025,false,240000,970000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,32740678,24294000
 MDG,Madagaskar,2026,true,250000,990000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,32740678,24294000
+MYS,Malaisia,2025,false,56160,645840,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+MYS,Malaisia,2026,true,51548,684850,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MWI,Malawi,2025,false,190000,780000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,22216120,19417000
 MWI,Malawi,2026,true,200000,800000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,22216120,19417000
+MDV,Maldiivid,2025,false,31,1529,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+MDV,Maldiivid,2026,true,16,1620,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MLI,Mali,2025,false,6500,26000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,25198821,655000
 MLI,Mali,2026,true,6700,27000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,25198821,655000
-MLT,Malta,2025,false,,,Valletta Freedom Square'i jõulupuu,,,,,,,,,,Tiim Euroopa I,553464,460334
+MLT,Malta,2025,false,15000,25000,Valletta Freedom Square'i jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,553464,460334
+MLT,Malta,2026,true,14900,25500,Valletta Freedom Square'i jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,553464,460334
 MAR,Maroko,2025,false,190,770,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,38430770,
 MAR,Maroko,2026,true,190,780,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,38430770,
 MHL,Marshalli Saared,2025,false,0,40,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,36282,35370
@@ -177,15 +221,22 @@ FSM,Mikroneesia Liiduriigid,2025,false,0,190,Kunstkuused ja kaunistused (import 
 FSM,Mikroneesia Liiduriigid,2026,true,0,190,Kunstkuused ja kaunistused (import Hiinast); jõulutulede süütamine presidendi kantselei juures Palikiris,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,113683,108200
 MDA,Moldova,2025,false,200000,650000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MDA,Moldova,2026,true,200000,675000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
-MCO,Monaco,2025,false,,,Monte Carlo Casino väljakul asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,38000,32680
+MCO,Monaco,2025,false,12000,5000,Monte Carlo Casino väljakul asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,38000,32680
+MCO,Monaco,2026,true,12070,5100,Monte Carlo Casino väljakul asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,38000,32680
+MNG,Mongoolia,2025,false,52500,297500,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+MNG,Mongoolia,2026,true,51401,315749,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MNE,Montenegro,2025,false,12000,35000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MNE,Montenegro,2026,true,12200,36300,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MOZ,Mosambiik,2025,false,220000,870000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,35631653,21842000
 MOZ,Mosambiik,2026,true,220000,900000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,35631653,21842000
+MMR,Myanmar,2025,false,136250,1226250,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+MMR,Myanmar,2026,true,128634,1300629,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 NAM,Namiibia,2025,false,28000,110000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,3092816,2799000
 NAM,Namiibia,2026,true,29000,110000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,3092816,2799000
 NRU,Nauru,2025,false,0,230,Kunstkuused ja kaunistused (import Hiinast),,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,12025,9500
 NRU,Nauru,2026,true,0,230,Kunstkuused ja kaunistused (import Hiinast),,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,12025,9500
+NPL,Nepal,2025,false,23760,213840,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+NPL,Nepal,2026,true,22432,226810,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 NGA,Nigeeria,2025,false,1000000,4100000,"Lagose 30 jala (u 9 m) kangastest jõulupuu, 2025 (A18)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,237527782,103087000
 NGA,Nigeeria,2026,true,1100000,4200000,"Lagose 30 jala (u 9 m) kangastest jõulupuu, 2025 (A18)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,237527782,103087000
 NER,Niger,2025,false,1700,6700,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,27917831,168000
@@ -196,6 +247,8 @@ OMN,Omaan,2025,false,,20000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 OMN,Omaan,2026,true,,25000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PNG,Paapua Uus-Guinea,2025,false,0,4900,"Kirikud ja kodud kaunistatakse värskete puude, sõnajalgade ja lilledega võsast; poodides plastkaunistused (import Singapurist ja Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,10762817,10676700
 PNG,Paapua Uus-Guinea,2026,true,0,4900,"Kirikud ja kodud kaunistatakse värskete puude, sõnajalgade ja lilledega võsast; poodides plastkaunistused (import Singapurist ja Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,10762817,10676700
+PAK,Pakistan,2025,false,150600,853400,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+PAK,Pakistan,2026,true,147447,905749,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PSX,Palestiina,2025,false,100,10000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PSX,Palestiina,2026,true,150,15000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PRY,Paraguay,2025,false,24000,777000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -208,6 +261,8 @@ PRT,Portugal,2025,false,110000,380000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 PRT,Portugal,2026,true,112000,395000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 FRA,Prantsusmaa,2025,false,4500000,510000,Nordmanni nulg,,,,,,,,,RIIKIDE-ANDMED,,,
 FRA,Prantsusmaa,2026,true,4500000,500000,Nordmanni nulg,,,,,,,,,RIIKIDE-ANDMED,,,
+PRK,Põhja-Korea,2025,false,655,12445,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+PRK,Põhja-Korea,2026,true,550,13192,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MKD,Põhja-Makedoonia,2025,false,25000,95000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 MKD,Põhja-Makedoonia,2026,true,25000,99000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SWE,Rootsi,2025,false,2900000,1100000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -224,7 +279,8 @@ LCA,Saint Lucia,2025,false,,895,Küpress,,,,,,,,,RIIKIDE-ANDMED,,,
 LCA,Saint Lucia,2026,true,,895,Küpress,,,,,,,,,RIIKIDE-ANDMED,,,
 VCT,Saint Vincent ja Grenadiinid,2025,false,51,254,,,,,,,,,,RIIKIDE-ANDMED,,,
 VCT,Saint Vincent ja Grenadiinid,2026,true,51,254,,,,,,,,,,RIIKIDE-ANDMED,,,
-DEU,Saksamaa,2025,false,,,"Dortmundi Hansaplatzi jõulupuu, Berliini jõulupuud",,,,,,,,,,Tiim Euroopa I,83491249,46048279
+DEU,Saksamaa,2025,false,24000000,3940000,"Dortmundi Hansaplatzi jõulupuu, Berliini jõulupuud",,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,83491249,46048279
+DEU,Saksamaa,2026,true,24200600,4018800,"Dortmundi Hansaplatzi jõulupuu, Berliini jõulupuud",,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,83491249,46048279
 ZMB,Sambia,2025,false,220000,860000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,21913874,21541000
 ZMB,Sambia,2026,true,220000,890000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,21913874,21541000
 WSM,Samoa,2025,false,0,1200,"Kunstkuused (import Hiinast, Hongkongist, USA-st, Uus-Meremaalt); kohalikud „Vaikse ookeani jõulupuud“ kookospalmi lehtedest (niu), kookospähkli kiust ja banjanipuu (pulu) juurtest",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,219306,214900
@@ -241,12 +297,18 @@ SRB,Serbia,2025,false,900000,1340000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SRB,Serbia,2026,true,870000,1360000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SLE,Sierra Leone,2025,false,17000,70000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,8819794,1746000
 SLE,Sierra Leone,2026,true,18000,71000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,8819794,1746000
+SGP,Singapur,2025,false,60000,540000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+SGP,Singapur,2026,true,56646,572754,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SVK,Slovakkia,2025,false,830000,670000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SVK,Slovakkia,2026,true,810000,690000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
-SVN,Sloveenia,2025,false,,,Ljubljana keskväljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,2138751,1379271
+SVN,Sloveenia,2025,false,450000,80000,Ljubljana keskväljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,2138751,1379271
+SVN,Sloveenia,2026,true,453700,81600,Ljubljana keskväljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,2138751,1379271
 SOM,Somaalia,2025,false,98,390,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,19654739,
 SOM,Somaalia,2026,true,100,410,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,19654739,
-FIN,Soome,2025,false,,,Helsingi Senati väljakul asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,5664010,4596435
+FIN,Soome,2025,false,1400000,467000,Helsingi Senati väljakul asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,5664010,4596435
+FIN,Soome,2026,true,1414000,471670,Helsingi Senati väljakul asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,5664010,4596435
+LKA,Sri Lanka,2025,false,132000,748000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+LKA,Sri Lanka,2026,true,129237,793883,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SDN,Sudaan,2025,false,2600,10000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,51662147,258000
 SDN,Sudaan,2026,true,2700,11000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,51662147,258000
 SUR,Suriname,2025,false,5000,35000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -255,7 +317,14 @@ STP,São Tomé ja Príncipe,2025,false,2000,8100,tehiskuusk (mudeli järgi),,,,,
 STP,São Tomé ja Príncipe,2026,true,2100,8300,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,240254,203000
 SYR,Süüria,2025,false,500,45000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 SYR,Süüria,2026,true,550,46000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
-DNK,Taani,2025,false,,,Kopenhaageni raekoja platsil asuv jõulupuu,,,,,,,,,,Tiim Euroopa I,6016030,5023375
+DNK,Taani,2025,false,1600000,320000,Kopenhaageni raekoja platsil asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,6016030,5023375
+DNK,Taani,2026,true,1606000,323200,Kopenhaageni raekoja platsil asuv jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,6016030,5023375
+TJK,Tadžikistan,2025,false,286200,349800,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TJK,Tadžikistan,2026,true,293552,373612,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+THA,Tai,2025,false,53775,1021725,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+THA,Tai,2026,true,45128,1083072,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TWN,Taiwan,2025,false,46800,889200,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TWN,Taiwan,2026,true,39275,942589,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 TZA,Tansaania,2025,false,460000,1800000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,70545865,45643000
 TZA,Tansaania,2026,true,470000,1900000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,70545865,45643000
 TGO,Togo,2025,false,55000,220000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,9721608,5532000
@@ -268,9 +337,12 @@ TUV,Tuvalu,2025,false,0,,,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,9492
 TUV,Tuvalu,2026,true,0,,,,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,9492,9470
 TUR,Türgi,2025,false,5000,70000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 TUR,Türgi,2026,true,5100,75000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TKM,Türkmenistan,2025,false,210000,390000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+TKM,Türkmenistan,2026,true,213996,415404,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 TCD,Tšaad,2025,false,82000,330000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,21003705,8170000
 TCD,Tšaad,2026,true,84000,340000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,21003705,8170000
-CZE,Tšehhi,2025,false,,,Praha Vanalinna väljaku jõulupuu,,,,,,,,,,Tiim Euroopa I,10750206,2778380
+CZE,Tšehhi,2025,false,1500000,150000,Praha Vanalinna väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,10750206,2778380
+CZE,Tšehhi,2026,true,1513500,153000,Praha Vanalinna väljaku jõulupuu,,,,,,,,,RIIKIDE-ANDMED,Tiim Euroopa I,10750206,2778380
 CHL,Tšiili,2025,false,290000,3290000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 CHL,Tšiili,2026,true,290000,3300000,tehiskuusk (mudeli järgi),,,,,,,,,RIIKIDE-ANDMED,,,
 UGA,Uganda,2025,false,450000,1800000,Watoto kiriku jõulupuu Kampalas (A19),,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,51384894,45065000
@@ -281,6 +353,8 @@ HUN,Ungari,2025,false,2170000,1390000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 HUN,Ungari,2026,true,2120000,1410000,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 URY,Uruguay,2025,false,26000,495000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 URY,Uruguay,2026,true,25500,495000,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+UZB,Usbekistan,2025,false,1965600,2402400,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+UZB,Usbekistan,2026,true,2016094,2565938,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 NZL,Uus-Meremaa,2025,false,,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,5334200,1722900
 NZL,Uus-Meremaa,2026,true,,133000,"Päris jõulupuud: Pinus radiata farmidest; pōhutukawa – „Uus-Meremaa jõulupuu“ (looduslik puu, mis õitseb detsembris punaselt); kunstkuused (import Hiinast)",,,,,,,,,RIIKIDE-ANDMED,Tiim Austraalia + Okeaania,5334200,1722900
 BLR,Valgevene,2025,false,900000,2350000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
@@ -291,6 +365,8 @@ VAT,Vatikan,2025,false,48,2,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 VAT,Vatikan,2026,true,48,2,harilik kuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 VEN,Venezuela,2025,false,3200,5343700,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 VEN,Venezuela,2026,true,3200,5370400,tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+VNM,Vietnam,2025,false,101000,1919000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
+VNM,Vietnam,2026,true,84759,2034221,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
 ZWE,Zimbabwe,2025,false,150000,590000,"Mänd, kasuariin, küpress; ka kohalikud Terminalia liigid (A14)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,16950795,14781000
 ZWE,Zimbabwe,2026,true,150000,600000,"Mänd, kasuariin, küpress; ka kohalikud Terminalia liigid (A14)",,,,,,,,,RIIKIDE-ANDMED,Tiim Aafrika,16950795,14781000
 GBR,Ühendkuningriik,2025,false,9000000,16000000,Tehiskuusk,,,,,,,,,RIIKIDE-ANDMED,,,
