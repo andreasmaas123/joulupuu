@@ -14,7 +14,8 @@ Päris andmed tulevad tiimidelt hiljem, praegu on kõik testandmed (`source` = "
 ## Tehnika
 - Puhas HTML + CSS + JavaScript, **ilma build-sammuta**.
 - `globe.gl` (CDN) ja `papaparse` (CDN) CSV lugemiseks.
-- Riigipiirid: Natural Earth GeoJSON (`data/world.geojson`, 110m admin_0_countries).
+- Riigipiirid: Natural Earth GeoJSON (`data/world.geojson`, **50m** admin_0_countries, et väikeriigid oleks näha;
+  alles ainult omadused ADM0_A3, NAME, ISO_A2_EH, LABEL_X, LABEL_Y ja koordinaadid 3 komakohaga).
 - **Riike seotakse välja `ADM0_A3` kaudu, MITTE `ISO_A3`** (ISO_A3 on nt Prantsusmaal ja Norras "-99").
 - Testimiseks kohalik server (`npx serve`), sest `file://` pealt CSV-d ei laadi.
 - GitHub Pages: failid peavad töötama ka alamteelt, kasuta suhtelisi teid (`data/...`).
@@ -75,8 +76,8 @@ pop-up. Puuduvad valikulised failid (kõik peale countries) ei riku lehte, vasta
 Disaini allikas: Grete Canva (lehed: avaleht, filter + "Vali riik", kuusepin, tehispuu tarneahel) + Karolina demo
 (hero "Jõulupuu" + "Vaata lähemalt"). "Päris õige disainiga" Canva fail oli tühi.
 **Ilme = Canva värviskeem + puhas moodne ülesehitus** (kasutaja otsus): helesinine ookean, kollakasrohelised
-riigid (tumedam = rohkem), valged paneelid, roheline aktsent `--accent` #5f9e4b, **kuusekujuline pin**
-(`#ico-pin`, Canva juhis – peab jääma). Font ainult **Inter** (mitte Sniglet), sujuv `--ease` ilma
+riigid (tumedam = rohkem), valged paneelid, roheline aktsent `--accent` #5f9e4b, kuusekujuline pin (`#ico-pin`)
+**eemaldati avalehelt 7.12.2026 kasutaja soovil** (liiga palju; kood `makeMarker` pin-haru alles). Font ainult **Inter** (mitte Sniglet), sujuv `--ease` ilma
 põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad täpid EI meeldinud.
 
 - [x] Hero: tume öö, peen lumi (`snow.js`), suur "Jõulupuu" (Inter 700, valge→kuldne gradient), tähed tulevad
@@ -92,7 +93,7 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   hallikassinine ookean `#7ea6bd`, riigid salveirohelisest sügava metsaroheliseni (tumedam = rohkem), andmeteta
   summutatud beež, Antarktika/Gröönimaa jää, madal reljeef; pöörleb aeglaselt ise (autoRotateSpeed 0.2); peatub, kui kasutaja haarab
   (jätkub 12 s pärast) või hiir on kujukesel.
-- [x] **Kuusekujuline pin igas riigis, kus on andmeid** (avalehel), suurus = puude arv, ilmuvad lainena
+- [x] ~~Kuusekujuline pin igas riigis~~ (eemaldatud 7.12, liiga palju). Varem: (avalehel), suurus = puude arv, ilmuvad lainena
   läänest itta; valitud pin suurem ja kuldse helgiga. Farm/tehas = valge ümar märk rohelise joonikooniga
   (`#ico-farm`, `#ico-factory`, 24×24).
 - [x] **Pealkirjakaart tõmbub kokku** (`expandHead`/`collapseHead`): täissuuruses 7 s pärast vaatesse tulekut,

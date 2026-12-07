@@ -14,7 +14,7 @@
   // Iga vaate pealkiri ja lühike selgitus, et vaataja saaks aru, mida ta näeb
   const ROUTES = {
     '':         { key: 'home', mode: 'both', title: 'Jõulupuud maailmas',
-                  sub: 'Mida tumedam roheline, seda rohkem jõulupuid riigis. Klõpsa riigil või kuusel.' },
+                  sub: 'Mida tumedam roheline, seda rohkem jõulupuid riigis. Klõpsa riigil.' },
     'tehispuu': { key: 'artificial', mode: 'artificial', title: 'Tehispuu tarneahel',
                   sub: 'Materjal liigub tehastesse, tehastest valmis kunstkuused riikidesse. Paksem joon = suurem kogus.' },
     'parispuu': { key: 'live', mode: 'live', title: 'Pärispuu tarneahel',
@@ -686,27 +686,14 @@
   }
   function hideTip() { $('tip').hidden = true; }
 
-  // Mis kaardil näha on: avalehel pinid, tarneahela vaates kaared, rõngad, farmid/tehased
+  // Mis kaardil näha on: avalehel ainult värvitud riigid, tarneahela vaates kaared, rõngad, farmid/tehased
   function renderLayers() {
     hideTip();
     for (const k of Object.keys(pinEls)) delete pinEls[k];
 
+    // Avalehel kujukesi pole (kuusepinid eemaldati, neid oli liiga palju): riigid on värvi järgi ja klikitavad
     if (state.mode === 'both') {
-      const max = maxBy[state.tint];
-      const pins = [];
-      for (const f of features) {
-        const iso = f.properties.ADM0_A3;
-        const v = valueFor(rowOf(iso), state.tint);
-        if (v === null) continue;
-        const c = centers[iso];
-        pins.push({
-          kind: 'pin', iso, lat: c.lat, lng: c.lng,
-          size: Math.round(20 + 16 * Math.sqrt(max ? v / max : 0)),
-          // laine üle maakera: pinid ilmuvad läänest itta
-          delay: +(((c.lng + 180) / 360) * 1.1).toFixed(2),
-        });
-      }
-      globe.htmlElementsData(pins).arcsData([]).ringsData([]).pathsData([]);
+      globe.htmlElementsData([]).arcsData([]).ringsData([]).pathsData([]);
       return;
     }
 
@@ -861,7 +848,7 @@
     return `
       <p class="p-kicker">${esc(yearLabel())}</p>
       <h2 class="p-title">Vali riik</h2>
-      <p class="p-hint">Klõpsa gloobusel riigil või kuusel, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
+      <p class="p-hint">Klõpsa gloobusel riigil, et näha selle jõulupuid. Gloobust saab hiirega pöörata ja suumida.</p>
       <p class="label">Enim puid · ${esc(TINTS[state.tint].name.toLowerCase())}</p>
       ${rank}`;
   }
