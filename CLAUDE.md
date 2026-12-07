@@ -169,6 +169,10 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
 - [ ] GitHub Pages avaldamine (joulupuud.ee), pildid, esitluse läbiproov.
 - TODO: fondid ja CDN-teegid repo sisse (offline-esitluseks, vajab luba allalaadimiseks).
 
+- [x] **Telefonivaade** (7.12, kontrollitud 375×812): menüüs lühikesed nimed ("Tehispuu", `.nav-long` peidus),
+  alumine paneel max 58vh ja gloobus nihkub paneeli avamisel üles (`body.panel-open #globe`), kaamera ei nihuta
+  enam laiuskraadi; voo valimisel kaamera telefonis 1,5× kaugemal; legend peidus, kui voogude nimekiri on lahti;
+  voogude nool "›" ei paista Meist-lehel ega sissejuhatuses.
 ## Failid
 - `index.html` (struktuur + SVG-ikoonid), `style.css` (kujundus, animatsioonid), `app.js` (loogika), `snow.js` (lumi)
 - `data/` – CSV-d, GeoJSON, SCHEMA.md; `sisu/meist.html` – Meist-lehe tekst

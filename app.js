@@ -786,9 +786,10 @@
 
   function flyTo(lat, lng, altitude = 1.7) {
     const mobile = window.innerWidth <= 760;
-    // Paneel katab paremat poolt (mobiilis alumist), nihutame vaate nii, et riik jääks nähtavale
+    // Paneel katab arvutis paremat poolt: nihutame vaate nii, et riik jääks nähtavale.
+    // Telefonis nihkub gloobus ise CSS-iga üles (body.panel-open #globe), seega laiuskraadi ei muuda.
     globe.pointOfView({
-      lat: mobile ? lat - 14 : lat,
+      lat,
       lng: mobile ? lng : lng + 16,
       altitude,
     }, REDUCED ? 0 : 1200);
@@ -1116,10 +1117,11 @@
     openFlow(f); // voo andmed avanevad paremal infopaneelis
     const mid = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 2)[1];
     const d = angularDist(f.sLat, f.sLng, f.eLat, f.eLng); // 0 … π
-    const altitude = Math.min(3.6, Math.max(1.6, 1.2 + d * 1.6)); // pikem voog → kaugemalt (paneelide vahel on vähem ruumi)
-    // Arvutis nihkub gloobus CSS-iga paneelide vahele (body.panel-open); mobiilis katab paneel alumise osa
-    const mobile = window.innerWidth <= 760;
-    globe.pointOfView({ lat: mobile ? mid[0] - 8 * altitude : mid[0], lng: mid[1], altitude }, REDUCED ? 0 : 1400);
+    // pikem voog → kaugemalt; telefoni kitsal ekraanil veel kaugemalt, et kogu joon mahuks
+    const narrow = window.innerWidth <= 760 ? 1.5 : 1;
+    const altitude = Math.min(3.6 * narrow, Math.max(1.6, 1.2 + d * 1.6) * narrow);
+    // Gloobus nihkub CSS-iga paneeli(de) eest ära (body.panel-open): arvutis küljele, telefonis üles
+    globe.pointOfView({ lat: mid[0], lng: mid[1], altitude }, REDUCED ? 0 : 1400);
   }
 
   // Otsing: tõstutundetu ja ilma täppideta (nt "hiina" leiab "Hiina", "oo" ei pea olema "õõ")

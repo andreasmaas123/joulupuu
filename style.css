@@ -486,7 +486,8 @@ body.intro #forecast-badge { display: none !important; }
   /* "backwards", mitte "both": lõppseis ei tohi jääda kehtima, muidu ei saa paneeli kinni libistada */
   animation: rise .6s var(--ease) backwards;
 }
-body.intro #flows, body.about #flows { display: none !important; }
+body.intro #flows, body.about #flows,
+body.intro #flows-tab, body.about #flows-tab { display: none !important; }
 #flows { transition: transform .5s var(--ease), opacity .35s var(--ease); }
 /* Kinni: libiseb vasakule ekraani taha */
 body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0; pointer-events: none; }
@@ -939,13 +940,20 @@ body.about #view-head { display: none; }
   #filter-panel { width: calc(100vw - 32px); }
   #flows { top: auto; left: 16px; right: 16px; bottom: 84px; width: auto; max-height: 30vh; }
   #flows-tab { top: auto; bottom: 150px; }
+  /* Menüü mahub telefoni laiusele: "Tehispuu tarneahel" → "Tehispuu" */
+  #nav .nav-long { display: none; }
+  #nav a { padding: 8px 11px; }
+  /* Voogude nimekiri ja legend ei mahu korraga: legend tuleb nähtavale, kui nimekiri on kinni */
+  body.chain-view:not(.flows-closed) #legend { display: none; }
+  /* Alumine paneel katab poole ekraanist: gloobus nihkub üles, et valitud riik / joon jääks näha */
+  body.panel-open:not(.intro) #globe { transform: translateY(-22vh); transition-duration: 1.8s, .8s, 1.2s; }
   #panel {
     top: auto;
     left: 0;
     right: 0;
     bottom: 0;
     width: auto;
-    max-height: 72vh !important;
+    max-height: 58vh !important;
     border-radius: var(--radius) var(--radius) 0 0;
     animation-name: sheet-in;
   }
