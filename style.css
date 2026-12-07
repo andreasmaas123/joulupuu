@@ -102,6 +102,9 @@ body.about #globe { filter: blur(6px) brightness(.45); }
 /* Tarneahela vaates nihkub gloobus sujuvalt paremale, vasaku voogude paneeli kõrvale vabale alale */
 @media (min-width: 761px) {
   body.chain-view:not(.flows-closed) #globe { transform: translateX(150px); }
+  /* Mõlemad paneelid lahti (vasakul vood, paremal voo info): gloobus vabale alale nende vahel */
+  body.chain-view.panel-open:not(.flows-closed) #globe { transform: translateX(-60px); }
+  body.chain-view.panel-open.flows-closed #globe { transform: translateX(-200px); }
 }
 
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
@@ -487,6 +490,33 @@ body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0
   transition: background .2s;
 }
 #flows-all:hover { background: rgba(255, 255, 255, .1); }
+/* Voogude otsing */
+.fl-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 12px 4px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px;
+  color: #8d99a6;
+  background: rgba(255, 255, 255, .06);
+  transition: border-color .2s, background .2s;
+}
+.fl-search:focus-within { border-color: var(--accent); background: rgba(255, 255, 255, .1); }
+.fl-search svg { flex: none; }
+#flows-search {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: transparent;
+}
+#flows-search::placeholder { color: #8d99a6; }
 #flows-list {
   margin: 0;
   padding: 6px;

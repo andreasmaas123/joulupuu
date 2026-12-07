@@ -769,6 +769,7 @@
       }
     }
     panel.hidden = false;
+    document.body.classList.add('panel-open'); // tarneahela vaates nihkub gloobus paneeli kõrvale
     $('plus').hidden = true;
     countUp(panel);
   }
@@ -776,6 +777,7 @@
   function closePanel() {
     const panel = $('panel');
     if (panel.hidden) return;
+    document.body.classList.remove('panel-open');
     state.selected = null;
     refreshPolygons();
     setActivePin();
@@ -991,11 +993,13 @@
       .sort((a, b) => (a.type === 'material') - (b.type === 'material') || (b.volume || 0) - (a.volume || 0));
   }
 
-  // Ainult valitud voo jooned (ilma farme/tehaseid uuesti joonistamata)
+  // Gloobusel on ainult valitud voo joon (algvaates jooni pole, et pilt oleks rahulik).
+  // Hiir nimekirja real näitab selle voo joont eelvaatena.
   function updateFlowLayers() {
     const f = state.focus;
+    const shown = f || hoverFlow;
     globe
-      .arcsData(f ? [f] : viewFlows())
+      .arcsData(shown ? [shown] : [])
       .pathsData(f && f.chain ? legs.filter((l) => l.chain === f.chain) : [])
       .ringsData(f && !REDUCED ? [{ lat: f.sLat, lng: f.sLng, color: ARCS[f.type].color }] : []);
   }
@@ -1010,30 +1014,19 @@
     hideTip();
     updateFlowLayers();
     renderFlowList();
-    closePanel(); // info on nimekirja rea all, parem paneel ei kata gloobust
+    openFlow(f); // voo andmed avanevad paremal infopaneelis
     const mid = greatCircle(f.sLat, f.sLng, f.eLat, f.eLng, 2)[1];
     const d = angularDist(f.sLat, f.sLng, f.eLat, f.eLng); // 0 … π
-    const altitude = Math.min(3.2, Math.max(1.5, 1.1 + d * 1.3)); // pikem voog → kaugemalt
-    // (tarneahela vaates on gloobus CSS-iga paremale nihutatud, et vasak paneel ei kataks seda)
-    globe.pointOfView({ lat: mid[0], lng: mid[1], altitude }, REDUCED ? 0 : 1400);
+    const altitude = Math.min(3.6, Math.max(1.6, 1.2 + d * 1.6)); // pikem voog → kaugemalt (paneelide vahel on vähem ruumi)
+    // Arvutis nihkub gloobus CSS-iga paneelide vahele (body.panel-open); mobiilis katab paneel alumise osa
+    const mobile = window.innerWidth <= 760;
+    globe.pointOfView({ lat: mobile ? mid[0] - 8 * altitude : mid[0], lng: mid[1], altitude }, REDUCED ? 0 : 1400);
   }
 
-  // Valitud voo üksikasjad nimekirja rea all (tumedal taustal)
-  function flowDetailHtml(f) {
-    const rows = [
-      ['Kogus', f.volume !== null ? `${fmt(f.volume)} ${esc(f.unit)}` : MISSING],
-      ['Toode', esc(f.product || FLOW_NAMES[f.type]) + (f.material ? ' · ' + esc(f.material) : '')],
-      f.status ? ['Kaubavoog', esc(f.status)] : null,
-      f.accuracy ? ['Koguse täpsus', esc(f.accuracy)] : null,
-    ].filter(Boolean);
-    const steps = legs.filter((l) => f.chain && l.chain === f.chain).sort((a, b) => (a.leg ?? 0) - (b.leg ?? 0));
-    return `<div class="fl-more">
-      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-      ${[f.logistics, f.note].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('')}
-      ${steps.length ? `<p class="lbl">Teekond</p><ol>${steps.map((l) =>
-        `<li><span class="m" style="background:${TRANSPORT[l.transport].color}"></span>${esc(l.fromName || nameOf(l.fromIso))} → ${esc(l.toName || nameOf(l.toIso))} <small>${esc(l.transport)}${l.km !== null ? ' · ' + fmt(l.km) + ' km' : ''}</small></li>`).join('')}</ol>` : ''}
-      <p class="src">Allikas: ${sourceHtml(f.source)}</p>
-    </div>`;
+  // Otsing: tõstutundetu ja ilma täppideta (nt "hiina" leiab "Hiina", "oo" ei pea olema "õõ")
+  const norm = (t) => str(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function flowText(f) {
+    return norm([nameOf(f.from), nameOf(f.to), f.from, f.to, f.product, f.material, f.chain, FLOW_NAMES[f.type], f.note].join(' '));
   }
 
   function clearFocus() {
@@ -1057,8 +1050,10 @@
     box.hidden = !show;
     $('flows-tab').hidden = !show || flowsOpen;
     if (!show) return;
-    const fl = viewFlows();
-    $('flows-count').textContent = `${fl.length} · ${yearLabel()}`;
+    const all = viewFlows();
+    const q = norm($('flows-search').value);
+    const fl = q ? all.filter((f) => flowText(f).includes(q)) : all;
+    $('flows-count').textContent = q ? `${fl.length}/${all.length} · ${yearLabel()}` : `${all.length} · ${yearLabel()}`;
     $('flows-all').hidden = !state.focus;
     $('flows-list').innerHTML = fl.length ? fl.map((f) => {
       const what = f.type === 'material' ? `materjal${f.material ? ' · ' + esc(f.material) : ''}` : esc(f.product || FLOW_NAMES[f.type]);
@@ -1067,8 +1062,8 @@
         + `<span class="dot" style="background:${ARCS[f.type].color}"></span>`
         + `<span class="t">${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}<small>${what}</small></span>`
         + `<span class="v">${f.volume !== null ? fmtShort(f.volume) + ' ' + esc(f.unit) : '–'}</span></button>`
-        + (on ? flowDetailHtml(f) : '') + `</li>`;
-    }).join('') : `<li class="empty">Selle aasta vooandmeid veel pole.</li>`;
+        + `</li>`;
+    }).join('') : `<li class="empty">${q ? 'Otsingule vastavaid vooge pole.' : 'Selle aasta vooandmeid veel pole.'}</li>`;
     const on = $('flows-list').querySelector('.on');
     if (on) on.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
   }
@@ -1444,32 +1439,33 @@
       const fb = ev.target.closest('button[data-flow]');
       if (fb && flows[+fb.dataset.flow]) focusFlow(flows[+fb.dataset.flow], true);
     });
-    // Tume voogude paneel: rida valib voo, "Näita kõiki" toob kõik jooned tagasi
+    // Tume voogude paneel: rida valib voo (joon + pop-up), "Tühista valik" eemaldab valiku
     $('flows-list').addEventListener('click', (ev) => {
       const b = ev.target.closest('button[data-flow]');
       if (!b) return;
       const f = flows[+b.dataset.flow];
-      if (f === state.focus) clearFocus(); else focusFlow(f, true);
+      if (f === state.focus) { clearFocus(); closePanel(); } else focusFlow(f, true);
     });
     $('flows-list').addEventListener('mouseover', (ev) => {
       const b = ev.target.closest('button[data-flow]');
       const f = b ? flows[+b.dataset.flow] : null;
       if (state.focus || f === hoverFlow) return;
       hoverFlow = f;
-      globe.arcColor(globe.arcColor());
+      updateFlowLayers();
     });
     $('flows-list').addEventListener('mouseleave', () => {
       if (!hoverFlow) return;
       hoverFlow = null;
-      globe.arcColor(globe.arcColor());
+      updateFlowLayers();
     });
-    $('flows-all').addEventListener('click', clearFocus);
+    $('flows-all').addEventListener('click', () => { clearFocus(); closePanel(); });
+    $('flows-search').addEventListener('input', () => renderFlowList());
     $('flows-tab').addEventListener('click', () => setFlowsOpen(true));
     // Vajutus paneelist väljapoole (ka gloobuse keeramise algus) → paneel libiseb kinni.
     // Erand: vajutus joone lähedal gloobusel valib voo, siis jääb paneel lahti (seal on voo info).
     document.addEventListener('pointerdown', (ev) => {
       if (!flowsOpen || $('flows').hidden) return;
-      if ($('flows').contains(ev.target) || $('flows-tab').contains(ev.target)) return;
+      if ($('flows').contains(ev.target) || $('flows-tab').contains(ev.target) || $('panel').contains(ev.target)) return;
       if ($('globe').contains(ev.target) && flowAt(ev.clientX, ev.clientY)) return;
       setFlowsOpen(false);
     }, true);

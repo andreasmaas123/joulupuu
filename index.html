@@ -93,7 +93,11 @@
   <aside id="flows" aria-label="Vood" hidden>
     <div class="fl-head">
       <div><b>Vood</b> <span id="flows-count"></span></div>
-      <button id="flows-all" type="button" hidden>Näita kõiki</button>
+      <button id="flows-all" type="button" hidden>Tühista valik</button>
+    </div>
+    <div class="fl-search">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="flows-search" type="search" placeholder="Otsi riiki, toodet või ahelat" aria-label="Otsi vooge" autocomplete="off">
     </div>
     <ul id="flows-list"></ul>
   </aside>
