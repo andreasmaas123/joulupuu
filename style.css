@@ -599,6 +599,17 @@ body.flows-closed #flows { transform: translateX(calc(-100% - 40px)); opacity: 0
   transition: color .2s, background .2s, border-color .2s;
 }
 .icon-btn:hover { color: var(--text); background: var(--accent-soft); border-color: var(--stroke-2); }
+/* Paneeli rist: alati teiste kihtide peal (muidu kattis animeeritud sisu selle ja klõps ei jõudnud nupuni)
+   ja kleepub paneeli ülaserva, et see oleks näha ka alla kerides */
+#panel-close {
+  position: sticky;
+  top: -10px;
+  right: auto;
+  float: right;
+  z-index: 3;
+  margin: -10px -8px 0 8px;
+  background: var(--glass-strong);
+}
 
 #panel-body > * { animation: rise .5s var(--ease) both; }
 #panel-body > *:nth-child(2) { animation-delay: .04s; }
