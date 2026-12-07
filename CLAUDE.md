@@ -133,6 +133,10 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   selle voo joont eelvaatena. Voogude paneelis **otsing** (`#flows-search`, riik/toode/materjal/ahela ID, tõstu- ja
   täpitundetu). Rea valimine → kaamera lendab joonele + voo info **paremas paneelis** (`openFlow`), rea all enam
   üksikasju pole. "Tühista valik" (`#flows-all`). Kui parem paneel on lahti, nihkub gloobus paneelide vahele (`body.panel-open`).
+- [x] **Aastad (7.12):** aastafiltri aastad tulevad **ainult `countries.csv`-st**. Voog aastast, mida filtris pole
+  (nt 2022), näidatakse lähima hilisema tegeliku aasta vaates (2025), juures "andmed 2022" (`f.dataYear`,
+  `dataYearNote()`); kui samal suunal (kust, kuhu, liik) on värskemaid andmeid, vanemat ei näidata. Tarneahela
+  kokkuvõte loeb vooge ja riike ("84 kaubavoogu 67 riigi vahel"), mitte puid, sest vood on eri ühikutes (tk, kg).
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid

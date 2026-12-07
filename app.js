@@ -204,8 +204,10 @@
       featureName[iso] = nm && nm !== a2 ? nm : p.NAME;
     }
 
-    // countries.csv
+    // countries.csv – aastafiltri aastad tulevad ainult siit (vood ja punktid ei lisa aastaid,
+    // muidu tekiks filtrisse aastaid, mille kohta riikide andmeid pole ja gloobus oleks tühi)
     const yearSet = new Set();
+    const otherYears = new Set(); // varuks, kui countries.csv on tühi
     for (const r of cRows) {
       const iso = str(r.iso3).toUpperCase();
       const year = num(r.year);
@@ -239,9 +241,10 @@
       const type = str(r.tree_type).toLowerCase();
       if (!from || !to || from === to || year === null || !ARCS[type]) continue;
       if (!centers[from] || !centers[to]) continue;
-      yearSet.add(year);
+      otherYears.add(year);
       const f = {
         from, to, year, type,
+        dataYear: year,                 // aasta, mille kohta andmed tegelikult on (year võib allpool muutuda)
         material: str(r.material),
         volume: num(r.volume),
         unit: str(r.unit),
@@ -289,7 +292,7 @@
       const lat = num(r.lat), lng = num(r.lng);
       if (!str(r.name) || !PLACES[type] || lat === null || lng === null) continue;
       const year = num(r.year);
-      if (year !== null) yearSet.add(year);
+      if (year !== null) otherYears.add(year);
       places.push({
         name: str(r.name), type, iso: str(r.iso3).toUpperCase(), lat, lng,
         product: str(r.product), volume: num(r.volume), unit: str(r.unit), year,
@@ -308,9 +311,27 @@
       });
     }
 
-    years = [...yearSet].sort((a, b) => a - b);
+    years = [...(yearSet.size ? yearSet : otherYears)].sort((a, b) => a - b);
     const actual = years.filter((y) => !forecastYears.has(y));
     state.year = actual.length ? actual[actual.length - 1] : years[0];
+
+    // Voog aastast, mida filtris pole (nt 2022), näidatakse lähima hilisema tegeliku aasta vaates (nt 2025);
+    // juures on kirjas "andmed 2022" (f.dataYear). Prognoosiaastasse vanu andmeid ei panda.
+    if (years.length) {
+      for (const f of flows) {
+        if (years.includes(f.year)) continue;
+        const later = actual.find((y) => y >= f.year);
+        f.year = later !== undefined ? later : (actual.length ? actual[actual.length - 1] : years[years.length - 1]);
+      }
+      // Kui samal suunal (kust, kuhu, liik) on samas vaates värskemaid andmeid, vanemat ei näidata
+      // (nt Kanada → USA 2022 ja 2024: jääb 2024). year = null → voog ei ole üheski vaates.
+      for (const f of flows) {
+        if (f.dataYear === f.year) continue;
+        const newer = flows.some((g) => g !== f && g.year === f.year && g.from === f.from && g.to === f.to
+          && g.type === f.type && g.dataYear > f.dataYear);
+        if (newer) f.year = null;
+      }
+    }
   }
 
   // Punktid kahe koha vahel mööda maakera pinda (et etapi joon järgiks kumerust)
@@ -424,7 +445,7 @@
     const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
     tip.innerHTML = `<b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b>`
       + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''} · ${vol}`
-      + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}<br><i>Klõpsa, et näha rohkem</i>`;
+      + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}${d.dataYear !== d.year ? ' · andmed ' + d.dataYear : ''}<br><i>Klõpsa, et näha rohkem</i>`;
     tip.hidden = false;
   }
   const pinEls = {}; // iso -> praegune pini element
@@ -820,6 +841,8 @@
   };
   const textOr = (s) => (s ? esc(s) : `<span class="missing-txt">${MISSING}</span>`);
   const yearLabel = () => `${state.year}${isForecast() ? ' · prognoos' : ''}`;
+  // Kui voo andmed on vanemast aastast kui vaade, öeldakse see välja (nt "andmed 2022")
+  const dataYearNote = (f) => (f.dataYear !== f.year ? `andmed ${f.dataYear}` : '');
 
   // Algvaade ("+" nupp): juhend ja riikide edetabel
   function overviewHtml() {
@@ -1033,7 +1056,8 @@
     $('flows-count').textContent = q ? `${fl.length}/${all.length} · ${yearLabel()}` : `${all.length} · ${yearLabel()}`;
     $('flows-all').hidden = !state.focus;
     $('flows-list').innerHTML = fl.length ? fl.map((f) => {
-      const what = f.type === 'material' ? `materjal${f.material ? ' · ' + esc(f.material) : ''}` : esc(f.product || FLOW_NAMES[f.type]);
+      const what = (f.type === 'material' ? `materjal${f.material ? ' · ' + esc(f.material) : ''}` : esc(f.product || FLOW_NAMES[f.type]))
+        + (dataYearNote(f) ? ' · ' + dataYearNote(f) : '');
       const on = f === state.focus;
       return `<li><button type="button" data-flow="${flows.indexOf(f)}" class="${on ? 'on' : ''}" aria-pressed="${on}">`
         + `<span class="dot" style="background:${ARCS[f.type].color}"></span>`
@@ -1052,7 +1076,7 @@
     pauseRotation(true);
     const c = ARCS[d.type].color;
     openPanel(`
-      <p class="p-kicker">${esc(FLOW_NAMES[d.type])} · ${esc(yearLabel())}</p>
+      <p class="p-kicker">${esc(FLOW_NAMES[d.type])} · ${esc(dataYearNote(d) || yearLabel())}</p>
       <div class="flow-route" style="color:${c}">
         <span>${esc(nameOf(d.from))}</span><span class="arrow"></span><span>${esc(nameOf(d.to))}</span>
       </div>
@@ -1243,10 +1267,10 @@
     } else {
       const types = state.mode === 'live' ? ['live'] : ['artificial', 'material'];
       const fl = flows.filter((f) => f.year === state.year && types.includes(f.type));
-      const trees = fl.filter((f) => f.type !== 'material' && f.unit === 'tk' && f.volume !== null)
-        .reduce((s, f) => s + f.volume, 0);
+      // Vood on eri ühikutes (tk, kg …), neid kokku liita ei saa, seega loetakse vooge ja riike
+      const countries = new Set(fl.flatMap((f) => [f.from, f.to])).size;
       el.innerHTML = fl.length
-        ? `<b data-count="${trees}">${fmt(trees)}</b> puud liikumas <span>${fl.length} voogu · ${esc(yearLabel())}</span>`
+        ? `<b data-count="${fl.length}">${fmt(fl.length)}</b> ${fl.length === 1 ? 'kaubavoog' : 'kaubavoogu'} <span>${countries} riigi vahel · ${esc(yearLabel())}</span>`
         : `<span>${state.year}. aasta vooandmeid veel pole</span>`;
     }
     countUp(el);
