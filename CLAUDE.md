@@ -68,6 +68,7 @@ accuracy, logistics`. Excel → CSV vastavus on `data/SCHEMA.md` lõpus ("Exceli
 Kõik väljad peale kohustuslike võivad olla tühjad. Kohustuslikud: countries `iso3`, `year`;
 flows `from_iso3`, `to_iso3`, `year`, `tree_type`; places `name`, `place_type`, `iso3`, `lat`, `lng`;
 facts `iso3`, `fact`. Puuduv väärtus kuvatakse lehel kui "andmed puuduvad".
+**Erand (7.12 kasutaja soov):** riigipaneeli "Rohkem infot" all näidatakse ainult olemasolevaid ridu; kui ühtegi pole, jääb osa ära.
 
 **Tiimid on regioonid** (Eesti, Euroopa I/II, Lähis-Ida, Aafrika, Aasia, Austraalia + Okeaania, USA,
 Kanada + Mehhiko, Lõuna-Ameerika + Kariibid), iga tiim katab mitu riiki. Tähtaeg: tiimid koguvad

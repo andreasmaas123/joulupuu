@@ -1042,18 +1042,20 @@
     const img = withImg && withImg.image;
     const credit = withImg ? withImg.credit : '';
 
-    const more = `
+    // "Rohkem infot": ainult read, mille kohta on andmed; kui ühtegi pole, jääb kogu osa ära
+    const moreRows = [
+      ['Elanikke', row && row.population !== null ? fmt(row.population) : ''],
+      ['Jõulude tähistajaid', row && row.celebrants !== null ? fmt(row.celebrants) : ''],
+      ['Levinuim jõulupuu', row && row.species ? esc(row.species) : ''],
+    ].filter((r) => r[1]);
+    const more = moreRows.length ? `
       <details class="more">
         <summary>Rohkem infot</summary>
         <div class="more-body">
           <h4>Riik</h4>
-          <dl>
-            <dt>Elanikke</dt><dd>${row && row.population !== null ? fmt(row.population) : textOr('')}</dd>
-            <dt>Jõulude tähistajaid</dt><dd>${row && row.celebrants !== null ? fmt(row.celebrants) : textOr('')}</dd>
-            <dt>Levinuim jõulupuu</dt><dd>${textOr(row && row.species)}</dd>
-          </dl>
+          <dl>${moreRows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
         </div>
-      </details>`;
+      </details>` : '';
 
     const sourceBits = [];
     if (row && row.source) sourceBits.push(sourceHtml(row.source));
