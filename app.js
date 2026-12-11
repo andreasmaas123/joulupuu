@@ -244,9 +244,10 @@
       const to = str(r.to_iso3).toUpperCase();
       const year = num(r.year);
       const type = str(r.tree_type).toLowerCase();
-      if (!from || !to || from === to || year === null || !ARCS[type]) continue;
+      // aastata voog (Excelis aasta tühi) näidatakse viimase päris-aasta vaates, juures "aasta teadmata"
+      if (!from || !to || from === to || !ARCS[type]) continue;
       if (!centers[from] || !centers[to]) continue;
-      otherYears.add(year);
+      if (year !== null) otherYears.add(year);
       const f = {
         from, to, year, type,
         dataYear: year,                 // aasta, mille kohta andmed tegelikult on (year võib allpool muutuda)
@@ -338,7 +339,7 @@
     if (years.length) {
       for (const f of flows) {
         if (years.includes(f.year)) continue;
-        const later = actual.find((y) => y >= f.year);
+        const later = f.dataYear === null ? undefined : actual.find((y) => y >= f.year);
         f.year = later !== undefined ? later : (actual.length ? actual[actual.length - 1] : years[years.length - 1]);
       }
       // Kui samal suunal (kust, kuhu, liik) on samas vaates värskemaid andmeid, vanemat ei näidata
@@ -463,7 +464,7 @@
     const vol = d.volume !== null ? `${fmt(d.volume)} ${esc(d.unit)}` : MISSING;
     tip.innerHTML = `<b>${esc(nameOf(d.from))} → ${esc(nameOf(d.to))}</b>`
       + `${esc(d.product || FLOW_NAMES[d.type])}${d.material ? ' · ' + esc(d.material) : ''} · ${vol}`
-      + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}${d.dataYear !== d.year ? ' · andmed ' + d.dataYear : ''}<br><i>Klõpsa, et näha rohkem</i>`;
+      + `${d.status ? ' · ' + esc(d.status.toLowerCase()) : ''}${dataYearNote(d) ? ' · ' + dataYearNote(d) : ''}<br><i>Klõpsa, et näha rohkem</i>`;
     tip.hidden = false;
   }
   const pinEls = {}; // iso -> praegune pini element
@@ -906,7 +907,7 @@
   const textOr = (s) => (s ? esc(s) : `<span class="missing-txt">${MISSING}</span>`);
   const yearLabel = () => `${state.year}${isForecast() ? ' · prognoos' : ''}`;
   // Kui voo andmed on vanemast aastast kui vaade, öeldakse see välja (nt "andmed 2022")
-  const dataYearNote = (f) => (f.dataYear !== f.year ? `andmed ${f.dataYear}` : '');
+  const dataYearNote = (f) => (f.dataYear === null ? 'aasta teadmata' : f.dataYear !== f.year ? `andmed ${f.dataYear}` : '');
 
   // Algvaade ("+" nupp): juhend ja riikide edetabel
   function overviewHtml() {

@@ -161,6 +161,12 @@ põrkamise/õõtsumiseta, öine taust + peen lumi. Tume gloobus ja helendavad t�
   (nt 2022), näidatakse lähima hilisema tegeliku aasta vaates (2025), juures "andmed 2022" (`f.dataYear`,
   `dataYearNote()`); kui samal suunal (kust, kuhu, liik) on värskemaid andmeid, vanemat ei näidata. Tarneahela
   kokkuvõte loeb vooge ja riike ("84 kaubavoogu 67 riigi vahel"), mitte puid, sest vood on eri ühikutes (tk, kg).
+  **Aastata voog** (Excelis aasta tühi) näidatakse viimase päris-aasta vaates, juures "aasta teadmata" (`dataYear = null`).
+- [x] **11.12 Excelitest täiendatud:** tiimide Excelid kaustas `excelid/` (ei ole gitis). Lisati puuduvad read:
+  Lõuna-Ameerika (ahelad `LAM-R10-Txx`, allikad `LAM-Axxx`), Euroopa II R26–R28, Venemaa RU-001 + SRC-RU-001,
+  Eesti allikad A04–A06, USA-T06. **USD ei ole lehel kogus** (kasutaja soov): USD-read → kogus tühi, väärtus
+  märkusesse. Hiina → USA = 22,7 mln tk (USA Excel). "Muu"/peokaubad → tehispuu vood. Lähteriik "Teadmata" → vahele.
+  Austraalia + Okeaania ja Kanada + Mehhiko Excelit kaustas pole (nende allikaid S*, KM-A* ei saanud võrrelda).
 - [x] Transpordietapid gloobusel (`pathsData`): värv = transpordiliik, katkendlik = mitte "Dokumenteeritud";
   klõps → kogu ahel etappide kaupa. Voo paneelis toode, staatus, täpsus, logistika, etapid.
 - [x] Riigipaneel: avalehel "Puid 1000 elaniku kohta" (kui `population`), tarneahelas klikitavad partnerid
