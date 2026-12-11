@@ -154,8 +154,10 @@
       const src = sources[x.toLowerCase()];
       if (!src) return esc(x);
       const label = esc(src.title + (src.year ? ` (${src.year})` : ''));
-      return /^https?:\/\//i.test(src.url)
-        ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+      // URL-i lahtris võib olla link + selgitus või link ilma https-ita (statista.com/...): võta ainult link
+      const m = /https?:\/\/[^\s<>"]+/i.exec(src.url);
+      const href = m ? m[0] : (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\//i.test(src.url) ? 'https://' + src.url.split(/\s/)[0] : '');
+      return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : label;
     }).join('; ');
   }
 
