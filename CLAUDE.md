@@ -21,7 +21,8 @@ Päris andmed tulevad tiimidelt hiljem, praegu on kõik testandmed (`source` = "
   saared jäävad) → ~50 kaadrit/s. Hiire all muutub riigil ainult värv, mitte kõrgus (kõrguse muutus ehitab kuju uuesti).
   **7.12 kaardifail eeltöödeldud** (1,7 MB → 0,48 MB, 85k → 26k punkti; riikide ehitamine 3,7 s → 0,8 s): pisisaared
   failist väljas, rannajooned ja piirid lihtsustatud (Douglas–Peucker 0,05°, ühine piir lihtsustatakse mõlemale
-  naabrile ühtemoodi, auke pole), **Lääne-Sahara (SAH) liidetud Marokoga (MAR)** kasutaja soovil. Uue kaardifaili
+  naabrile ühtemoodi, auke pole), **Lääne-Sahara (SAH) liidetud Marokoga (MAR)** kasutaja soovil. **Krimm on Ukraina (UKR) osa** (17.12: Natural Earthi põhifail
+  joonistab selle "tegeliku kontrolli" järgi Venemaa osaks; Eesti/EL/ÜRO seisukoht on Ukraina; Krimmi tükk tõsteti RUS-ist UKR-i). Uue kaardifaili korral kontrolli ka seda. Uue kaardifaili
   korral tuleb sama eeltöötlus uuesti teha. Riigid lisatakse gloobusele osade kaupa (`addCountries()`, 20 korraga)
   ja sissejuhatuses alles pärast "Jõulupuu" tähtede ilmumist (~2,2 s), muidu jääb tähtede animatsioon seisma.
   `body.intro #globe`-l ei tohi olla CSS-filtrit (filter WebGL-i peal = lisatöö igas kaadris).
